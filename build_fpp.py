@@ -371,7 +371,7 @@ page("/homeowners-insurance", "Homeowners Insurance West Palm Beach | Floridian 
 <h2>Condo, renters and landlord policies</h2>
 <p>We also quote condo unit-owner (HO-6), renters (HO-4) and landlord dwelling policies across Palm Beach County.</p>
 <h2>Guides</h2>
-<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
+<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
 """, faqs=HO_FAQ, form="homeowners", form_default="Homeowners", kicker="Homeowners insurance", crumbs=[("/", "Home"), ("/homeowners-insurance", "Homeowners insurance")])
 
 # ---------------------------------------------------------------- Flood
@@ -981,6 +981,83 @@ page("/blog/cheap-car-insurance-west-palm-beach", "Cheap Car Insurance in West P
 """, faqs=CA_FAQ, form="guide-cheap-auto-wpb", form_default="Auto", kicker="Insurance guide", article="2026-12-01",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/cheap-car-insurance-west-palm-beach", "Cheap car insurance")], sitemap_priority="0.8")
 
+HC_FAQ = [
+    ("When should I review my home insurance before hurricane season?",
+     "Review it before June 1. Insurers can stop writing or changing policies once a named storm threatens Florida, so changes made after a watch is issued may not take effect until the storm passes."),
+    ("Does homeowners insurance cover flood damage from a hurricane?",
+     "No. Standard homeowners policies exclude flood, including storm surge. You need a separate flood policy, and NFIP policies usually have a 30-day waiting period before coverage starts."),
+    ("What should I photograph before a hurricane?",
+     "Walk through every room and record the roof, exterior walls, windows, appliances, electronics, furniture and the inside of closets. Keep the video and your policy documents in cloud storage so you can reach them after the storm."),
+    ("What do I do first after hurricane damage?",
+     "Make sure everyone is safe, photograph the damage before cleanup, make temporary repairs to prevent more damage and keep the receipts, then report the claim to your insurer as soon as possible. Florida law generally requires a new hurricane claim to be filed within one year of the date of loss."),
+]
+page("/blog/hurricane-insurance-checklist-florida", "Hurricane Insurance Checklist for Florida Homeowners (Free)",
+     "A free hurricane insurance checklist for Florida homeowners and HOAs: what to check before June 1, what to document, and what to do after a storm. Call 561-777-0777.",
+     "Hurricane Insurance Checklist for Florida Homeowners",
+     "What to check before the season, what to document, and what to do after a storm. Free to share with your HOA or condo association.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> Before hurricane season, confirm your dwelling limit covers today's rebuild cost, know your hurricane deductible in dollars, buy flood insurance at least 30 days ahead, and record a video of your home and belongings. After a storm, photograph damage before cleanup, prevent further damage, keep receipts and report the claim quickly. Want a free policy review before June 1? Call {PHONE}.</p>
+<h2>Before June 1: check your policy</h2>
+<ul class="checks">
+<li><strong>Dwelling limit.</strong> Make sure it matches what it would cost to rebuild today, not what you paid for the home.</li>
+<li><strong>Hurricane deductible in dollars.</strong> A 2% deductible on a $400,000 home is $8,000. <a href="/blog/hurricane-deductible-florida">Deductible examples</a>.</li>
+<li><strong>Flood coverage.</strong> Homeowners insurance does not cover flood or storm surge. NFIP flood policies usually take 30 days to start. <a href="/flood-insurance">Flood insurance in West Palm Beach</a>.</li>
+<li><strong>Additional living expenses.</strong> Check how much your policy pays for a hotel or rental if you can't live at home.</li>
+<li><strong>Wind mitigation report.</strong> A current report can lower your premium and documents your roof and openings. <a href="/blog/wind-mitigation-inspection-florida">How wind mitigation works</a>.</li>
+<li><strong>Roof age.</strong> Know your roof's age and keep the permit. <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida insurance</a>.</li>
+</ul>
+<h2>Document your home</h2>
+<ul class="checks">
+<li>Record a slow video of every room, the roof, the exterior and the inside of closets.</li>
+<li>Save your declarations page, policy number and your insurer's claims phone number in cloud storage.</li>
+<li>Keep receipts for major purchases, appliances and electronics.</li>
+</ul>
+<h2>After the storm</h2>
+<ul class="checks">
+<li>Stay safe first. Do not walk through standing water or near downed lines.</li>
+<li>Photograph and video all damage before you clean up or throw anything away.</li>
+<li>Make temporary repairs, such as tarping the roof or boarding windows, to prevent more damage. Keep every receipt.</li>
+<li>Report the claim to your insurer as soon as you can, and write down your claim number and adjuster's name.</li>
+<li>Be careful with door-to-door contractors. Check licenses at the Florida DBPR website before you sign anything.</li>
+</ul>
+<h2>For HOAs and condo associations</h2>
+<p>You are welcome to share this checklist with your residents, in your newsletter or on your website, with a link to this page. Need it in Spanish? Use our <a href="/es/lista-seguro-huracan">Spanish version</a>. We can also do a short Q&amp;A on hurricane insurance for your board or residents, in English or Spanish, at no cost. Call {PHONE}.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Source: Florida Statutes section 627.70132 (claim deadlines) and FEMA NFIP waiting-period rules. Coverage depends on your policy; check your declarations page.</p>
+""", faqs=HC_FAQ, form="guide-hurricane-checklist", form_default="Homeowners", kicker="Insurance guide", article="2026-12-01",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/hurricane-insurance-checklist-florida", "Hurricane insurance checklist")], sitemap_priority="0.7")
+
+page("/es/lista-seguro-huracan", "Lista de seguro para huracanes en Florida (gratis)",
+     "Lista gratis de seguro para huracanes para dueños de casa y asociaciones en Florida: qué revisar antes del 1 de junio y qué hacer después de una tormenta. Llame al 561-777-0777.",
+     "Lista de seguro para huracanes en Florida",
+     "Qué revisar antes de la temporada, qué documentar y qué hacer después de una tormenta. Puede compartirla con su asociación.",
+     f"""
+<p class="answer"><strong>En resumen:</strong> Antes de la temporada de huracanes, confirme que su cobertura de vivienda alcanza para reconstruir hoy, conozca su deducible de huracán en dólares, compre seguro de inundación con al menos 30 días de anticipación y grabe un video de su casa y sus pertenencias. Después de una tormenta, tome fotos antes de limpiar, evite más daños, guarde los recibos y reporte el reclamo pronto. ¿Quiere una revisión gratis de su póliza? Llame al {PHONE}.</p>
+<h2>Antes del 1 de junio: revise su póliza</h2>
+<ul class="checks">
+<li><strong>Cobertura de vivienda.</strong> Debe alcanzar para reconstruir hoy, no lo que pagó por la casa.</li>
+<li><strong>Deducible de huracán en dólares.</strong> Un deducible de 2% en una casa de $400,000 son $8,000.</li>
+<li><strong>Seguro de inundación.</strong> El seguro de casa no cubre inundación ni marejada. Las pólizas del NFIP normalmente empiezan 30 días después. <a href="/es/seguro-de-inundacion">Seguro de inundación</a>.</li>
+<li><strong>Gastos de vivienda adicionales.</strong> Revise cuánto paga su póliza por hotel o alquiler si no puede vivir en su casa.</li>
+<li><strong>Inspección de mitigación de viento.</strong> Un reporte vigente puede bajar su prima.</li>
+</ul>
+<h2>Documente su casa</h2>
+<ul class="checks">
+<li>Grabe un video lento de cada cuarto, el techo, el exterior y el interior de los clósets.</li>
+<li>Guarde su página de declaraciones, número de póliza y el teléfono de reclamos en la nube.</li>
+</ul>
+<h2>Después de la tormenta</h2>
+<ul class="checks">
+<li>Primero su seguridad. No camine por agua estancada ni cerca de cables caídos.</li>
+<li>Tome fotos y video de todo el daño antes de limpiar.</li>
+<li>Haga reparaciones temporales para evitar más daño y guarde los recibos.</li>
+<li>Reporte el reclamo lo antes posible y anote el número de reclamo y el nombre del ajustador.</li>
+<li>Verifique la licencia de cualquier contratista en el sitio del DBPR de Florida antes de firmar.</li>
+</ul>
+<p>Las asociaciones de propietarios y de condominios pueden compartir esta lista con un enlace a esta página. <a href="/blog/hurricane-insurance-checklist-florida">English version</a>. Se habla español: {PHONE}.</p>
+<p class="note">Escrito por Carlos Sevilla, agente de seguros con licencia en Florida, Floridian Policy Pros. La cobertura depende de su póliza.</p>
+""", form="es-huracan", form_default="Homeowners", lang="es", kicker="Guía de seguros",
+     crumbs=[("/seguro-en-espanol", "Inicio"), ("/es/lista-seguro-huracan", "Lista para huracanes")])
+
 page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
      "Plain-English Florida insurance guides on flood, homeowners and hurricane deductibles from a West Palm Beach agency. Call 561-777-0777.",
      "Florida Insurance Guides",
@@ -989,6 +1066,7 @@ page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
 <div class="grid"><a class="card" href="/blog/home-insurance-west-palm-beach"><h3>Home Insurance in West Palm Beach</h3><p>What drives the price and 6 ways to lower your rate.</p></a>
 <a class="card" href="/blog/cheap-car-insurance-west-palm-beach"><h3>Cheap Car Insurance in West Palm Beach</h3><p>Florida minimums and 7 ways to pay less.</p></a>
 <a class="card" href="/blog/leaving-citizens-insurance-florida"><h3>Leaving Citizens Property Insurance</h3><p>Takeout offers, the 20% rule and switching without a gap.</p></a>
+<a class="card" href="/blog/hurricane-insurance-checklist-florida"><h3>Hurricane Insurance Checklist</h3><p>What to check before June 1, what to document and what to do after a storm.</p></a>
 <a class="card" href="/blog/hurricane-deductible-florida"><h3>Florida Hurricane Deductibles</h3><p>2%, 5% and 10% examples, when it applies and the once-a-year rule.</p></a>
 <a class="card" href="/blog/4-point-inspection-florida"><h3>4-Point Inspections in Florida</h3><p>What the report checks, what fails it and when insurers require one.</p></a>
 <a class="card" href="/blog/citizens-flood-insurance-requirement"><h3>The Citizens Flood Insurance Requirement</h3><p>Deadlines by home value and the January 1, 2027 final phase.</p></a>
