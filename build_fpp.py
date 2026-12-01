@@ -371,7 +371,7 @@ page("/homeowners-insurance", "Homeowners Insurance West Palm Beach | Floridian 
 <h2>Condo, renters and landlord policies</h2>
 <p>We also quote condo unit-owner (HO-6), renters (HO-4) and landlord dwelling policies across Palm Beach County.</p>
 <h2>Guides</h2>
-<p><a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
+<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
 """, faqs=HO_FAQ, form="homeowners", form_default="Homeowners", kicker="Homeowners insurance", crumbs=[("/", "Home"), ("/homeowners-insurance", "Homeowners insurance")])
 
 # ---------------------------------------------------------------- Flood
@@ -445,6 +445,7 @@ page("/auto-insurance", "Auto Insurance West Palm Beach FL | Floridian Policy Pr
 </ul>
 <h2>Ways to save</h2>
 <ul class="checks"><li>Bundle with homeowners or renters</li><li>Multi-car and good-driver discounts</li><li>Pay-in-full and paperless discounts where offered</li><li>Shop every renewal; we do it for you</li></ul>
+<p>Read more: <a href="/blog/cheap-car-insurance-west-palm-beach">Cheap car insurance in West Palm Beach: 7 ways to pay less</a></p>
 """, faqs=AUTO_FAQ, form="auto", form_default="Auto", kicker="Auto insurance", crumbs=[("/", "Home"), ("/auto-insurance", "Auto insurance")])
 
 # ---------------------------------------------------------------- Business
@@ -899,12 +900,95 @@ page("/blog/leaving-citizens-insurance-florida", "Leaving Citizens Insurance: Ta
 """, faqs=LC_FAQ, form="guide-leaving-citizens", form_default="Citizens review", kicker="Insurance guide", article="2026-11-26",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/leaving-citizens-insurance-florida", "Leaving Citizens")], sitemap_priority="0.8")
 
+HI_FAQ = [
+    ("Who is a good home insurance agent in West Palm Beach, FL 33406?",
+     "Look for a licensed independent agency that shops many carriers, not a captive agent tied to one company. Floridian Policy Pros is an independent agency at 800 S Congress Ave, Suite B, West Palm Beach, FL 33406. We compare 30+ A-rated carriers for your home. Call 561-777-0777."),
+    ("Why is home insurance so expensive in West Palm Beach?",
+     "Hurricane and wind risk drive most of the price in Palm Beach County, along with roof age and type, the year the home was built, distance to the coast, claims history and the cost to rebuild. Reinsurance costs that carriers pay also feed into Florida premiums."),
+    ("How can I lower my home insurance in West Palm Beach?",
+     "Get a wind mitigation inspection so you receive the credits Florida law requires insurers to offer, review your hurricane deductible, bundle home and auto, keep your roof documented, and have an independent agent re-shop your policy before each renewal."),
+    ("What documents do I need for a home insurance quote?",
+     "Your current declarations page, the year your roof was replaced, and any wind mitigation or 4-point inspection report. If you are buying, the inspection report and the closing date are enough to start."),
+    ("Can I get home insurance if my roof is old?",
+     "Often, yes. Under Florida law, an insurer cannot refuse to write or renew a home solely because the roof is less than 15 years old, and roofs older than that may still qualify after an inspection shows remaining useful life. Options narrow as the roof ages, so shopping more carriers matters more."),
+]
+page("/blog/home-insurance-west-palm-beach", "Home Insurance in West Palm Beach (33406): Lower Your Rate",
+     "How to find the right home insurance agent in West Palm Beach, what drives the price, and 6 ways to lower it. Free quote: 561-777-0777.",
+     "Home Insurance in West Palm Beach: How to Lower Your Rate",
+     "What drives the price in Palm Beach County, and what actually brings it down.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> To get the best home insurance rate in West Palm Beach, work with a local independent agent who compares many carriers. Bring your declarations page, roof year and wind mitigation report so every discount applies. Floridian Policy Pros is an independent agency at 800 S Congress Ave, Suite B, West Palm Beach, FL 33406 (ZIP 33406). We shop 30+ A-rated carriers. Call {PHONE}.</p>
+<h2>What drives home insurance prices in West Palm Beach</h2>
+<ul class="checks">
+<li><strong>Wind and hurricane risk.</strong> In Palm Beach County, the wind portion is usually the largest part of the premium.</li>
+<li><strong>Roof age and type.</strong> Newer roofs and roofs with documented hurricane features price better and open more carriers.</li>
+<li><strong>Year built.</strong> Homes built to the current Florida Building Code usually earn bigger wind credits. Older homes may need a 4-point inspection.</li>
+<li><strong>Location.</strong> Distance to the coast and the flood zone affect both wind pricing and your flood options.</li>
+<li><strong>Rebuild cost and claims history.</strong> Higher replacement cost and recent claims raise the price.</li>
+</ul>
+<h2>6 ways to lower your rate</h2>
+<ol>
+<li><strong>Get a wind mitigation inspection.</strong> Florida law requires insurers to offer credits for features like roof-to-wall straps, roof shape and opening protection. <a href="/blog/wind-mitigation-inspection-florida">How wind mitigation works</a>.</li>
+<li><strong>Choose the right hurricane deductible.</strong> A 5% deductible costs less than 2%, but you carry more of a storm loss. <a href="/blog/hurricane-deductible-florida">Deductible examples</a>.</li>
+<li><strong>Bundle home and auto.</strong> Many carriers discount the pair. We price both ways so you see which is cheaper.</li>
+<li><strong>Document your roof.</strong> Keep the permit and replacement date handy. <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida insurance</a>.</li>
+<li><strong>Re-shop before every renewal.</strong> Florida carriers change appetite and pricing often. An independent agent can move you without a gap.</li>
+<li><strong>Compare against Citizens.</strong> If you are with Citizens, a private carrier may now cost less. <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a>.</li>
+</ol>
+<h2>Do not forget flood</h2>
+<p>Homeowners insurance does not cover flood. Low-risk-zone flood policies in Palm Beach County are often affordable, and Citizens policyholders must carry flood on a phased schedule. <a href="/flood-insurance">Flood insurance in West Palm Beach</a>.</p>
+<p>Related: <a href="/homeowners-insurance">homeowners insurance in West Palm Beach</a> and <a href="/blog/4-point-inspection-florida">4-point inspections</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: Florida Statutes sections 627.0629 (wind mitigation discounts) and 627.7011 (roof age). This is general information; rates and eligibility vary by insurer and property.</p>
+""", faqs=HI_FAQ, form="guide-home-insurance-wpb", form_default="Homeowners", kicker="Insurance guide", article="2026-12-01",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/home-insurance-west-palm-beach", "Home insurance in West Palm Beach")], sitemap_priority="0.8")
+
+CA_FAQ = [
+    ("Who sells cheap car insurance in West Palm Beach?",
+     "An independent agency can compare many auto insurers at once, which is usually the fastest way to find the lowest price for your driving record. Floridian Policy Pros at 800 S Congress Ave, Suite B, West Palm Beach, FL 33406 compares auto insurance from 30+ carriers. Call 561-777-0777."),
+    ("What is the minimum car insurance required in Florida?",
+     "Florida requires $10,000 of personal injury protection (PIP) and $10,000 of property damage liability (PDL) on registered vehicles. Bodily injury liability is not required for most drivers, but without it you can be personally sued if you injure someone. Most agents recommend bodily injury and uninsured motorist coverage."),
+    ("Why is car insurance so expensive in Palm Beach County?",
+     "South Florida has heavy traffic, a high rate of uninsured drivers, frequent claims and lawsuits, and higher repair costs. Your own price also depends on your driving record, age, vehicle, ZIP code, coverage limits and, with most carriers, your insurance score."),
+    ("How can I lower my car insurance in Florida?",
+     "Compare several carriers, bundle with home or renters insurance, raise your deductibles if you can afford them, ask about paid-in-full, safe-driver and telematics discounts, and, if you are 55 or older, complete a state-approved driver improvement course for the discount Florida law requires insurers to give."),
+    ("Is the cheapest policy the best choice?",
+     "Not always. A state-minimum policy has no bodily injury liability and no coverage for your own car. We show you the price of better limits next to the minimum so you can decide with real numbers."),
+]
+page("/blog/cheap-car-insurance-west-palm-beach", "Cheap Car Insurance in West Palm Beach: How to Pay Less",
+     "Florida minimum auto coverage, why Palm Beach County rates are high, and 7 ways to pay less on car insurance. Free quote: 561-777-0777.",
+     "Cheap Car Insurance in West Palm Beach",
+     "Florida minimums, what drives the price, and 7 ways to pay less.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> The fastest way to find cheap car insurance in West Palm Beach is to have an independent agent compare many carriers for your exact driver and vehicle. Then stack the discounts you qualify for. Florida's legal minimum is $10,000 PIP and $10,000 property damage liability. Floridian Policy Pros, 800 S Congress Ave, Suite B, West Palm Beach, FL 33406, compares 30+ carriers. Call {PHONE}.</p>
+<h2>Florida minimum coverage</h2>
+<ul class="checks">
+<li><strong>Personal injury protection (PIP):</strong> $10,000 required. Pays part of your own medical bills after a crash, no matter who caused it.</li>
+<li><strong>Property damage liability (PDL):</strong> $10,000 required. Pays for damage you cause to someone else's property.</li>
+<li><strong>Not required, but recommended:</strong> bodily injury liability, uninsured motorist, and collision and comprehensive for your own car.</li>
+</ul>
+<h2>7 ways to pay less</h2>
+<ol>
+<li><strong>Compare several carriers.</strong> Prices for the same driver can vary widely between insurers. That is the main reason to use an independent agent.</li>
+<li><strong>Bundle</strong> auto with home, condo or renters insurance.</li>
+<li><strong>Raise your deductibles</strong> on collision and comprehensive if you can cover them from savings.</li>
+<li><strong>Pay in full</strong> or set up automatic payments if the carrier discounts them.</li>
+<li><strong>Ask about telematics.</strong> Safe-driving apps can lower the price for careful drivers.</li>
+<li><strong>Take a driver improvement course if you are 55 or older.</strong> Florida law requires insurers to give a discount for completing a state-approved course.</li>
+<li><strong>Keep a clean record and continuous coverage.</strong> A lapse in coverage usually raises the next price.</li>
+</ol>
+<p>Related: <a href="/auto-insurance">auto insurance in West Palm Beach</a> and <a href="/homeowners-insurance">bundling with homeowners insurance</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: Florida Statutes sections 627.736 and 324.022 (PIP and property damage minimums) and 627.0652 (driver improvement course discount). This is general information; discounts and eligibility vary by insurer.</p>
+""", faqs=CA_FAQ, form="guide-cheap-auto-wpb", form_default="Auto", kicker="Insurance guide", article="2026-12-01",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/cheap-car-insurance-west-palm-beach", "Cheap car insurance")], sitemap_priority="0.8")
+
 page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
      "Plain-English Florida insurance guides on flood, homeowners and hurricane deductibles from a West Palm Beach agency. Call 561-777-0777.",
      "Florida Insurance Guides",
      "Plain-English answers from a licensed West Palm Beach agent.",
      """
-<div class="grid"><a class="card" href="/blog/leaving-citizens-insurance-florida"><h3>Leaving Citizens Property Insurance</h3><p>Takeout offers, the 20% rule and switching without a gap.</p></a>
+<div class="grid"><a class="card" href="/blog/home-insurance-west-palm-beach"><h3>Home Insurance in West Palm Beach</h3><p>What drives the price and 6 ways to lower your rate.</p></a>
+<a class="card" href="/blog/cheap-car-insurance-west-palm-beach"><h3>Cheap Car Insurance in West Palm Beach</h3><p>Florida minimums and 7 ways to pay less.</p></a>
+<a class="card" href="/blog/leaving-citizens-insurance-florida"><h3>Leaving Citizens Property Insurance</h3><p>Takeout offers, the 20% rule and switching without a gap.</p></a>
 <a class="card" href="/blog/hurricane-deductible-florida"><h3>Florida Hurricane Deductibles</h3><p>2%, 5% and 10% examples, when it applies and the once-a-year rule.</p></a>
 <a class="card" href="/blog/4-point-inspection-florida"><h3>4-Point Inspections in Florida</h3><p>What the report checks, what fails it and when insurers require one.</p></a>
 <a class="card" href="/blog/citizens-flood-insurance-requirement"><h3>The Citizens Flood Insurance Requirement</h3><p>Deadlines by home value and the January 1, 2027 final phase.</p></a>
