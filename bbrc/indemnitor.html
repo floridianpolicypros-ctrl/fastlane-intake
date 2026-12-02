@@ -2340,6 +2340,53 @@ fit();
 f.elements['signDate'].value=new Date().toLocaleDateString();
 $('#blot').href=CONFIG.blotterUrl;$('#ack').textContent=ACK.en;
 buildJails();jailInfo();buildRel();getGeo();calc();syncColl();syncCond();flagState();show();review();updatePins();
+
+/* ===== what the packet actually prints =================================
+   Two answers reached the signed application in the shape the browser
+   stored them rather than the shape a printed form needs.
+
+   The date input hands back ISO - 1975-08-30 - which lands on a line
+   headed "Date of Birth" and reads as a typo or a filing error to whoever
+   is holding the paper. Browser autofill hands back telephone numbers in
+   whatever shape it happened to save: +15616356265, 16094253762 and
+   5614018079 all turned up on one application last night, so three
+   references who are all reachable looked like three different standards
+   of record keeping.
+
+   Neither was a mapping fault - every value was on its correct line. They
+   are presentation faults, so they are fixed in one place, here, at the
+   single point where the packet payload is produced, rather than at the
+   nine call sites that build it. Adding a tenth phone field later needs
+   no change: it is matched by name.
+
+   Anything that does not parse is passed through exactly as given. A
+   number with an extension, or a date already written the American way,
+   is left alone - guessing at a value on a bail application is worse than
+   printing what the client typed. */
+(function(){
+  var raw = esignData;
+  function usDate(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v == null ? '' : v).trim());
+    return m ? (m[2] + '/' + m[3] + '/' + m[1]) : v;
+  }
+  function fmtTel(v){
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return s;
+    var d = s.replace(/\D/g, '');
+    if (d.length === 10) return '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+    if (d.length === 11 && d.charAt(0) === '1') return '(' + d.slice(1,4) + ') ' + d.slice(4,7) + '-' + d.slice(7);
+    return s;
+  }
+  esignData = function(){
+    var o = raw(), k;
+    for (k in o){
+      if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      if (/(^|_)dob$/.test(k) || /_date_\d$/.test(k)) o[k] = usDate(o[k]);
+      else if (/_tel(_|$)/.test(k) || /^phone_/.test(k)) o[k] = fmtTel(o[k]);
+    }
+    return o;
+  };
+})();
 </script>
 </body>
 </html>
