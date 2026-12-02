@@ -39,8 +39,8 @@ export async function onRequestPost(context) {
   const to = (b.to||[]).filter(Boolean);
   const cc = (b.cc||[]).filter(Boolean);
   let bcc = (b.bcc||[]).filter(Boolean);
-  if (env.AGENCY_BCC && !bcc.includes(env.AGENCY_BCC) && !to.includes(env.AGENCY_BCC)) bcc.push(env.AGENCY_BCC);
-  if (!to.length && !bcc.length) return j({ ok:false, error:"No recipients" });
+  /* Agency on CC, not BCC: a blind copy carries nothing in the headers that says the mail was addressed to the office, and cannot be matched by a to: or cc: filter, so the office could neither find nor file its own intakes. */ const agency = String(env.AGENCY_BCC || "").trim(); if (agency && !cc.includes(agency) && !to.includes(agency) && !bcc.includes(agency)) cc.push(agency);
+  if (!to.length && !cc.length && !bcc.length) return j({ ok:false, error:"No recipients" });
 
   const attachments = (b.attachments||[])
     .filter(a=>a && a.filename && a.contentBase64)
