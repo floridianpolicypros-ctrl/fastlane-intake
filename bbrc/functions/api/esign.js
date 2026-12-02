@@ -373,7 +373,7 @@ export async function onRequestPost(context) {
   }
 
   const signer = { name, signerType: "Signer", locale: "EN",
-                   formFields: clientDocFields || buildFields(packet, b.data || {}, name, await loadFieldMap(request)) };
+                   formFields: shiftPages(clientDocFields || buildFields(packet, b.data || {}, name, await loadFieldMap(request)), leadPages(packet, b)) };
   if (mode === "sms") {
     /* BoldSign sends the text itself — no Twilio account and no A2P 10DLC
        carrier registration, which would otherwise be a multi-week wait. */
@@ -507,6 +507,23 @@ function toBase64(bytes) {
   let s = ""; const CH = 0x8000;
   for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
   return btoa(s);
+}
+
+/* The receipt is pushed ahead of the packet, so every field BoldSign places
+   has that many pages in front of it. pageIn() only reports the position
+   INSIDE the packet, so without this every value landed one page early:
+   the application first page printed onto the receipt, its second onto its
+   first, and the signature block onto the page before the one it signs.
+   This reads the same condition that does the pushing, so the two cannot
+   drift apart. */
+function leadPages(packet, b){
+  if (PACKETS[packet].clientDoc) return 0;
+  const rb = String(b.receiptPdf || "").replace(/^data:[^,]*,/, "");
+  return rb.length > 40 ? 1 : 0;
+}
+function shiftPages(fields, lead){
+  if (lead) for (const f of fields) f.pageNumber += lead;
+  return fields;
 }
 
 const shorten = t => String(t || "").slice(0, 600);
