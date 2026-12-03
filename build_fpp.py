@@ -1131,9 +1131,9 @@ for c in CITIES:
         c["extra"],
         ("Do you offer service in Spanish?", "Yes. Se habla español. You can get your quote and service entirely in Spanish."),
     ]
-    page(path, f"{n} Insurance Agency | Floridian Policy Pros",
-         f"Local insurance agency serving {n}, FL. We compare 30+ A-rated carriers for home, flood, auto and business. Call 561-777-0777.",
-         f"Insurance Agency Serving {n}, Florida",
+    page(path, f"{n} FL Home, Auto & Flood Insurance Agency",
+         f"Home, auto, flood and business insurance in {n}, FL. A local agent compares 30+ A-rated carriers for you. Free quotes: 561-777-0777.",
+         f"{n} Home, Auto, Flood & Business Insurance",
          f"Homeowners, flood, auto and business insurance for {n}, compared across 30+ A-rated carriers by a licensed local agent in West Palm Beach.",
          f"""
 <p class="answer"><strong>In short:</strong> Floridian Policy Pros is a licensed independent insurance agency that serves {n} from our office at {ADDRESS}. We compare 30+ A-rated carriers for homeowners, flood, auto and business insurance, we're open 7 days, and we speak English and Spanish. Call {PHONE} for a free quote.</p>
@@ -1141,6 +1141,12 @@ for c in CITIES:
 <p>{n} has {c["homes"]}. {c["focus"]}</p>
 <h3>Flood insurance in {n}</h3>
 <p>{c["flood"]} <a href="/flood-insurance">More about flood insurance</a>.</p>
+<h3>Homeowners insurance in {n}</h3>
+<p>We compare {n} homeowners insurance quotes from 30+ carriers, check every wind mitigation credit your home qualifies for, and show you the hurricane deductible options side by side. <a href="/homeowners-insurance">More about homeowners insurance</a>.</p>
+<h3>Car insurance in {n}</h3>
+<p>{n} drivers need Florida PIP and property damage liability at minimum, but bodily injury and uninsured motorist coverage are what protect you after a serious crash. We quote car insurance in {n} with several carriers at once and look for bundle, safe driver and multi-car discounts. <a href="/auto-insurance">More about auto insurance</a>.</p>
+<h3>Business insurance in {n}</h3>
+<p>Contractors, shops, offices and service businesses in {n} can get general liability, commercial auto, workers' compensation and commercial property quoted together, often the same day. <a href="/business-insurance">More about business insurance</a>.</p>
 <div class="grid">
 <a class="card" href="/homeowners-insurance"><h3>Homeowners</h3><p>Hurricane coverage, replacement cost and wind mitigation credits.</p></a>
 <a class="card" href="/flood-insurance"><h3>Flood</h3><p>NFIP and private flood, high-limit options, same-day binding available.</p></a>
