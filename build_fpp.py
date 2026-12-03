@@ -1223,6 +1223,15 @@ links = "\n".join(f"- [{t}]({SITE}{p}): {d}" for p, t, d, pr in PAGES if pr)
 /home / 301
 /index.php / 301
 /wp-sitemap.xml /sitemap.xml 301
+/floodquote /flood-insurance 301
+/floodquote/ /flood-insurance 301
+/top-5-common-myths-about-homeowners-insurance /homeowners-insurance 301
+/top-5-common-myths-about-homeowners-insurance/ /homeowners-insurance 301
+/understanding-homeowners-insurance-a-comprehensive-guide /homeowners-insurance 301
+/understanding-homeowners-insurance-a-comprehensive-guide/ /homeowners-insurance 301
+/feed /blog 301
+/feed/ /blog 301
+/category/* /blog 301
 /request-a-quote /contact-us#quote 301
 /get-a-quote /contact-us#quote 301
 /terms /privacy 301
