@@ -401,7 +401,7 @@ export async function onRequestPost(context) {
        sheet from /api/send and the executed PDF from the Completed
        webhook, so the CC was redundant as well as fatal. */
     EnableSigningOrder: false,
-    Labels: [b.receiptNo || "no-receipt-no"]
+    Labels: [b.receiptNo || "no-receipt-no", "BBRC"]   /* The second label marks the document as ours. The webhook filters on it, so a bail packet stays recognisable even if receipt numbering changes format, and insurance or traffic-school documents sent from the BoldSign dashboard never match. */
   };
 
   const r = await fetch(API + "/v1/document/send", {
