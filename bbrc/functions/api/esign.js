@@ -124,6 +124,42 @@ const SIG_FIELDS = {
     { id: "indem_sig_2",   x: 385, ruleTop: 372, w: 190, type: "Signature",  required: true },
     { id: "indem_print_2", x: 385, ruleTop: 393, w: 190, fillName: true },
     { id: "indem_date_2",  x: 341, ruleTop: 332, w: 150, type: "DateSigned", required: true }
+  ],
+
+  /* THE PROMISSORY NOTE — source page 13, the last page of a plan packet.
+
+     It carried no fields at all. Every plan packet ever sent therefore came
+     back with the note blank and unsigned: no principal, no payment schedule,
+     no debtor signature. The unpaid premium was owed on an instrument nobody
+     had executed, which is the same failure as the unsigned application page
+     and worse in consequence, because the note is the only thing that makes
+     the balance collectable after the bond is discharged.
+
+     Positions are measured off the printed rules of the rebuilt packet and
+     expressed in points from the page top, the same convention as the two
+     blocks above. Payments #2 to #4 are left for the caller to fill: a plan
+     that uses one instalment must not show three blank promises to pay. */
+  13: [
+    { id: "note_amount",    x:  35, ruleTop: 136, w: 132 },
+    { id: "note_date",      x: 460, ruleTop: 139, w:  85 },
+    { id: "note_power",     x:  78, ruleTop: 156, w:  90 },
+    { id: "note_city",      x: 416, ruleTop: 160, w:  73 },
+    { id: "note_state",     x: 521, ruleTop: 160, w:  23 },
+    { id: "note_payee",     x: 105, ruleTop: 194, w: 253 },
+    { id: "note_words",     x:  35, ruleTop: 205, w: 180 },
+    { id: "note_sum",       x: 220, ruleTop: 205, w:  28 },
+    { id: "note_defendant", x: 423, ruleTop: 205, w: 158 },
+    { id: "pay1_amt",       x: 227, ruleTop: 251, w:  83 },
+    { id: "pay1_date",      x: 393, ruleTop: 251, w:  98 },
+    { id: "pay2_amt",       x: 227, ruleTop: 262, w:  83 },
+    { id: "pay2_date",      x: 393, ruleTop: 262, w:  98 },
+    { id: "pay3_amt",       x: 227, ruleTop: 274, w:  83 },
+    { id: "pay3_date",      x: 393, ruleTop: 274, w:  98 },
+    { id: "pay4_amt",       x: 227, ruleTop: 286, w:  83 },
+    { id: "pay4_date",      x: 393, ruleTop: 286, w:  98 },
+    { id: "note_print",     x: 282, ruleTop: 620, w: 287, fillName: true },
+    { id: "note_sig",       x: 282, ruleTop: 654, w: 173, type: "Signature",  required: true },
+    { id: "note_date_sig",  x: 547, ruleTop: 654, w:  42, type: "DateSigned", required: true }
   ]
 };
 
