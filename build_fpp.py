@@ -1119,12 +1119,47 @@ CITIES = [
                "Often, yes. Homes built to current Florida Building Code usually qualify for larger wind mitigation credits and are easier to place with private carriers. A wind mitigation inspection documents those features so you get the credit.")},
 ]
 
-for c in CITIES:
+METROS = [
+    {"slug": "miami-dade", "name": "Miami-Dade", "zips": "331xx, 330xx", "remote": True, "area": "Miami-Dade County, FL",
+     "homes": "high-rise and mid-rise condos, older concrete-block single-family homes, and newer townhome communities from Homestead to Aventura",
+     "focus": "Miami-Dade is in Florida's High-Velocity Hurricane Zone, the strictest part of the state building code, so impact-rated windows and doors, roof-to-wall connections and the roof's age drive most of the price. Many owners are Citizens policyholders looking for a private carrier, and condo owners need an HO-6 policy that matches what the association's master policy leaves to them.",
+     "flood": "Coastal storm surge, king tides and heavy summer rain all cause flooding here, and many homes sit in mapped high-risk zones where a lender requires flood coverage. We quote NFIP and private flood side by side.",
+     "extra": ("What does condo insurance cover in Miami-Dade?",
+               "An HO-6 policy covers what the association's master policy does not: usually interior finishes, cabinets, flooring, your belongings, loss assessments and your personal liability. We read your association's coverage first so the HO-6 fills the actual gap.")},
+    {"slug": "broward", "name": "Broward County", "zips": "330xx, 333xx", "remote": True, "area": "Broward County, FL",
+     "homes": "canal-front homes in Fort Lauderdale and Hollywood, large condo buildings along the coast, and suburban communities from Pembroke Pines to Coral Springs",
+     "focus": "Broward is also in the High-Velocity Hurricane Zone, so wind mitigation features and roof age matter as much as in Miami-Dade. A current wind mitigation inspection is often the single biggest discount available, and many Citizens policyholders here qualify to move to a private carrier.",
+     "flood": "Hundreds of miles of canals and a low, flat landscape mean flood risk reaches well inland. Homes outside high-risk zones often get lower-cost preferred flood rates, so it is worth pricing even when the lender does not require it.",
+     "extra": ("Can I leave Citizens in Broward County?",
+               "Often, yes. Citizens is meant to be the insurer of last resort, and private carriers are writing again in Broward. If your roof and wind mitigation features qualify, we compare private options against your Citizens renewal so you can decide.")},
+    {"slug": "orlando", "name": "Orlando", "zips": "328xx", "remote": True, "area": "Orlando and Orange County, FL",
+     "homes": "single-family homes in planned communities, townhomes, and a large share of rental and vacation properties",
+     "focus": "Inland homes still face hurricane wind, but rates are usually lower than on the coast. Owners of rentals and short-term rental homes need a landlord (DP-3) or specialty policy rather than a standard homeowners policy, and Florida policies only include sinkhole coverage if you add it.",
+     "flood": "Hurricane Ian in 2022 flooded neighborhoods across the Orlando area that were far from the coast and outside high-risk flood zones, which is why we price flood for inland homes too.",
+     "extra": ("Does home insurance in Orlando cover sinkholes?",
+               "Florida homeowners policies must cover catastrophic ground cover collapse, but broader sinkhole loss coverage is optional and has to be added. We show you the price of adding it so you can decide.")},
+    {"slug": "tampa", "name": "Tampa", "zips": "336xx", "remote": True, "area": "Tampa and Hillsborough County, FL",
+     "homes": "historic bungalows in older neighborhoods, waterfront homes on the bay, and fast-growing suburbs to the east and south",
+     "focus": "Tampa Bay's shallow, funnel-shaped bay makes storm surge a major risk, as Hurricanes Helene and Milton showed in 2024. Hillsborough is also part of the region where sinkholes are most common, so the optional sinkhole endorsement deserves a look, and older homes need a 4-point inspection to qualify with many carriers.",
+     "flood": "Surge from the Gulf and the bay can reach far inland, and many waterfront homes need flood limits above the NFIP's $250,000 building cap. We quote NFIP and private flood, including higher limits.",
+     "extra": ("Why is flood insurance so important in Tampa?",
+               "Tampa Bay amplifies storm surge, and homeowners policies never cover flood. After the 2024 storms, many Tampa homeowners found their losses were flood, not wind. A flood policy has a 30-day waiting period for most new NFIP policies, so it has to be in place before a storm forms.")},
+    {"slug": "jacksonville", "name": "Jacksonville", "zips": "322xx", "remote": True, "area": "Jacksonville and Duval County, FL",
+     "homes": "riverfront homes along the St. Johns River, beach communities, older homes in the urban core, and large suburban developments",
+     "focus": "Northeast Florida usually sees lower wind rates than South Florida, so home insurance is often more affordable here, but the roof's age and a 4-point inspection on older homes still decide which carriers will write the policy.",
+     "flood": "The St. Johns River and its tributaries flood during strong storms; Hurricane Irma in 2017 pushed record flooding into downtown Jacksonville. River and coastal homes should price flood every year.",
+     "extra": ("Is home insurance cheaper in Jacksonville than in South Florida?",
+               "Usually, yes, because hurricane wind risk is lower than in Miami or Palm Beach. Price still depends on the roof, construction, distance to water and your deductible, so we compare several carriers to find the best fit.")},
+]
+
+for c in CITIES + METROS:
     path = "/insurance-agency/" + c["slug"]
+    remote = c.get("remote", False)
     n = c["name"]
     faqs = [
-        (f"Is there a local insurance agency serving {n}?",
-         f"Yes. Floridian Policy Pros is a licensed independent insurance agency at 800 S Congress Ave in West Palm Beach that serves {n} and all of Palm Beach County. We shop 30+ A-rated carriers for home, flood, auto and business insurance. Call 561-777-0777."),
+        (f"Can a Florida agency outside {n} insure me?" if remote else f"Is there a local insurance agency serving {n}?",
+         (f"Yes. Floridian Policy Pros is a licensed Florida independent insurance agency. Our office is in West Palm Beach, and we serve {n} clients by phone, text, email and online. We shop 30+ A-rated carriers for home, flood, auto and business insurance. Call 561-777-0777." if remote else
+          f"Yes. Floridian Policy Pros is a licensed independent insurance agency at 800 S Congress Ave in West Palm Beach that serves {n} and all of Palm Beach County. We shop 30+ A-rated carriers for home, flood, auto and business insurance. Call 561-777-0777.")),
         (f"How much is homeowners insurance in {n}?",
          "Price depends on the home's age, roof, construction, wind mitigation features, distance to the coast, deductible and claims history. The fastest way to know is a side-by-side quote from several carriers, which we prepare at no cost."),
         (f"Do I need flood insurance in {n}?",
@@ -1133,11 +1168,11 @@ for c in CITIES:
         ("Do you offer service in Spanish?", "Yes. Se habla español. You can get your quote and service entirely in Spanish."),
     ]
     page(path, f"{n} FL Home, Auto & Flood Insurance Agency",
-         f"Home, auto, flood and business insurance in {n}, FL. A local agent compares 30+ A-rated carriers for you. Free quotes: 561-777-0777.",
+         f"Home, auto, flood and business insurance in {n}, FL. A licensed {'Florida' if remote else 'local'} agent compares 30+ A-rated carriers. Free quotes: 561-777-0777.",
          f"{n} Home, Auto, Flood & Business Insurance",
-         f"Homeowners, flood, auto and business insurance for {n}, compared across 30+ A-rated carriers by a licensed local agent in West Palm Beach.",
+         f"Homeowners, flood, auto and business insurance for {n}, compared across 30+ A-rated carriers by a licensed Florida agent" + (", by phone, text and online." if remote else " in West Palm Beach."),
          f"""
-<p class="answer"><strong>In short:</strong> Floridian Policy Pros is a licensed independent insurance agency that serves {n} from our office at {ADDRESS}. We compare 30+ A-rated carriers for homeowners, flood, auto and business insurance, we're open 7 days, and we speak English and Spanish. Call {PHONE} for a free quote.</p>
+<p class="answer"><strong>In short:</strong> Floridian Policy Pros is a licensed independent insurance agency that serves {n} {"by phone, text and online from our office at" if remote else "from our office at"} {ADDRESS}. We compare 30+ A-rated carriers for homeowners, flood, auto and business insurance, we're open 7 days, and we speak English and Spanish. Call {PHONE} for a free quote.</p>
 <h2>Insurance for {n} homes, cars and businesses</h2>
 <p>{n} has {c["homes"]}. {c["focus"]}</p>
 <h3>Flood insurance in {n}</h3>
@@ -1156,8 +1191,8 @@ for c in CITIES:
 </div>
 <h2>{n} quick facts</h2>
 <table class="facts">
-<tr><th>Area served</th><td>{n}, FL (ZIP codes {c["zips"]}) and all of Palm Beach County</td></tr>
-<tr><th>Nearest office</th><td>{ADDRESS}</td></tr>
+<tr><th>Area served</th><td>{c["area"] if remote else n + ", FL (ZIP codes " + c["zips"] + ") and all of Palm Beach County"}</td></tr>
+<tr><th>{"Office" if remote else "Nearest office"}</th><td>{ADDRESS}{" (we serve you by phone, text and online)" if remote else ""}</td></tr>
 <tr><th>Phone</th><td><a href="{TEL}">{PHONE}</a></td></tr>
 <tr><th>Hours</th><td>{HOURS}</td></tr>
 <tr><th>Carriers</th><td>30+ A-rated insurance companies</td></tr>
@@ -1165,7 +1200,7 @@ for c in CITIES:
 <tr><th>License</th><td>{LICENSE}</td></tr>
 </table>
 """, faqs=faqs, form="city-" + c["slug"], kicker=f"Serving {n}",
-         crumbs=[("/", "Home"), ("/areas-we-serve", "Areas we serve"), (path, n)],
+         crumbs=[("/", "Home"), ("/florida-insurance", "Florida") if remote else ("/areas-we-serve", "Areas we serve"), (path, n)],
          extra_schema=[{"@type": "Service", "@id": SITE + path + "#service", "name": f"Insurance agency services in {n}, FL",
                         "serviceType": "Insurance agency", "provider": {"@id": ORG_ID},
                         "areaServed": {"@type": "City", "name": f"{n}, Florida"}}],
@@ -1184,6 +1219,8 @@ page("/florida-insurance", "Florida Home, Flood & Auto Insurance Agency | Statew
 <a class="card" href="/auto-insurance"><h3>Florida auto insurance</h3><p>PIP, property damage liability, bodily injury and uninsured motorist coverage.</p></a>
 <a class="card" href="/business-insurance"><h3>Florida business insurance</h3><p>General liability, commercial auto, workers' comp and commercial property.</p></a>
 </div>
+<h2>Local pages for Florida metros</h2>
+<p><a href="/insurance-agency/miami-dade">Miami-Dade</a> · <a href="/insurance-agency/broward">Broward County</a> · <a href="/insurance-agency/orlando">Orlando</a> · <a href="/insurance-agency/tampa">Tampa</a> · <a href="/insurance-agency/jacksonville">Jacksonville</a> · <a href="/areas-we-serve">Palm Beach County cities</a></p>
 <h2>Florida insurance questions, answered</h2>
 <ul>
 <li><a href="/blog/leaving-citizens-insurance-florida">How to leave Citizens Property Insurance</a></li>
