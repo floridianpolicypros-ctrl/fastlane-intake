@@ -62,7 +62,7 @@ export async function onRequestPost(context) {
   const eventType = String(ev.eventType || "");
   const documentId = data.documentId || "";
   const signer    = (data.signerDetails && data.signerDetails[0]) || {};
-  const receiptNo = (data.labels && data.labels[0]) || "";
+  const receiptNo = (data.labels && data.labels[0]) || ""; /* Only bail packets belong in this hook. Everything /api/esign sends carries a label - a receipt number, or the literal no-receipt-no when numbering fell back - and documents sent by hand from the BoldSign dashboard carry none. Insurance and traffic-school signings were being written into the bail tables, filed as bail events and announced as bail alerts. Unknown documents are acknowledged rather than refused, because a non-200 makes BoldSign retry a document that will never be ours. */ if (!(data.labels || []).some(l => /^(PR-|BBRC$|no-receipt-no$)/i.test(String(l || "").trim()))) return new Response("ok (not a bail document; ignored)", { status: 200 });
 
   await log(env, { documentId, eventType, receiptNo,
                    email: signer.signerEmail || "", status: data.status || "",
