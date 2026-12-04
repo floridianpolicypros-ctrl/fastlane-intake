@@ -219,7 +219,7 @@ function buildFields(packet, data, signerName, map) {
         bounds: { x: f.x, y: f.y, width: f.w, height: f.h },
         isRequired: false
       };
-      const v = data && data[f.id];
+      const v = data && data[f.id]; if (f.type === "Signature") fld.isRequired = true; /* The application page has its own signature line, and it comes from the field map - where every field was pushed optional. BoldSign therefore let each indemnitor finish the packet without signing the application itself, and because the printed name and date underneath are prefilled by us, the page looked complete. Checked across four executed packets: not one of them is signed there. Signatures from the map are now required. Text and checkboxes stay optional on purpose - a blank answer must never block a bond going out, but a missing signature must. */
       if (f.type === "CheckBox") {
         /* A tick is only ever set by an answer that means yes. Anything
            else is left unticked rather than guessed. */
