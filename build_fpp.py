@@ -40,7 +40,8 @@ ORG = {
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         "opens": "09:00", "closes": "17:00"}],
-    "areaServed": [{"@type": "AdministrativeArea", "name": "Palm Beach County, Florida"},
+    "areaServed": [{"@type": "State", "name": "Florida", "sameAs": "https://en.wikipedia.org/wiki/Florida"},
+                   {"@type": "AdministrativeArea", "name": "Palm Beach County, Florida"},
                    {"@type": "City", "name": "West Palm Beach"}, {"@type": "City", "name": "Wellington"},
                    {"@type": "City", "name": "Lake Worth Beach"}, {"@type": "City", "name": "Boynton Beach"},
                    {"@type": "City", "name": "Delray Beach"}, {"@type": "City", "name": "Boca Raton"},
@@ -260,7 +261,7 @@ def page(path, title, desc, h1, lead, body, faqs=None, kicker="Floridian Policy 
 <div><h4>Floridian Policy Pros</h4><p>Shining light on all your insurance needs.</p><p>{LICENSE}. Licensed agent Carlos Sevilla.</p></div>
 <div><h4>{'Contacto' if lang == 'es' else 'Contact'}</h4><ul><li>{LEGAL_NAME}</li><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li><li>{'Abierto 7 días, 9 AM a 5 PM' if lang == 'es' else HOURS}</li><li>Se habla español</li></ul></div>
 <div><h4>Insurance</h4><ul><li><a href="/homeowners-insurance">Homeowners insurance</a></li><li><a href="/flood-insurance">Flood insurance</a></li><li><a href="/auto-insurance">Auto insurance</a></li><li><a href="/business-insurance">Business insurance</a></li><li><a href="/our-services">All coverage</a></li></ul></div>
-<div><h4>Areas we serve</h4><ul><li><a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a></li><li><a href="/insurance-agency/boynton-beach">Boynton Beach</a></li><li><a href="/insurance-agency/wellington">Wellington</a></li><li><a href="/insurance-agency/royal-palm-beach">Royal Palm Beach</a></li><li><a href="/insurance-agency/jupiter">Jupiter</a></li><li><a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a></li><li><a href="/areas-we-serve">All areas</a></li></ul></div>
+<div><h4>Areas we serve</h4><ul><li><a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a></li><li><a href="/insurance-agency/boynton-beach">Boynton Beach</a></li><li><a href="/insurance-agency/wellington">Wellington</a></li><li><a href="/insurance-agency/royal-palm-beach">Royal Palm Beach</a></li><li><a href="/insurance-agency/jupiter">Jupiter</a></li><li><a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a></li><li><a href="/florida-insurance">All of Florida</a></li><li><a href="/areas-we-serve">All areas</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/insurance-providers">Our carriers</a></li><li><a href="/blog">Insurance guides</a></li><li><a href="/faq">FAQ</a></li><li><a href="{LOGIN_URL}" rel="noopener">Client login</a></li><li><a href="/privacy">Privacy policy</a></li></ul></div>
 </div><div class="legal">&copy; {year} {LEGAL_NAME}. {LICENSE}. Coverage is subject to the terms, conditions and availability of each insurance company.</div></footer>
 <script>document.querySelectorAll("form[data-lead]").forEach(function(f){{f.addEventListener("submit",function(e){{e.preventDefault();var m=f.querySelector(".msg"),b=f.querySelector("button"),es=f.querySelector("[name=lang]").value=="es";b.disabled=true;m.textContent=es?"Enviando...":"Sending...";var d={{}};new FormData(f).forEach(function(v,k){{d[k]=v}});d.page=location.pathname;d.ref=document.referrer;fetch("/api/lead",{{method:"POST",headers:{{"content-type":"application/json"}},body:JSON.stringify(d)}}).then(function(r){{return r.json()}}).then(function(j){{if(j.ok){{f.reset();m.style.color="#0a7a3d";m.textContent=es?"Recibido. Un agente le llamará pronto. Si es urgente, llame al {PHONE}.":"Got it. A licensed agent will call you shortly. If it's urgent, call {PHONE}.";if(window.gtag)gtag("event","generate_lead",{{source:d.source}})}}else throw 0}}).catch(function(){{m.style.color="#b42318";m.textContent=es?"No se pudo enviar. Por favor llame al {PHONE}.":"That didn't go through. Please call {PHONE}."}}).finally(function(){{b.disabled=false}})}})}})</script>
@@ -1169,6 +1170,56 @@ for c in CITIES:
                         "serviceType": "Insurance agency", "provider": {"@id": ORG_ID},
                         "areaServed": {"@type": "City", "name": f"{n}, Florida"}}],
          sitemap_priority="0.8")
+
+page("/florida-insurance", "Florida Home, Flood & Auto Insurance Agency | Statewide",
+     "Licensed Florida agency quoting home, flood, condo, auto and business insurance statewide. Compare 30+ A-rated carriers. Call 561-777-0777.",
+     "Florida Home, Flood, Auto and Business Insurance",
+     "A licensed Florida independent agency that quotes clients anywhere in the state, by phone, text or online, in English or Spanish.",
+     f"""
+<p class="answer"><strong>In short:</strong> Floridian Policy Pros is a licensed Florida insurance agency ({LICENSE}). Our license covers the whole state, so we quote homeowners, flood, condo, auto and business insurance for clients from Pensacola to Key West. Most clients never need to visit: you can <a href="{QUOTE_URL}">start a quote online</a>, send a photo of your current policy, or call {PHONE}.</p>
+<h2>What we quote across Florida</h2>
+<div class="grid">
+<a class="card" href="/homeowners-insurance"><h3>Florida homeowners insurance</h3><p>Hurricane coverage, roof-age rules, wind mitigation credits and Citizens alternatives.</p></a>
+<a class="card" href="/flood-insurance"><h3>Florida flood insurance</h3><p>NFIP and private flood side by side, including the Citizens flood requirement.</p></a>
+<a class="card" href="/auto-insurance"><h3>Florida auto insurance</h3><p>PIP, property damage liability, bodily injury and uninsured motorist coverage.</p></a>
+<a class="card" href="/business-insurance"><h3>Florida business insurance</h3><p>General liability, commercial auto, workers' comp and commercial property.</p></a>
+</div>
+<h2>Florida insurance questions, answered</h2>
+<ul>
+<li><a href="/blog/leaving-citizens-insurance-florida">How to leave Citizens Property Insurance</a></li>
+<li><a href="/blog/citizens-flood-insurance-requirement">Does Citizens require flood insurance?</a></li>
+<li><a href="/blog/roof-age-home-insurance-florida">How old can a roof be for insurance in Florida?</a></li>
+<li><a href="/blog/wind-mitigation-inspection-florida">What a wind mitigation inspection saves</a></li>
+<li><a href="/blog/4-point-inspection-florida">What a 4-point inspection checks</a></li>
+<li><a href="/blog/hurricane-deductible-florida">How Florida hurricane deductibles work</a></li>
+<li><a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a></li>
+</ul>
+<h2>How a statewide quote works</h2>
+<ol>
+<li>Start online or call {PHONE}. Tell us the property or vehicles and your current coverage.</li>
+<li>Send a photo or PDF of your current declarations page if you have one.</li>
+<li>We compare 30+ A-rated carriers and send you the options side by side.</li>
+<li>You choose. We bind the policy and send your documents by email.</li>
+</ol>
+<h2>Our office</h2>
+<p>Our office is at {ADDRESS}. {HOURS}. Clients outside Palm Beach County are served by phone, text, email and online. Se habla español.</p>
+""",
+     faqs=[
+        ("Can a West Palm Beach agency insure my home in another Florida city?",
+         "Yes. A Florida agency license is statewide. As long as the carrier writes in your county, we can quote and bind your policy anywhere in Florida, by phone and online."),
+        ("Is flood insurance required in Florida?",
+         "Your lender requires it if the home is in a high-risk flood zone. Citizens policyholders must also carry flood coverage under the phased requirement that reaches all Citizens policies by January 1, 2027. Homeowners policies never cover flood."),
+        ("How can I lower my Florida home insurance?",
+         "The biggest levers are a current wind mitigation inspection, a newer roof, a higher hurricane deductible you can afford, bundling home and auto, and comparing carriers at every renewal. We check all of them on each quote."),
+        ("What auto insurance is required in Florida?",
+         "Florida requires $10,000 of personal injury protection (PIP) and $10,000 of property damage liability. Bodily injury and uninsured motorist coverage are optional but strongly recommended."),
+        ("Do you offer service in Spanish anywhere in Florida?", "Yes. Se habla español, by phone, text, email and online."),
+     ],
+     kicker="Serving all of Florida", crumbs=[("/", "Home"), ("/florida-insurance", "Florida")],
+     extra_schema=[{"@type": "Service", "@id": SITE + "/florida-insurance#service", "name": "Insurance agency services in Florida",
+                    "serviceType": "Insurance agency", "provider": {"@id": ORG_ID},
+                    "areaServed": {"@type": "State", "name": "Florida"}}],
+     sitemap_priority="0.9")
 
 page("/areas-we-serve", "Areas We Serve in Palm Beach County | Floridian Policy Pros",
      "Serving West Palm Beach, Lake Worth Beach, Boynton Beach, Wellington, Royal Palm Beach, Jupiter and Palm Beach Gardens. Call 561-777-0777.",
