@@ -1059,12 +1059,127 @@ page("/es/lista-seguro-huracan", "Lista de seguro para huracanes en Florida (gra
 """, form="es-huracan", form_default="Homeowners", lang="es", kicker="Guía de seguros",
      crumbs=[("/seguro-en-espanol", "Inicio"), ("/es/lista-seguro-huracan", "Lista para huracanes")])
 
+CO_FAQ = [
+    ("What condo insurance do I need in Florida?",
+     "Most Florida condo owners need an HO-6 policy. It covers the parts of the unit the association's master policy does not, usually interior walls, floors, cabinets and fixtures, plus your belongings, personal liability, loss of use and loss assessment. Your condo documents decide exactly where the master policy stops."),
+    ("Does Florida law require condo owners to carry insurance?",
+     "Florida's condominium law, Florida Statutes section 718.111(11), splits responsibility between the association and the unit owner, and many associations require owners to carry an HO-6 in their documents. Your lender will also require one if you have a mortgage. Check your declaration of condominium and ask your association what it requires."),
+    ("What is loss assessment coverage?",
+     "Loss assessment pays your share when the association charges every owner after a covered loss, for example when a hurricane deductible on the master policy is split among the units. With Florida's post-Surfside reserve and inspection rules raising assessments, many owners choose a higher limit than the minimum."),
+    ("Does an HO-6 cover flood?",
+     "No. Flood is a separate policy. The association's master flood policy, if it has one, covers the building, not your interior finishes or belongings. A condo unit flood policy is often affordable and fills that gap."),
+    ("What documents do you need for a condo quote?",
+     "Your current declarations page if you have one, the building's year built and number of stories, and the section of your condo documents that describes what the master policy covers. If the association has a wind mitigation report for the building, send that too."),
+]
+page("/blog/condo-insurance-florida", "Florida Condo Insurance (HO-6): What You Need in 2026",
+     "What an HO-6 covers in Florida, how it fits the master policy, loss assessment and flood. Licensed agent explains. Call 561-777-0777.",
+     "Florida Condo Insurance (HO-6) Explained",
+     "Where the master policy stops, what your HO-6 has to pick up, and the coverage owners miss.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> A Florida condo owner usually needs an HO-6 policy that covers the inside of the unit (walls in, floors, cabinets and fixtures), personal property, liability, loss of use and loss assessment. The association's master policy covers the building, and your condo documents set the line between the two. Flood is separate for both. Floridian Policy Pros quotes HO-6 and condo flood statewide: call {PHONE}.</p>
+<h2>Master policy vs. your HO-6</h2>
+<ul class="checks">
+<li><strong>Master policy (association):</strong> the building structure, common areas and, depending on your documents, some original fixtures.</li>
+<li><strong>Your HO-6:</strong> interior finishes and improvements, your belongings, personal liability, additional living expenses after a covered loss, and loss assessment.</li>
+<li><strong>The gray area:</strong> items like cabinets, flooring and water heaters. Read the insurance section of your declaration of condominium, or send it to us and we will match the coverage to it.</li>
+</ul>
+<h2>Coverage Florida condo owners miss</h2>
+<ol>
+<li><strong>Loss assessment.</strong> If the master policy has a large hurricane deductible, the association can split it among owners. A higher loss assessment limit pays your share.</li>
+<li><strong>Water damage.</strong> Leaks from your unit into a neighbor's are a common Florida claim. Check your liability limit and any water-damage limits on the policy.</li>
+<li><strong>Loss of use.</strong> If the building is closed after a storm, this pays for somewhere to stay.</li>
+<li><strong>Flood.</strong> A condo unit flood policy covers your interior and contents, which the association's flood policy does not. <a href="/blog/florida-flood-zones">How Florida flood zones work</a>.</li>
+</ol>
+<h2>Why assessments are rising</h2>
+<p>After the 2021 Surfside collapse, Florida added milestone structural inspections and structural integrity reserve studies for many condo buildings. Some associations have raised dues or levied special assessments to fund repairs and reserves. Insurance does not pay for planned repairs or reserves, but loss assessment coverage can help when an assessment follows a covered loss.</p>
+<p>Related: <a href="/homeowners-insurance">homeowners and condo insurance</a>, <a href="/blog/hurricane-deductible-florida">how hurricane deductibles work</a> and <a href="/florida-insurance">insurance across Florida</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Source: Florida Statutes chapter 718 (Condominium Act), including section 718.111(11). This is general information; your condo documents and policy control.</p>
+""", faqs=CO_FAQ, form="guide-condo-florida", form_default="Condo or renters", kicker="Insurance guide", article="2026-12-05",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/condo-insurance-florida", "Florida condo insurance")], sitemap_priority="0.8")
+
+FZ_FAQ = [
+    ("How do I find my flood zone in Florida?",
+     "Look up your address on FEMA's Flood Map Service Center (msc.fema.gov) or your county's flood map viewer. The map shows your zone, such as X, A, AE or VE. Send us your address and we will look it up and quote flood at the same time."),
+    ("Do I need flood insurance in zone X?",
+     "It is not required by federal lenders in zone X, but it is still recommended. A large share of flood claims come from outside high-risk zones, and zone X policies are often among the least expensive. Citizens policyholders must carry flood regardless of zone under Florida's phased requirement."),
+    ("Is there a waiting period for flood insurance in Florida?",
+     "NFIP policies generally have a 30-day waiting period before coverage starts, with exceptions such as a policy required for a new loan. Private flood waiting periods vary by carrier and can be shorter. Do not wait for a storm in the forecast to buy flood."),
+    ("What is the difference between zone A, AE and VE?",
+     "A and AE are high-risk areas with about a 1% chance of flooding each year; AE has a set base flood elevation. VE is a coastal high-risk area that also faces storm-surge wave action. Federally backed mortgages require flood insurance in these zones."),
+    ("Is private flood insurance cheaper than NFIP?",
+     "Sometimes. Private flood can cost less or offer higher limits, especially for elevated or newer homes, while the NFIP can be better for some older or higher-risk homes. We quote both side by side."),
+]
+page("/blog/florida-flood-zones", "Florida Flood Zones Explained: X, A, AE, VE and Your Price",
+     "How to look up your Florida flood zone, what X, A, AE and VE mean, when flood is required and how zones affect price. Call 561-777-0777.",
+     "Florida Flood Zones Explained",
+     "What your FEMA zone means, when lenders and Citizens require flood, and how to pay less.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> Your FEMA flood zone shows how likely your property is to flood. Zones A, AE and VE are high-risk, and federally backed mortgages there require flood insurance. Zone X is moderate or low risk, flood is not required by those lenders, and it is often inexpensive. Florida homeowners with Citizens must carry flood no matter the zone. Floridian Policy Pros quotes NFIP and private flood statewide: call {PHONE}.</p>
+<h2>What each zone means</h2>
+<ul class="checks">
+<li><strong>Zone X (shaded or unshaded):</strong> moderate to low risk. Not required by federally backed lenders, but floods still happen here, especially from heavy rain.</li>
+<li><strong>Zone A and AE:</strong> high risk, about a 1% chance of flooding each year. AE includes a base flood elevation that affects price.</li>
+<li><strong>Zone VE:</strong> coastal high risk with storm-surge waves. Usually the highest flood prices.</li>
+</ul>
+<h2>How to look up your zone</h2>
+<ol>
+<li>Go to FEMA's Flood Map Service Center at msc.fema.gov and search your address.</li>
+<li>Or use your county's flood map viewer, which may show newer preliminary maps.</li>
+<li>Or send us your address and we will look it up and quote at the same time.</li>
+</ol>
+<h2>Zone is not the whole price</h2>
+<p>Since FEMA's Risk Rating 2.0, NFIP prices use property-specific factors like distance to water, elevation and rebuilding cost, not just the zone. An elevation certificate can still help, especially for older homes in AE zones, and private flood carriers price elevation their own way. That is why we quote both.</p>
+<p>Related: <a href="/flood-insurance">Florida flood insurance quotes</a>, <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood requirement</a> and the <a href="/blog/flood-insurance-west-palm-beach-guide">West Palm Beach flood guide</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: FEMA Flood Map Service Center and National Flood Insurance Program guidance; Florida Statutes section 627.351(6) for Citizens. This is general information; zones and prices vary by property.</p>
+""", faqs=FZ_FAQ, form="guide-flood-zones", form_default="Flood", kicker="Insurance guide", article="2026-12-05",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/florida-flood-zones", "Florida flood zones")], sitemap_priority="0.8")
+
+AR_FAQ = [
+    ("What car insurance is required in Florida?",
+     "Every registered vehicle with four or more wheels must carry at least $10,000 of personal injury protection (PIP) and $10,000 of property damage liability (PDL). Bodily injury liability is not required for most drivers, but it is strongly recommended."),
+    ("I just moved to Florida. When do I need Florida insurance?",
+     "Once your vehicle has been in Florida for more than 90 days in the last 365, Florida requires Florida PIP and PDL coverage, and you will need it to register the vehicle here. Start the quote before you visit the tax collector's office."),
+    ("What is an FR-44 in Florida?",
+     "An FR-44 is a certificate your insurer files with the state after certain DUI convictions. It requires much higher liability limits than normal: $100,000 per person and $300,000 per accident for bodily injury and $50,000 for property damage."),
+    ("What is an SR-22 in Florida?",
+     "An SR-22 is a certificate of insurance an insurer files to prove you carry coverage after certain license suspensions or violations. It usually requires bodily injury liability of at least $10,000 per person and $20,000 per accident, plus $10,000 property damage."),
+    ("What happens if my Florida auto insurance lapses?",
+     "The state can suspend your driver license and registration until you show proof of coverage and pay a reinstatement fee. Keep coverage active the whole time the car is registered, or surrender the plate first."),
+]
+page("/blog/florida-auto-insurance-requirements", "Florida Auto Insurance Requirements: PIP, PDL, SR-22, FR-44",
+     "Florida minimum car insurance, rules for new residents, SR-22 and FR-44 limits, and what happens if coverage lapses. Call 561-777-0777.",
+     "Florida Auto Insurance Requirements",
+     "The legal minimum, what new residents need, and the SR-22 and FR-44 rules.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> Florida requires $10,000 of personal injury protection (PIP) and $10,000 of property damage liability (PDL) on every registered vehicle. Bodily injury liability is not required for most drivers, but without it you can be sued personally. After certain violations Florida requires an SR-22, and after a DUI an FR-44 with $100,000/$300,000/$50,000 limits. Floridian Policy Pros quotes auto insurance statewide, including SR-22 and FR-44 filings: call {PHONE}.</p>
+<h2>The Florida minimum</h2>
+<ul class="checks">
+<li><strong>PIP, $10,000:</strong> pays 80% of your medical costs and 60% of lost wages after a crash, regardless of fault, within the limit.</li>
+<li><strong>PDL, $10,000:</strong> pays for damage you cause to someone else's property.</li>
+<li><strong>Not included:</strong> bodily injury liability, uninsured motorist, and coverage for your own car (collision and comprehensive). Most drivers should add these.</li>
+</ul>
+<h2>New to Florida?</h2>
+<p>If your car has been in Florida for more than 90 days in the past year, you need a Florida policy with PIP and PDL, and you will need it to register the car. Bring your current declarations page and your out-of-state registration and we can usually quote the same day.</p>
+<h2>SR-22 and FR-44</h2>
+<ul class="checks">
+<li><strong>SR-22:</strong> proof of insurance filed by your insurer after some license suspensions and violations.</li>
+<li><strong>FR-44:</strong> required after certain DUI convictions, with liability limits of $100,000 per person, $300,000 per accident and $50,000 property damage.</li>
+<li>Not every carrier files them. An independent agency can compare the ones that do.</li>
+</ul>
+<p>Related: <a href="/auto-insurance">Florida auto insurance quotes</a> and <a href="/blog/cheap-car-insurance-west-palm-beach">7 ways to pay less on car insurance</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: Florida Statutes sections 627.733 and 627.736 (PIP), 324.022 (property damage liability), 324.023 (FR-44) and Florida Department of Highway Safety and Motor Vehicles insurance requirements. This is general information; requirements depend on your record and vehicle.</p>
+""", faqs=AR_FAQ, form="guide-fl-auto-requirements", form_default="Auto", kicker="Insurance guide", article="2026-12-05",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/florida-auto-insurance-requirements", "Florida auto requirements")], sitemap_priority="0.8")
+
 page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
      "Plain-English Florida insurance guides on flood, homeowners and hurricane deductibles from a West Palm Beach agency. Call 561-777-0777.",
      "Florida Insurance Guides",
      "Plain-English answers from a licensed West Palm Beach agent.",
      """
-<div class="grid"><a class="card" href="/blog/home-insurance-west-palm-beach"><h3>Home Insurance in West Palm Beach</h3><p>What drives the price and 6 ways to lower your rate.</p></a>
+<div class="grid"><a class="card" href="/blog/condo-insurance-florida"><h3>Florida Condo Insurance (HO-6)</h3><p>Master policy vs. HO-6, loss assessment and flood.</p></a>
+<a class="card" href="/blog/florida-flood-zones"><h3>Florida Flood Zones Explained</h3><p>What X, A, AE and VE mean and when flood is required.</p></a>
+<a class="card" href="/blog/florida-auto-insurance-requirements"><h3>Florida Auto Insurance Requirements</h3><p>PIP and PDL minimums, new residents, SR-22 and FR-44.</p></a>
+<a class="card" href="/blog/home-insurance-west-palm-beach"><h3>Home Insurance in West Palm Beach</h3><p>What drives the price and 6 ways to lower your rate.</p></a>
 <a class="card" href="/blog/cheap-car-insurance-west-palm-beach"><h3>Cheap Car Insurance in West Palm Beach</h3><p>Florida minimums and 7 ways to pay less.</p></a>
 <a class="card" href="/blog/leaving-citizens-insurance-florida"><h3>Leaving Citizens Property Insurance</h3><p>Takeout offers, the 20% rule and switching without a gap.</p></a>
 <a class="card" href="/blog/hurricane-insurance-checklist-florida"><h3>Hurricane Insurance Checklist</h3><p>What to check before June 1, what to document and what to do after a storm.</p></a>
@@ -1223,6 +1338,9 @@ page("/florida-insurance", "Florida Home, Flood & Auto Insurance Agency | Statew
 <p><a href="/insurance-agency/miami-dade">Miami-Dade</a> · <a href="/insurance-agency/broward">Broward County</a> · <a href="/insurance-agency/orlando">Orlando</a> · <a href="/insurance-agency/tampa">Tampa</a> · <a href="/insurance-agency/jacksonville">Jacksonville</a> · <a href="/areas-we-serve">Palm Beach County cities</a></p>
 <h2>Florida insurance questions, answered</h2>
 <ul>
+<li><a href="/blog/florida-flood-zones">What is my Florida flood zone, and do I need flood insurance?</a></li>
+<li><a href="/blog/condo-insurance-florida">What condo insurance (HO-6) do I need in Florida?</a></li>
+<li><a href="/blog/florida-auto-insurance-requirements">What car insurance does Florida require?</a></li>
 <li><a href="/blog/leaving-citizens-insurance-florida">How to leave Citizens Property Insurance</a></li>
 <li><a href="/blog/citizens-flood-insurance-requirement">Does Citizens require flood insurance?</a></li>
 <li><a href="/blog/roof-age-home-insurance-florida">How old can a roof be for insurance in Florida?</a></li>
