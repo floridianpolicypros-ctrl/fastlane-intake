@@ -56,7 +56,8 @@ ORG = {
                "https://www.facebook.com/profile.php?id=61558585990114",
                "https://www.yelp.com/biz/floridian-policy-pros-west-palm-beach",
                "https://ezlocal.com/fl/west-palm-beach/independent-insurance-agency/0919953986",
-               "https://g.page/r/CQSdbFe48xNYEBM"],
+               "https://g.page/r/CQSdbFe48xNYEBM",
+               "https://www.youtube.com/channel/UC2DOJArlx52loC1sQs25J8w"],
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Insurance", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
         ["Homeowners insurance", "Flood insurance", "Auto insurance", "Condo insurance", "Renters insurance",
