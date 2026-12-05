@@ -61,7 +61,9 @@ ORG = {
 }
 
 ALT = {"/": "/seguro-en-espanol", "/homeowners-insurance": "/es/seguro-de-casa", "/flood-insurance": "/es/seguro-de-inundacion",
-       "/auto-insurance": "/es/seguro-de-auto", "/contact-us": "/es/contacto"}
+       "/auto-insurance": "/es/seguro-de-auto", "/contact-us": "/es/contacto",
+       "/blog/leaving-citizens-insurance-florida": "/es/salir-de-citizens", "/blog/wind-mitigation-inspection-florida": "/es/mitigacion-de-viento",
+       "/blog/condo-insurance-florida": "/es/seguro-de-condominio", "/blog/hurricane-insurance-checklist-florida": "/es/lista-seguro-huracan"}
 ALT.update({v: k for k, v in list(ALT.items())})
 NAV_ES = [("/seguro-en-espanol", "Inicio"), ("/es/seguro-de-casa", "Casa"), ("/es/seguro-de-inundacion", "Inundación"),
           ("/es/seguro-de-auto", "Auto"), ("/es/contacto", "Contacto"), ("/", "English")]
@@ -572,6 +574,13 @@ page("/seguro-en-espanol", "Seguros en Español West Palm Beach | Floridian Poli
 <li><strong><a href="/es/seguro-de-inundacion">Seguro de inundación</a>:</strong> NFIP y privado, descuentos por elevación con LiDAR, emisión el mismo día disponible.</li>
 <li><strong><a href="/es/seguro-de-auto">Seguro de auto</a>:</strong> PIP, responsabilidad civil, conductor sin seguro, colisión y comprensivo.</li>
 <li><strong>Seguro de negocio:</strong> responsabilidad general, auto comercial y compensación de trabajadores.</li>
+</ul>
+<h2>Guías en español</h2>
+<ul>
+<li><a href="/es/salir-de-citizens">Cómo salir de Citizens: regla del 20% y takeouts</a></li>
+<li><a href="/es/mitigacion-de-viento">Inspección de mitigación de viento y descuentos</a></li>
+<li><a href="/es/seguro-de-condominio">Seguro de condominio (HO-6)</a></li>
+<li><a href="/es/lista-seguro-huracan">Lista de seguro para huracanes</a></li>
 </ul>
 """, faqs=ES_FAQ, form="espanol", kicker="Se habla español", crumbs=[("/", "Inicio"), ("/seguro-en-espanol", "Español")], lang="es", sitemap_priority="0.8")
 
@@ -1172,12 +1181,150 @@ page("/blog/florida-auto-insurance-requirements", "Florida Auto Insurance Requir
 """, faqs=AR_FAQ, form="guide-fl-auto-requirements", form_default="Auto", kicker="Insurance guide", article="2026-12-05",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/florida-auto-insurance-requirements", "Florida auto requirements")], sitemap_priority="0.8")
 
+RN_FAQ = [
+    ("Why did my Florida home insurance go up at renewal?",
+     "The most common reasons are higher reinsurance and rebuilding costs passed on by the carrier, a roof that crossed an age threshold, an expired or missing wind mitigation report, a claim on your record, an increase in your dwelling coverage to match rebuilding costs, or the carrier changing its appetite for your area. Your renewal notice and declarations page show which parts of the premium changed."),
+    ("Can I switch home insurance companies before my renewal date?",
+     "Yes. You can move to a new carrier at any time. The cleanest way is to bind the new policy to start on your renewal date, or on the day you choose, and cancel the old policy effective the same day so there is no gap. If you cancel mid-term, the old carrier refunds the unearned premium."),
+    ("Will a wind mitigation inspection lower my renewal?",
+     "Often, yes. Florida law requires insurers to offer credits for wind-resistant features like roof shape, roof-to-wall connections and opening protection. A report older than five years usually needs to be redone, and a missing report means you may be paying for features your home already has."),
+    ("Should I raise my hurricane deductible to lower my premium?",
+     "It can lower the premium, but only choose a deductible you could actually pay after a storm. A 5% hurricane deductible on a $400,000 dwelling limit is $20,000 out of pocket. We show you the premium at 2%, 5% and 10% side by side so you can decide."),
+    ("Is Citizens cheaper than a private insurer?",
+     "Sometimes, but not always, and Citizens has eligibility rules. If a private carrier offers comparable coverage within 20% of your Citizens renewal premium, you may not be eligible to renew with Citizens. We compare both before you decide."),
+]
+page("/blog/home-insurance-renewal-increase-florida", "Florida Home Insurance Went Up at Renewal? What to Do",
+     "Why Florida home insurance renewals go up and 7 steps to lower yours: wind mitigation, roof, deductible and re-shopping. Free review: 561-777-0777.",
+     "Florida Home Insurance Renewal Went Up? What to Do Next",
+     "Why the premium changed, what you can control, and how to compare before your renewal date.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> If your Florida home insurance renewal went up, don't just pay it. Read the declarations page to see what changed, make sure you're getting every wind mitigation credit, check your roof documentation and hurricane deductible, and have an independent agent compare other carriers before the renewal date. You can switch at any time without a gap in coverage. Send us your renewal notice and we'll compare 30+ A-rated carriers: {PHONE}.</p>
+<h2>Why Florida renewals go up</h2>
+<ul class="checks">
+<li><strong>Carrier rate changes.</strong> Reinsurance, rebuilding and legal costs are filed with Florida's Office of Insurance Regulation and passed on to every policy the carrier writes.</li>
+<li><strong>Higher dwelling coverage.</strong> Many carriers raise the dwelling limit each year to keep up with construction costs, and the premium follows.</li>
+<li><strong>Roof age.</strong> As a roof gets older, some carriers charge more or require an inspection to keep the policy.</li>
+<li><strong>Missing or old wind mitigation report.</strong> Without a current report, you can lose credits your home qualifies for.</li>
+<li><strong>Claims.</strong> A recent claim can raise the premium or limit which carriers will write the home.</li>
+</ul>
+<h2>7 steps before you pay the renewal</h2>
+<ol>
+<li>Compare this year's declarations page with last year's: dwelling limit, deductibles, discounts and endorsements.</li>
+<li>Check that your wind mitigation credits are applied. If the report is missing or older than five years, <a href="/blog/wind-mitigation-inspection-florida">get a new wind mitigation inspection</a>.</li>
+<li>Gather your roof permit or replacement date. See <a href="/blog/roof-age-home-insurance-florida">how roof age affects Florida home insurance</a>.</li>
+<li>Look at your <a href="/blog/hurricane-deductible-florida">hurricane deductible</a> in dollars, and ask for the price at other deductible options.</li>
+<li>Make sure the dwelling limit matches what it would cost to rebuild, not the market value.</li>
+<li>Ask about bundling home and auto and other discounts.</li>
+<li>Have an independent agent re-shop the policy across many carriers, and bind the new policy to start the day the old one ends.</li>
+</ol>
+<h2>If you're with Citizens</h2>
+<p>Citizens policyholders face extra rules: the 20% eligibility rule, takeout offers and the flood insurance requirement. Read <a href="/blog/leaving-citizens-insurance-florida">how to leave Citizens</a> and <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood requirement</a>.</p>
+<p>Related: <a href="/homeowners-insurance">homeowners insurance in West Palm Beach</a>, <a href="/blog/home-insurance-west-palm-beach">how to lower home insurance in West Palm Beach</a> and <a href="/florida-insurance">insurance anywhere in Florida</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Source: Florida Statutes section 627.0629 (wind mitigation credits) and section 627.351(6) (Citizens eligibility). This is general information; your price depends on your home and the carrier.</p>
+""", faqs=RN_FAQ, form="guide-renewal", form_default="Homeowners", kicker="Insurance guide", article="2026-12-05",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/home-insurance-renewal-increase-florida", "Renewal went up")], sitemap_priority="0.8")
+
+ESC_FAQ = [
+    ("¿Puedo salir de Citizens en cualquier momento?",
+     "Sí. Puede cambiarse a una aseguradora privada cuando quiera, y Citizens le devuelve la prima no usada. Lo mejor es activar la póliza nueva primero y cancelar Citizens el mismo día para no quedarse sin cobertura."),
+    ("¿Qué es la regla del 20% de Citizens?",
+     "Si una aseguradora privada le ofrece una cobertura comparable por no más de 20% por encima de su renovación con Citizens, es posible que ya no pueda renovar con Citizens. Por eso conviene que un agente revise cualquier oferta antes de su renovación."),
+    ("¿Qué es una oferta de takeout?",
+     "Es una oferta de una aseguradora privada aprobada en Florida para quedarse con su póliza de Citizens. Compare la cobertura, los deducibles y el precio línea por línea antes de aceptarla."),
+    ("¿Citizens exige seguro de inundación?",
+     "Sí. Citizens está exigiendo póliza de inundación por etapas, y para el 1 de enero de 2027 aplica a todas sus pólizas de vivienda. Cotizamos inundación del NFIP y privada."),
+]
+page("/es/salir-de-citizens", "Cómo salir de Citizens en Florida: regla del 20% y takeouts",
+     "Cómo salir de Citizens Property Insurance sin quedarse sin cobertura, la regla del 20% y las ofertas de takeout. Revisión gratis en español: 561-777-0777.",
+     "Cómo salir de Citizens Property Insurance",
+     "Ofertas de takeout, la regla del 20% y cómo cambiarse sin quedarse sin cobertura. Se habla español.",
+     f"""
+<p class="answer"><strong>En resumen:</strong> Puede salir de Citizens Property Insurance y pasarse a una aseguradora privada en cualquier momento, y Citizens le devuelve la prima no usada. Por la regla del 20%, si una aseguradora privada le ofrece cobertura comparable por no más de 20% por encima de su renovación con Citizens, es posible que ya no pueda renovar con Citizens. Mándenos su página de declaraciones y comparamos más de 30 aseguradoras: {PHONE}.</p>
+<h2>Cómo cambiarse sin quedarse sin cobertura</h2>
+<ul class="checks">
+<li>Envíenos su página de declaraciones de Citizens, el año del techo y cualquier reporte de mitigación de viento o inspección de 4 puntos.</li>
+<li>Comparamos aseguradoras privadas contra su renovación de Citizens, más la póliza de inundación que Citizens exige.</li>
+<li>Active la póliza nueva primero y cancele Citizens con la misma fecha. Citizens le devuelve la prima no usada.</li>
+<li>Avísele a su compañía hipotecaria para que el escrow le pague a la aseguradora correcta.</li>
+</ul>
+<h2>Ofertas de takeout</h2>
+<p>Las aseguradoras privadas aprobadas por la Oficina de Regulación de Seguros de Florida pueden ofrecer quedarse con pólizas de Citizens. Si recibe una carta de takeout, compare la cobertura, los deducibles y el precio. Una oferta comparable puede afectar si puede seguir con Citizens, así que conviene revisarla con un agente.</p>
+<p>Relacionado: <a href="/es/seguro-de-casa">seguro de casa</a>, <a href="/es/seguro-de-inundacion">seguro de inundación</a> y <a href="/es/mitigacion-de-viento">inspección de mitigación de viento</a>. <a href="/blog/leaving-citizens-insurance-florida">English version</a>.</p>
+<p class="note">Escrito por Carlos Sevilla, agente de seguros con licencia en Florida, Floridian Policy Pros. Fuente: Estatutos de Florida sección 627.351(6) y reglas de elegibilidad de Citizens Property Insurance Corporation. Información general; la elegibilidad depende de su póliza y las ofertas que reciba.</p>
+""", faqs=ESC_FAQ, form="es-citizens", form_default="Citizens review", lang="es", kicker="Guía de seguros", article="2026-12-05",
+     crumbs=[("/seguro-en-espanol", "Inicio"), ("/es/salir-de-citizens", "Salir de Citizens")])
+
+EMV_FAQ = [
+    ("¿Qué es una inspección de mitigación de viento?",
+     "Es una inspección de su casa que documenta las características que la protegen del viento: la forma del techo, cómo está sujeto el techo a las paredes, el tipo de cubierta y las protecciones de puertas y ventanas. Las aseguradoras usan el formulario oficial de Florida (OIR-B1-1802) para aplicar descuentos."),
+    ("¿Cuánto puedo ahorrar con la mitigación de viento?",
+     "Depende de la casa y la aseguradora. La ley de Florida exige que las aseguradoras ofrezcan descuentos por estas características, y en muchas casas el ahorro en la parte de viento de la prima es importante. Le mostramos el precio con y sin el reporte."),
+    ("¿Cuánto dura el reporte de mitigación de viento?",
+     "Las aseguradoras normalmente aceptan reportes de hasta cinco años, siempre que la casa no haya cambiado. Si cambió el techo o puso protección contra huracanes, vale la pena hacer uno nuevo."),
+    ("¿Quién puede hacer la inspección?",
+     "Inspectores de vivienda con licencia, contratistas generales o de construcción, ingenieros y arquitectos autorizados en Florida. Firman el formulario OIR-B1-1802."),
+]
+page("/es/mitigacion-de-viento", "Inspección de mitigación de viento en Florida: descuentos",
+     "Qué revisa la inspección de mitigación de viento en Florida, cuánto ahorra en su seguro de casa y cuánto dura el reporte. Llame al 561-777-0777.",
+     "Inspección de mitigación de viento en Florida",
+     "Qué revisa el inspector, qué descuentos exige la ley de Florida y cómo usar el reporte para pagar menos.",
+     f"""
+<p class="answer"><strong>En resumen:</strong> La inspección de mitigación de viento documenta las características de su casa que resisten huracanes: la forma del techo, la sujeción del techo a las paredes, la cubierta y la protección de puertas y ventanas. La ley de Florida exige que las aseguradoras ofrezcan descuentos por esas características, así que un reporte vigente puede bajar la parte de viento de su prima. Mándenos su reporte y lo cotizamos con más de 30 aseguradoras: {PHONE}.</p>
+<h2>Qué revisa el inspector</h2>
+<ul class="checks">
+<li><strong>Código de construcción.</strong> Si la casa cumple con el Código de Construcción de Florida de 2001 o posterior.</li>
+<li><strong>Cubierta del techo.</strong> El tipo de techo y la fecha del permiso.</li>
+<li><strong>Sujeción de la cubierta.</strong> Cómo están clavadas las placas del techo.</li>
+<li><strong>Conexión techo-pared.</strong> Clips, amarres o dobles amarres.</li>
+<li><strong>Forma del techo.</strong> Los techos a cuatro aguas (hip) suelen recibir más descuento.</li>
+<li><strong>Barrera secundaria de agua.</strong> Una capa extra bajo la cubierta.</li>
+<li><strong>Protección de aberturas.</strong> Ventanas y puertas de impacto o contraventanas aprobadas.</li>
+</ul>
+<h2>Cómo usar el reporte</h2>
+<p>Envíe el formulario OIR-B1-1802 firmado a su agente. Si su póliza no muestra los descuentos, pida que lo apliquen. Al cambiar de aseguradora, mande el mismo reporte para no perder los créditos.</p>
+<p>Relacionado: <a href="/es/seguro-de-casa">seguro de casa</a>, <a href="/es/salir-de-citizens">cómo salir de Citizens</a> y <a href="/es/lista-seguro-huracan">lista de seguro para huracanes</a>. <a href="/blog/wind-mitigation-inspection-florida">English version</a>.</p>
+<p class="note">Escrito por Carlos Sevilla, agente de seguros con licencia en Florida, Floridian Policy Pros. Fuente: Estatutos de Florida sección 627.0629 y el formulario OIR-B1-1802 de la Oficina de Regulación de Seguros. Información general; los descuentos dependen de la aseguradora.</p>
+""", faqs=EMV_FAQ, form="es-mitigacion", form_default="Homeowners", lang="es", kicker="Guía de seguros", article="2026-12-05",
+     crumbs=[("/seguro-en-espanol", "Inicio"), ("/es/mitigacion-de-viento", "Mitigación de viento")])
+
+ECO_FAQ = [
+    ("¿Qué seguro de condominio necesito en Florida?",
+     "La mayoría de los dueños necesitan una póliza HO-6. Cubre lo que no cubre la póliza maestra de la asociación, normalmente paredes interiores, pisos, gabinetes y accesorios, más sus pertenencias, responsabilidad civil, gastos de vivienda adicionales y derramas (loss assessment). Los documentos del condominio dicen dónde termina la póliza maestra."),
+    ("¿Qué es la cobertura de derramas (loss assessment)?",
+     "Paga su parte cuando la asociación les cobra a todos los dueños después de un daño cubierto, por ejemplo cuando el deducible de huracán de la póliza maestra se reparte entre las unidades."),
+    ("¿La HO-6 cubre inundación?",
+     "No. La inundación es una póliza aparte. La póliza de inundación de la asociación, si existe, cubre el edificio, no sus acabados interiores ni sus pertenencias."),
+    ("¿Qué documentos necesito para cotizar?",
+     "Su página de declaraciones si ya tiene póliza, el año de construcción y el número de pisos del edificio, y la parte de los documentos del condominio que describe lo que cubre la póliza maestra."),
+]
+page("/es/seguro-de-condominio", "Seguro de condominio (HO-6) en Florida: qué necesita",
+     "Seguro de condominio HO-6 en Florida: qué cubre la póliza maestra, qué le toca al dueño, derramas e inundación. Cotización en español: 561-777-0777.",
+     "Seguro de condominio (HO-6) en Florida",
+     "Qué cubre la asociación, qué le toca a usted y cuánta cobertura de derramas conviene tener.",
+     f"""
+<p class="answer"><strong>En resumen:</strong> Si es dueño de un condominio en Florida, normalmente necesita una póliza HO-6. Cubre lo que no cubre la póliza maestra de la asociación: paredes interiores, pisos, gabinetes, sus pertenencias, responsabilidad civil y derramas. La ley de condominios de Florida, sección 718.111(11), divide la responsabilidad entre la asociación y el dueño. Mándenos sus documentos y le cotizamos la HO-6 correcta: {PHONE}.</p>
+<h2>Qué cubre una póliza HO-6</h2>
+<ul class="checks">
+<li><strong>Interior de la unidad.</strong> Paredes interiores, pisos, gabinetes, accesorios y mejoras.</li>
+<li><strong>Pertenencias.</strong> Muebles, ropa y aparatos.</li>
+<li><strong>Responsabilidad civil.</strong> Si alguien se lastima en su unidad o usted causa daño a otra.</li>
+<li><strong>Gastos de vivienda adicionales.</strong> Hotel o alquiler si no puede vivir en la unidad después de un daño cubierto.</li>
+<li><strong>Derramas (loss assessment).</strong> Su parte cuando la asociación cobra a todos los dueños después de un daño cubierto.</li>
+</ul>
+<h2>Inundación</h2>
+<p>La HO-6 no cubre inundación. Una póliza de inundación para la unidad suele ser económica y cubre lo que la póliza de la asociación no cubre. <a href="/es/seguro-de-inundacion">Seguro de inundación</a>.</p>
+<p>Relacionado: <a href="/es/seguro-de-casa">seguro de casa</a> y <a href="/es/lista-seguro-huracan">lista de seguro para huracanes</a>. <a href="/blog/condo-insurance-florida">English version</a>.</p>
+<p class="note">Escrito por Carlos Sevilla, agente de seguros con licencia en Florida, Floridian Policy Pros. Fuente: Estatutos de Florida sección 718.111(11). Información general; la cobertura depende de su póliza y de los documentos del condominio.</p>
+""", faqs=ECO_FAQ, form="es-condominio", form_default="Condo or renters", lang="es", kicker="Guía de seguros", article="2026-12-05",
+     crumbs=[("/seguro-en-espanol", "Inicio"), ("/es/seguro-de-condominio", "Seguro de condominio")])
+
 page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
      "Plain-English Florida insurance guides on flood, homeowners and hurricane deductibles from a West Palm Beach agency. Call 561-777-0777.",
      "Florida Insurance Guides",
      "Plain-English answers from a licensed West Palm Beach agent.",
      """
-<div class="grid"><a class="card" href="/blog/condo-insurance-florida"><h3>Florida Condo Insurance (HO-6)</h3><p>Master policy vs. HO-6, loss assessment and flood.</p></a>
+<div class="grid"><a class="card" href="/blog/home-insurance-renewal-increase-florida"><h3>Florida Home Insurance Renewal Went Up?</h3><p>Why it happened and 7 steps before you pay it.</p></a>
+<a class="card" href="/blog/condo-insurance-florida"><h3>Florida Condo Insurance (HO-6)</h3><p>Master policy vs. HO-6, loss assessment and flood.</p></a>
 <a class="card" href="/blog/florida-flood-zones"><h3>Florida Flood Zones Explained</h3><p>What X, A, AE and VE mean and when flood is required.</p></a>
 <a class="card" href="/blog/florida-auto-insurance-requirements"><h3>Florida Auto Insurance Requirements</h3><p>PIP and PDL minimums, new residents, SR-22 and FR-44.</p></a>
 <a class="card" href="/blog/home-insurance-west-palm-beach"><h3>Home Insurance in West Palm Beach</h3><p>What drives the price and 6 ways to lower your rate.</p></a>
@@ -1372,6 +1519,7 @@ page("/florida-insurance", "Florida Home, Flood & Auto Insurance Agency | Statew
 <li><a href="/blog/florida-flood-zones">What is my Florida flood zone, and do I need flood insurance?</a></li>
 <li><a href="/blog/condo-insurance-florida">What condo insurance (HO-6) do I need in Florida?</a></li>
 <li><a href="/blog/florida-auto-insurance-requirements">What car insurance does Florida require?</a></li>
+<li><a href="/blog/home-insurance-renewal-increase-florida">Why did my Florida home insurance go up at renewal?</a></li>
 <li><a href="/blog/leaving-citizens-insurance-florida">How to leave Citizens Property Insurance</a></li>
 <li><a href="/blog/citizens-flood-insurance-requirement">Does Citizens require flood insurance?</a></li>
 <li><a href="/blog/roof-age-home-insurance-florida">How old can a roof be for insurance in Florida?</a></li>
