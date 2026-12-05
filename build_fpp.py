@@ -52,7 +52,11 @@ ORG = {
     "priceRange": "Free quotes",
     "identifier": {"@type": "PropertyValue", "name": "Florida DFS agency license", "value": "L110695"},
     "founder": {"@type": "Person", "name": "Carlos Sevilla", "jobTitle": "Licensed Florida insurance agent"},
-    "sameAs": ["https://www.instagram.com/floridianpolicypros/"],
+    "sameAs": ["https://www.instagram.com/floridianpolicypros/",
+               "https://www.facebook.com/profile.php?id=61558585990114",
+               "https://www.yelp.com/biz/floridian-policy-pros-west-palm-beach",
+               "https://ezlocal.com/fl/west-palm-beach/independent-insurance-agency/0919953986",
+               "https://g.page/r/CQSdbFe48xNYEBM"],
     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Insurance", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
         ["Homeowners insurance", "Flood insurance", "Auto insurance", "Condo insurance", "Renters insurance",
