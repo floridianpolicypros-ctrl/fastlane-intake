@@ -316,7 +316,67 @@ export async function onRequestPost(context) {
     return j({ ok: true, status: d.status, pageCount: (d.documentPageDetails && d.documentPageDetails.length) || d.pageCount || null, count: fields.length, fields });
   }
 
-  if (action === "signlink") {
+    /* REDELIVER — post a packet that BoldSign already holds to the office again.
+
+     The office-copy email was only added to the Completed handler on 20 Nov.
+     Six packets signed before that date reached the client and never reached
+     the agency at all: they exist in BoldSign and nowhere else, which is why
+     the office reports packets it cannot find. There was no way to re-send
+     one without re-sending the whole envelope for signature, which would
+     have asked people to sign a second time.
+
+     The destination is NOT taken from the request. It is always the agency
+     mailbox, so this endpoint cannot be used to post somebody's licence and
+     signature to an address of the caller's choosing. The worst it can do is
+     send the office a copy of its own paperwork. */
+  if (action === "redeliver") {
+    if (!b.documentId) return j({ ok: false, error: "documentId is required" }, 400);
+    if (!env.RESEND_API_KEY) return j({ ok: false, error: "RESEND_API_KEY is not configured" }, 500);
+
+    const dl = await fetch(API + "/v1/document/download?documentId=" + encodeURIComponent(b.documentId),
+      { headers: { "X-API-KEY": env.BOLDSIGN_KEY } });
+    if (!dl.ok) return j({ ok: false, status: dl.status, error: "BoldSign would not release that document" }, 502);
+    const b64 = toBase64(new Uint8Array(await dl.arrayBuffer()));
+
+    /* The defendant's name lives on the document title, the same place the
+       Completed handler reads it from, so a resent packet is filed under the
+       name the office would search for. */
+    let defName = "";
+    try {
+      const pr = await fetch(API + "/v1/document/properties?documentId=" + encodeURIComponent(b.documentId),
+        { headers: { "X-API-KEY": env.BOLDSIGN_KEY } });
+      if (pr.ok) {
+        const pd = await pr.json();
+        const parts = String((pd && pd.messageTitle) || (pd && pd.documentTitle) || "").split("\u2014");
+        if (parts.length > 1) defName = parts[parts.length - 1].trim();
+      }
+    } catch (_) {}
+
+    const label = defName || String(b.label || "").trim() || b.documentId;
+    const rcpt = String(b.receiptNo || "").trim();
+    const file = label.replace(/[^A-Za-z0-9]+/g, "-") + "-indemnitor-packet" + (rcpt ? "-" + rcpt : "") + ".pdf";
+
+    const sent = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: env.FROM_ADDRESS || "Bail Bond Release Center <onboarding@resend.dev>",
+        to: [String(env.AGENCY_BCC || "bailbondreleasecenter@gmail.com").trim()],
+        subject: label + " indemnitor paperwork to print" + (rcpt ? " \u2014 " + rcpt : "") + " \u2014 RESENT FROM ARCHIVE",
+        text: "This packet was signed but never reached the office when it was executed.\n\n"
+          + "Defendant .. " + label + "\n"
+          + "Receipt .... " + (rcpt || "(none)") + "\n"
+          + "Document ... " + b.documentId + "\n\n"
+          + "It is attached, executed, exactly as BoldSign holds it. Check the payment\n"
+          + "on this file separately - this message says nothing about whether it was paid.",
+        attachments: [{ filename: file, content: b64 }]
+      })
+    });
+    const res = await sent.json().catch(() => ({}));
+    return j({ ok: sent.ok, defName, file, id: res.id, error: sent.ok ? undefined : (res.message || "Send failed") });
+  }
+
+if (action === "signlink") {
     if (!b.documentId) return j({ ok: false, error: "documentId is required" }, 400);
     const v = await isVerified(env, b.email || b.phone);
     if (!v.ok) return j({ ok: false, error: v.why, needsVerification: true }, 403);
