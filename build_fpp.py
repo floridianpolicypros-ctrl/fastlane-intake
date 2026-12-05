@@ -46,7 +46,8 @@ ORG = {
                    {"@type": "City", "name": "Lake Worth Beach"}, {"@type": "City", "name": "Boynton Beach"},
                    {"@type": "City", "name": "Delray Beach"}, {"@type": "City", "name": "Boca Raton"},
                    {"@type": "City", "name": "Palm Beach Gardens"}, {"@type": "City", "name": "Jupiter"},
-                   {"@type": "City", "name": "Royal Palm Beach"}, {"@type": "City", "name": "Greenacres"}],
+                   {"@type": "City", "name": "Royal Palm Beach"}, {"@type": "City", "name": "Greenacres"},
+                   {"@type": "City", "name": "Palm Springs"}, {"@type": "City", "name": "Riviera Beach"}],
     "knowsLanguage": ["en", "es"],
     "priceRange": "Free quotes",
     "identifier": {"@type": "PropertyValue", "name": "Florida DFS agency license", "value": "L110695"},
@@ -1232,6 +1233,36 @@ CITIES = [
      "flood": "Communities built around lakes and golf course drainage can still flood in heavy rain, so we price flood for every home we quote.",
      "extra": ("Are newer homes in Palm Beach Gardens cheaper to insure?",
                "Often, yes. Homes built to current Florida Building Code usually qualify for larger wind mitigation credits and are easier to place with private carriers. A wind mitigation inspection documents those features so you get the credit.")},
+    {"slug": "greenacres", "name": "Greenacres", "zips": "33415, 33463, 33467",
+     "homes": "affordable single-family homes, townhomes and villas, many in HOA communities, plus apartments along Jog Road and Lake Worth Road",
+     "focus": "Many Greenacres homes were built in the 1970s and 1980s, so the roof's age, a 4-point inspection and a wind mitigation report usually decide which carriers will write the home and at what price. Families also save by bundling home and auto.",
+     "flood": "Canals and retention lakes run through many neighborhoods, and heavy summer rain can flood streets even outside mapped high-risk zones, so lower-cost preferred flood policies are worth pricing.",
+     "extra": ("Is there an insurance agency near Greenacres?",
+               "Yes. Our office at 800 S Congress Ave in West Palm Beach is a short drive from Greenacres. We shop 30+ A-rated carriers for home, auto, flood and business insurance, in English or Spanish, and most clients never need to visit.")},
+    {"slug": "palm-springs", "name": "Palm Springs", "zips": "33406, 33461",
+     "homes": "older single-family homes and condos in a village right next to our office on Congress Avenue",
+     "focus": "A lot of Palm Springs homes predate modern Florida building codes, so we check the roof's age, order a 4-point inspection when a carrier requires one, and look for every wind mitigation credit. Renters and condo owners need their own policies too.",
+     "flood": "Canals connect much of the village, and low spots flood in heavy rain, so we quote NFIP and private flood for every home.",
+     "extra": ("Where is the closest insurance office to Palm Springs, FL?",
+               "Floridian Policy Pros is at 800 S Congress Ave, Suite B, in West Palm Beach, minutes from the Village of Palm Springs. We're open 9 AM to 5 PM every day. Call 561-777-0777 or stop by.")},
+    {"slug": "riviera-beach", "name": "Riviera Beach", "zips": "33404, 33407",
+     "homes": "single-family homes on the mainland, oceanfront condos on Singer Island, and marina and waterfront properties",
+     "focus": "Singer Island condo owners need an HO-6 policy that fits the association's master policy, and coastal homes face higher wind rates, so roof type, opening protection and the hurricane deductible matter. Boat owners can add boat insurance through us too.",
+     "flood": "Oceanfront and Intracoastal properties can face storm surge and need flood coverage, sometimes above the NFIP's $250,000 building limit. We quote NFIP and private flood side by side.",
+     "extra": ("What insurance does a Singer Island condo need?",
+               "Most condo owners need an HO-6 policy for interior walls, fixtures, belongings, liability and loss assessment, plus flood coverage for their unit. The right amounts depend on the association's master policy, so we read it first.")},
+    {"slug": "delray-beach", "name": "Delray Beach", "zips": "33444, 33445, 33446, 33483, 33484",
+     "homes": "historic homes near downtown and Atlantic Avenue, coastal condos, and large 55+ and golf communities west of I-95",
+     "focus": "Older homes near the coast often need a 4-point inspection and a roof review, while 55+ community owners usually need an HO-6 or villa policy matched to the association's coverage. A current wind mitigation report can lower the wind portion of the premium.",
+     "flood": "East of I-95, homes near the Intracoastal and canals can sit in higher-risk flood zones. West Delray communities are often in lower-risk zones where preferred flood rates are affordable.",
+     "extra": ("Can retirees in Delray Beach lower their home insurance?",
+               "Often, yes. A wind mitigation inspection, the right hurricane deductible and bundling home and auto are the main levers, and we compare 30+ carriers at every renewal instead of letting the policy auto-renew.")},
+    {"slug": "boca-raton", "name": "Boca Raton", "zips": "33428, 33431, 33432, 33433, 33434, 33486, 33487, 33496, 33498",
+     "homes": "high-value single-family homes, gated golf and country club communities, waterfront estates and coastal condos",
+     "focus": "Higher-value homes need replacement cost set correctly, scheduled jewelry and art, higher liability limits and often an umbrella policy. Some carriers specialize in high-value Florida homes, and we compare them alongside standard carriers.",
+     "flood": "Waterfront and east Boca homes often need high-limit flood options above the NFIP's $250,000 building limit, which private flood insurers can provide.",
+     "extra": ("Do high-value homes in Boca Raton need special insurance?",
+               "Usually. Homes above standard coverage limits are often better served by carriers that specialize in high-value homes, with guaranteed or extended replacement cost, valuables coverage and higher liability limits. We quote them side by side with standard carriers.")},
 ]
 
 METROS = [
@@ -1377,12 +1408,12 @@ page("/florida-insurance", "Florida Home, Flood & Auto Insurance Agency | Statew
      sitemap_priority="0.9")
 
 page("/areas-we-serve", "Areas We Serve in Palm Beach County | Floridian Policy Pros",
-     "Serving West Palm Beach, Lake Worth Beach, Boynton Beach, Wellington, Royal Palm Beach, Jupiter and Palm Beach Gardens. Call 561-777-0777.",
+     "Insurance agency serving West Palm Beach, Boca Raton, Delray Beach, Boynton Beach, Wellington, Jupiter and all of Palm Beach County. Call 561-777-0777.",
      "Areas We Serve in Palm Beach County",
      "A licensed local agency in West Palm Beach serving homeowners, drivers and businesses across Palm Beach County and Florida.",
      "<div class=\"grid\">" + "".join(f'<a class="card" href="/insurance-agency/{c["slug"]}"><h3>{c["name"]}</h3><p>ZIP {c["zips"].split(",")[0]} and nearby</p></a>' for c in CITIES)
      + '<a class="card" href="/"><h3>West Palm Beach</h3><p>Our home office at 800 S Congress Ave</p></a></div>'
-     + "<p>We also serve Greenacres, Lantana, Delray Beach, Boca Raton and clients across Florida. Call " + PHONE + ".</p>",
+     + "<p>We also serve Lantana, Lake Clarke Shores, Loxahatchee, Tequesta and <a href=\"/florida-insurance\">clients across Florida</a>. Call " + PHONE + ".</p>",
      form="areas", kicker="Service area", crumbs=[("/", "Home"), ("/areas-we-serve", "Areas we serve")], sitemap_priority="0.7")
 
 # ---------------------------------------------------------------- Privacy
