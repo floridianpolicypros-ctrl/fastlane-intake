@@ -380,7 +380,7 @@ page("/homeowners-insurance", "Homeowners Insurance West Palm Beach | Floridian 
 <h2>Condo, renters and landlord policies</h2>
 <p>We also quote condo unit-owner (HO-6), renters (HO-4) and landlord dwelling policies across Palm Beach County.</p>
 <h2>Guides</h2>
-<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
+<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">Home buyer insurance checklist</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
 """, faqs=HO_FAQ, form="homeowners", form_default="Homeowners", kicker="Homeowners insurance", crumbs=[("/", "Home"), ("/homeowners-insurance", "Homeowners insurance")])
 
 # ---------------------------------------------------------------- Flood
@@ -1240,6 +1240,56 @@ page("/blog/palm-beach-county-hurricane-flood-insurance-guide", "Palm Beach Coun
 """, faqs=PBC_FAQ, form="guide-pbc-hurricane", form_default="Homeowners", kicker="Local resource guide", article="2026-12-06",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/palm-beach-county-hurricane-flood-insurance-guide", "Palm Beach County hurricane guide")], sitemap_priority="0.8")
 
+HB_FAQ = [
+    ("When should I shop for homeowners insurance when buying a home in Palm Beach County?",
+     "Start as soon as your offer is accepted, during the inspection period. Your lender needs proof of insurance before closing, and in Florida the age of the roof, the 4-point inspection and the flood zone can change the price or decide which carriers will write the home. Finding that out early leaves time to negotiate or walk away."),
+    ("What documents should I ask the seller for?",
+     "Ask for the current wind mitigation report, any 4-point or roof inspection, the elevation certificate if the home is in a flood zone, the year the roof was replaced with the permit, and the current flood policy declarations if there is one. These documents can lower your premium and speed up a quote."),
+    ("Do I need flood insurance to buy a home in Florida?",
+     "Your lender will require flood insurance if the home is in a FEMA high-risk flood zone (zones starting with A or V) and the loan is federally backed or regulated. Outside those zones it is optional, but homeowners policies exclude flood, so most buyers should price it anyway."),
+    ("Can I take over the seller's flood insurance?",
+     "A National Flood Insurance Program policy can usually be assigned to the buyer when the home is sold. Ask the seller and your agent to compare that with a new NFIP or private flood quote before closing."),
+    ("How long does a new flood policy take to start if I am buying?",
+     "New NFIP flood policies usually have a 30-day waiting period, but the wait does not apply when the flood policy is required in connection with making, increasing or renewing a loan, such as at closing."),
+    ("Does a Florida seller have to tell me about past flooding?",
+     "Florida law (section 689.302, Florida Statutes) requires sellers of residential property to give buyers a flood disclosure, including whether the seller filed a flood insurance claim or received federal flood disaster assistance for the property. Read it before your inspection period ends."),
+]
+page("/blog/buying-a-home-palm-beach-county-insurance-checklist", "Buying a Home in Palm Beach County: Insurance Checklist",
+     "Insurance checklist for Palm Beach County home buyers: what to get from the seller, flood zone checks, roof and 4-point rules, and when to shop before closing.",
+     "Buying a Home in Palm Beach County: The Insurance Checklist",
+     "What to check and what to ask the seller for, from offer to closing day.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> In Palm Beach County, shop for insurance as soon as your offer is accepted, not the week before closing. Ask the seller for the wind mitigation report, roof age and permit, any 4-point inspection and the elevation certificate. Check the FEMA flood zone, because lenders require flood insurance in high-risk zones and homeowners policies exclude flood. An older roof or old electrical, plumbing or water heater can limit which carriers will insure the home. Questions about a home you are buying: {PHONE}.</p>
+<h2>Insurance checklist from offer to closing</h2>
+<ol>
+<li><strong>Day your offer is accepted: get a quote started.</strong> Send your agent the address, the year built and the roof year. Older homes often need a 4-point inspection, and many carriers limit coverage on older roofs. You want to know this during the inspection period.</li>
+<li><strong>Ask the seller for documents.</strong> Wind mitigation report, roof permit, any 4-point or roof inspection, the elevation certificate and the current flood declarations page. A current wind mitigation report can lower the wind part of your premium. See <a href="/blog/wind-mitigation-inspection-florida">wind mitigation inspections</a> and <a href="/blog/4-point-inspection-florida">4-point inspections</a>.</li>
+<li><strong>Look up the flood zone.</strong> Search the address on the <a href="https://msc.fema.gov/portal/home" rel="noopener">FEMA Flood Map Service Center</a> or the county <a href="https://discover.pbc.gov/oem/Pages/Know-Your-Zone.aspx" rel="noopener">Know Your Zone</a> page. Zones starting with A or V mean the lender will require flood coverage. See <a href="/blog/florida-flood-zones">Florida flood zones explained</a>.</li>
+<li><strong>Read the seller's flood disclosure.</strong> Florida sellers must disclose past flood insurance claims and federal flood assistance on the property (section 689.302, Florida Statutes).</li>
+<li><strong>Add your inspector's findings to the quote.</strong> Roof condition, electrical panel type, plumbing material and water heater age all affect eligibility and price.</li>
+<li><strong>Compare deductibles in dollars.</strong> A 2% hurricane deductible on a $500,000 dwelling limit is $10,000. Read <a href="/blog/hurricane-deductible-florida">how hurricane deductibles work</a>.</li>
+<li><strong>Decide on flood coverage.</strong> If the lender requires it, the usual 30-day NFIP wait does not apply to a policy bought for the loan closing. If the seller has an NFIP policy, ask whether it can be assigned to you.</li>
+<li><strong>Send the binder to your lender and title company</strong> at least a week before closing, with the lender's mortgagee clause and loan number on it.</li>
+</ol>
+<h2>Buying a condo or townhome</h2>
+<ul class="checks">
+<li>The association's master policy covers the building. You need an HO-6 for the inside of the unit, your belongings, liability and loss assessments.</li>
+<li>Ask the association for the master policy declarations and its hurricane deductible, so you can set loss assessment coverage high enough.</li>
+<li>Read <a href="/blog/condo-insurance-florida">condo insurance in Florida</a> for how master and HO-6 coverage split.</li>
+</ul>
+<h2>Useful official links for buyers</h2>
+<ul class="checks">
+<li><a href="https://msc.fema.gov/portal/home" rel="noopener">FEMA Flood Map Service Center</a>: official flood zone for any address.</li>
+<li><a href="https://discover.pbc.gov/oem/Pages/Know-Your-Zone.aspx" rel="noopener">Palm Beach County Know Your Zone</a>: evacuation zone and county flood information.</li>
+<li><a href="https://www.floodsmart.gov/" rel="noopener">FloodSmart.gov</a>: how NFIP flood insurance works.</li>
+<li><a href="https://www.citizensfla.com/" rel="noopener">Citizens Property Insurance</a>: Florida's insurer of last resort. See <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood requirement</a>.</li>
+<li><a href="https://www.myfloridacfo.com/division/consumers" rel="noopener">Florida DFS Consumer Services</a>: free help with insurance questions and complaints.</li>
+</ul>
+<p>Also see the <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a>, or <a href="/contact-us">send us the address and closing date</a> for a quote from 30+ A-rated carriers. En español: <a href="/seguro-en-espanol">seguros en español</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros, West Palm Beach. Free to share or link for realtors, lenders, title companies and buyers. Sources: FEMA and FloodSmart.gov (NFIP waiting period and policy assignment), section 689.302, Florida Statutes (seller flood disclosure), Palm Beach County OEM. Checked December 2026. General information, not a coverage determination; carrier rules vary.</p>
+""", faqs=HB_FAQ, form="guide-pbc-home-buyer", form_default="Homeowners", kicker="Local resource guide", article="2026-12-06",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/buying-a-home-palm-beach-county-insurance-checklist", "Home buyer insurance checklist")], sitemap_priority="0.8")
+
 RN_FAQ = [
     ("Why did my Florida home insurance go up at renewal?",
      "The most common reasons are higher reinsurance and rebuilding costs passed on by the carrier, a roof that crossed an age threshold, an expired or missing wind mitigation report, a claim on your record, an increase in your dwelling coverage to match rebuilding costs, or the carrier changing its appetite for your area. Your renewal notice and declarations page show which parts of the premium changed."),
@@ -1382,7 +1432,8 @@ page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
      "Florida Insurance Guides",
      "Plain-English answers from a licensed West Palm Beach agent.",
      """
-<div class="grid"><a class="card" href="/blog/palm-beach-county-hurricane-flood-insurance-guide"><h3>Palm Beach County Hurricane &amp; Flood Insurance Guide</h3><p>Your flood and evacuation zones, official links and a pre-storm checklist.</p></a>
+<div class="grid"><a class="card" href="/blog/buying-a-home-palm-beach-county-insurance-checklist"><h3>Buying a Home in Palm Beach County: Insurance Checklist</h3><p>What to ask the seller for and when to shop before closing.</p></a>
+<a class="card" href="/blog/palm-beach-county-hurricane-flood-insurance-guide"><h3>Palm Beach County Hurricane &amp; Flood Insurance Guide</h3><p>Your flood and evacuation zones, official links and a pre-storm checklist.</p></a>
 <a class="card" href="/blog/home-insurance-renewal-increase-florida"><h3>Florida Home Insurance Renewal Went Up?</h3><p>Why it happened and 7 steps before you pay it.</p></a>
 <a class="card" href="/blog/condo-insurance-florida"><h3>Florida Condo Insurance (HO-6)</h3><p>Master policy vs. HO-6, loss assessment and flood.</p></a>
 <a class="card" href="/blog/florida-flood-zones"><h3>Florida Flood Zones Explained</h3><p>What X, A, AE and VE mean and when flood is required.</p></a>
