@@ -380,7 +380,7 @@ page("/homeowners-insurance", "Homeowners Insurance West Palm Beach | Floridian 
 <h2>Condo, renters and landlord policies</h2>
 <p>We also quote condo unit-owner (HO-6), renters (HO-4) and landlord dwelling policies across Palm Beach County.</p>
 <h2>Guides</h2>
-<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
+<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
 """, faqs=HO_FAQ, form="homeowners", form_default="Homeowners", kicker="Homeowners insurance", crumbs=[("/", "Home"), ("/homeowners-insurance", "Homeowners insurance")])
 
 # ---------------------------------------------------------------- Flood
@@ -424,7 +424,7 @@ page("/flood-insurance", "Flood Insurance West Palm Beach FL | Floridian Policy 
 <h2>Citizens policyholders: the flood requirement</h2>
 <p>Florida law requires Citizens Property Insurance policyholders to carry flood insurance on a phased schedule based on the home's replacement value, with every Citizens personal residential policy required to have flood coverage by January 1, 2027. If you're with Citizens, call us before your renewal.</p>
 <h2>Read more</h2>
-<p><a href="/blog/flood-insurance-west-palm-beach-guide">Flood Insurance in West Palm Beach: 2026 Guide</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood insurance requirement</a></p>
+<p><a href="/blog/flood-insurance-west-palm-beach-guide">Flood Insurance in West Palm Beach: 2026 Guide</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood insurance requirement</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a></p>
 """, faqs=FLOOD_FAQ, form="flood", form_default="Flood", kicker="Flood insurance", crumbs=[("/", "Home"), ("/flood-insurance", "Flood insurance")])
 
 # ---------------------------------------------------------------- Auto
@@ -1186,6 +1186,60 @@ page("/blog/florida-auto-insurance-requirements", "Florida Auto Insurance Requir
 """, faqs=AR_FAQ, form="guide-fl-auto-requirements", form_default="Auto", kicker="Insurance guide", article="2026-12-05",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/florida-auto-insurance-requirements", "Florida auto requirements")], sitemap_priority="0.8")
 
+PBC_FAQ = [
+    ("How do I find my flood zone in Palm Beach County?",
+     "Use Palm Beach County's free flood zone lookup on the county Office of Emergency Management Know Your Zone page, or search your address on the FEMA Flood Map Service Center. Your flood zone (for example AE, X or VE) affects whether a lender requires flood insurance and what it costs. Your evacuation zone is a different map."),
+    ("Is my evacuation zone the same as my flood zone?",
+     "No. Your evacuation zone (A through E in Palm Beach County) tells you when to leave for a storm surge threat. Your FEMA flood zone is used for flood insurance and building rules. Check both on the county Know Your Zone page."),
+    ("How long does a new flood policy take to start?",
+     "A new National Flood Insurance Program policy usually takes 30 days to go into effect, with some exceptions, such as when the policy is required for a loan closing. Private flood policies can have shorter waits. Buy flood coverage well before a storm is named."),
+    ("Does homeowners insurance cover flooding in Florida?",
+     "No. Standard Florida homeowners and condo policies exclude flood damage from rising water. You need a separate flood policy, from the NFIP or a private flood carrier."),
+    ("Where can I get a free wind mitigation inspection in Florida?",
+     "The state's My Safe Florida Home program has offered free wind mitigation inspections and matching grants to eligible homeowners when funded. Check mysafeflhome.com for current availability. A wind mitigation report can lower the wind portion of your premium."),
+    ("Who do I call with an insurance complaint in Florida?",
+     "The Florida Department of Financial Services, Division of Consumer Services, helps with insurance questions, complaints and claim mediation."),
+]
+page("/blog/palm-beach-county-hurricane-flood-insurance-guide", "Palm Beach County Hurricane & Flood Insurance Guide",
+     "Palm Beach County hurricane and flood insurance guide: find your flood and evacuation zone, official county links, and a pre-storm insurance checklist.",
+     "Palm Beach County Hurricane and Flood Insurance Resource Guide",
+     "Official county and state links, your flood and evacuation zones, and an insurance checklist to finish before a storm.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> Before hurricane season, every Palm Beach County homeowner should look up two things, their FEMA flood zone and their county evacuation zone, then check four things on their insurance: hurricane deductible in dollars, flood coverage (homeowners policies exclude flood), wind mitigation credits, and photos of the home and belongings. New NFIP flood policies usually take 30 days to start, so don't wait for a named storm. Questions about your policy: {PHONE}.</p>
+<h2>Official Palm Beach County and Florida resources</h2>
+<ul class="checks">
+<li><a href="https://discover.pbc.gov/oem/Pages/Know-Your-Zone.aspx" rel="noopener">Palm Beach County Know Your Zone</a>: look up your hurricane evacuation zone and flood zone by address.</li>
+<li><a href="https://discover.pbc.gov/oem/Pages/Flood.aspx" rel="noopener">Palm Beach County flood information</a>: county flood zone lookup and flood preparedness.</li>
+<li><a href="https://discover.pbc.gov/oem/Pages/default.aspx" rel="noopener">Palm Beach County Office of Emergency Management</a>: hurricane guide, shelters and AlertPBC emergency alerts.</li>
+<li><a href="https://www.wpb.org/Residents/Hurricane-Readiness-Guide" rel="noopener">City of West Palm Beach Hurricane Readiness Guide</a>: evacuation routes, shelters and the city hotline, (561) 822-2222.</li>
+<li><a href="https://msc.fema.gov/portal/home" rel="noopener">FEMA Flood Map Service Center</a>: official FEMA flood maps for any address.</li>
+<li><a href="https://www.floodsmart.gov/" rel="noopener">FloodSmart.gov</a>: how the National Flood Insurance Program works.</li>
+<li><a href="https://mysafeflhome.com/" rel="noopener">My Safe Florida Home</a>: the state program for wind mitigation inspections and hardening grants, when funded.</li>
+<li><a href="https://www.citizensfla.com/" rel="noopener">Citizens Property Insurance</a>: claims line 866-411-2742 for Citizens policyholders.</li>
+<li><a href="https://www.myfloridacfo.com/division/consumers" rel="noopener">Florida DFS Consumer Services</a>: insurance help, complaints and claim mediation.</li>
+</ul>
+<h2>Pre-storm insurance checklist for Palm Beach County homes</h2>
+<ol>
+<li><strong>Know both zones.</strong> Your evacuation zone tells you when to leave. Your flood zone affects flood insurance price and lender requirements.</li>
+<li><strong>Get flood coverage now.</strong> Homeowners and condo policies exclude flood. Homes outside high-risk zones flood too, and coverage there usually costs less. See <a href="/flood-insurance">flood insurance in West Palm Beach</a> and <a href="/blog/florida-flood-zones">Florida flood zones explained</a>.</li>
+<li><strong>Know your hurricane deductible in dollars.</strong> A 2% deductible on a $400,000 dwelling limit is $8,000. Read <a href="/blog/hurricane-deductible-florida">how Florida hurricane deductibles work</a>.</li>
+<li><strong>Use your wind mitigation credits.</strong> A current report can lower the wind portion of your premium. See <a href="/blog/wind-mitigation-inspection-florida">wind mitigation inspections</a>.</li>
+<li><strong>Document your home.</strong> Take a video of every room, the roof and big-ticket items, and save it to the cloud with your policy declarations page.</li>
+<li><strong>Save your carrier's claim number</strong> and your agent's number in your phone.</li>
+<li><strong>Check renters and condo coverage.</strong> Renters need their own policy for belongings, and condo owners need an HO-6 for the inside of the unit. See <a href="/blog/condo-insurance-florida">condo insurance in Florida</a>.</li>
+</ol>
+<h2>After a storm</h2>
+<ul class="checks">
+<li>Take photos and video of all damage before cleaning up, and keep receipts for emergency repairs.</li>
+<li>Make temporary repairs to prevent more damage (tarp the roof, board windows), but don't make permanent repairs before the adjuster sees it.</li>
+<li>Report the claim to your carrier as soon as you can. Florida law sets deadlines for filing hurricane claims.</li>
+<li>Be careful with door-to-door contractors and anyone asking you to sign over your claim rights.</li>
+</ul>
+<p>Get the full <a href="/blog/hurricane-insurance-checklist-florida">Florida hurricane insurance checklist</a>, or <a href="/contact-us">ask us to review your policy before the season</a>. En español: <a href="/seguro-en-espanol">seguros en español</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros, West Palm Beach. Links point to official Palm Beach County, City of West Palm Beach, FEMA and State of Florida pages, checked December 2026. Free to share or link for HOAs, realtors and neighborhood groups. This is general information, not a coverage determination.</p>
+""", faqs=PBC_FAQ, form="guide-pbc-hurricane", form_default="Homeowners", kicker="Local resource guide", article="2026-12-06",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/palm-beach-county-hurricane-flood-insurance-guide", "Palm Beach County hurricane guide")], sitemap_priority="0.8")
+
 RN_FAQ = [
     ("Why did my Florida home insurance go up at renewal?",
      "The most common reasons are higher reinsurance and rebuilding costs passed on by the carrier, a roof that crossed an age threshold, an expired or missing wind mitigation report, a claim on your record, an increase in your dwelling coverage to match rebuilding costs, or the carrier changing its appetite for your area. Your renewal notice and declarations page show which parts of the premium changed."),
@@ -1328,7 +1382,8 @@ page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
      "Florida Insurance Guides",
      "Plain-English answers from a licensed West Palm Beach agent.",
      """
-<div class="grid"><a class="card" href="/blog/home-insurance-renewal-increase-florida"><h3>Florida Home Insurance Renewal Went Up?</h3><p>Why it happened and 7 steps before you pay it.</p></a>
+<div class="grid"><a class="card" href="/blog/palm-beach-county-hurricane-flood-insurance-guide"><h3>Palm Beach County Hurricane &amp; Flood Insurance Guide</h3><p>Your flood and evacuation zones, official links and a pre-storm checklist.</p></a>
+<a class="card" href="/blog/home-insurance-renewal-increase-florida"><h3>Florida Home Insurance Renewal Went Up?</h3><p>Why it happened and 7 steps before you pay it.</p></a>
 <a class="card" href="/blog/condo-insurance-florida"><h3>Florida Condo Insurance (HO-6)</h3><p>Master policy vs. HO-6, loss assessment and flood.</p></a>
 <a class="card" href="/blog/florida-flood-zones"><h3>Florida Flood Zones Explained</h3><p>What X, A, AE and VE mean and when flood is required.</p></a>
 <a class="card" href="/blog/florida-auto-insurance-requirements"><h3>Florida Auto Insurance Requirements</h3><p>PIP and PDL minimums, new residents, SR-22 and FR-44.</p></a>
