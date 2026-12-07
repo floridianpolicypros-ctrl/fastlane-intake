@@ -676,7 +676,14 @@ page("/es/contacto", "Contacto | Floridian Policy Pros, West Palm Beach",
 """, form="es-contacto", lang="es", kicker="Contacto", crumbs=[("/seguro-en-espanol", "Inicio"), ("/es/contacto", "Contacto")], sitemap_priority="0.7")
 
 # ---------------------------------------------------------------- Blog
-GUIDE_FAQ = FLOOD_FAQ[:4]
+GUIDE_FAQ = FLOOD_FAQ[:4] + [
+    ("How do I find my flood zone in West Palm Beach?",
+     "Search your address on FEMA's Flood Map Service Center at msc.fema.gov. Zones X (shaded or unshaded) are moderate to low risk; zones A and AE are high-risk areas where federally backed mortgages require flood insurance; zone VE is a coastal high-hazard area with wave action. Send us your address and we will look it up with you."),
+    ("Does the NFIP pay for a hotel if my home floods?",
+     "No. NFIP policies do not pay additional living expenses while your home is repaired. Some private flood policies include it, which is one reason we quote both."),
+    ("Why did my flood insurance price change?",
+     "Since FEMA's Risk Rating 2.0, NFIP premiums are based on each property's own risk, such as distance to water, elevation, rebuild cost and foundation type, not only the flood zone. For most primary residences, annual NFIP increases on an existing policy are capped by law at 18%."),
+]
 page("/blog/flood-insurance-west-palm-beach-guide", "Flood Insurance in West Palm Beach: 2026 Local Guide",
      "Do you need flood insurance in West Palm Beach? Flood zones, NFIP vs. private, the 30-day wait and the Citizens rule. Call 561-777-0777.",
      "Flood Insurance in West Palm Beach: 2026 Guide",
@@ -693,9 +700,27 @@ page("/blog/flood-insurance-west-palm-beach-guide", "Flood Insurance in West Pal
 <p>Under Florida law, Citizens Property Insurance requires its personal residential policyholders to carry flood insurance on a phased schedule tied to the home's replacement value. By January 1, 2027, every Citizens personal residential policy must have flood coverage.</p>
 <h2>5. How to lower your flood premium</h2>
 <ul class="checks"><li>Ask about LiDAR elevation rating</li><li>Provide an elevation certificate if you have one</li><li>Compare NFIP and private quotes</li><li>Choose a deductible you can afford</li><li>Buy early, before a storm is in the forecast</li></ul>
-<p><strong>Get a flood quote:</strong> call <a href="{TEL}">{PHONE}</a>, 7 days a week, or <a href="/flood-insurance">see our flood insurance page</a>.</p>
-<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: FEMA FloodSmart, Florida Statutes on Citizens Property Insurance Corporation. Coverage depends on your policy.</p>
-""", faqs=GUIDE_FAQ, kicker="Insurance guide", article="2026-11-25",
+<h2>6. How to check your flood zone</h2>
+<p>Search your address on the <a href="https://msc.fema.gov/portal/home" rel="noopener">FEMA Flood Map Service Center</a>. Here is what the zone letters mean for a West Palm Beach home:</p>
+<table class="facts">
+<tr><th>Zone X</th><td>Moderate to low risk. Flood insurance is usually optional and often the lowest-priced, but floods still happen here.</td></tr>
+<tr><th>Zone A or AE</th><td>High risk (the 1% annual-chance floodplain). Lenders with federally backed mortgages require flood insurance.</td></tr>
+<tr><th>Zone VE</th><td>Coastal high-hazard area with storm-surge wave action. Highest risk and usually the highest price.</td></tr>
+</table>
+<p>Your hurricane <em>evacuation</em> zone is a different map. Check it on Palm Beach County's Know Your Zone page; it does not set your flood insurance price. More detail: <a href="/blog/florida-flood-zones">Florida flood zones explained</a>.</p>
+<h2>7. What drives the price</h2>
+<p>Since FEMA's Risk Rating 2.0, NFIP premiums are priced on each home's own risk instead of the zone alone: distance to the coast, canals or Lake Worth Lagoon, ground and first-floor elevation, the cost to rebuild, and the foundation type. For most primary residences, the law caps annual NFIP increases on an existing policy at 18%. Private flood carriers use their own models, so the same home can price very differently. That is why we quote both.</p>
+<h2>8. What flood insurance covers</h2>
+<ul class="checks">
+<li><strong>Building coverage:</strong> the structure and its systems, such as electrical, plumbing, HVAC, water heater, built-in appliances and permanently installed flooring.</li>
+<li><strong>Contents coverage:</strong> furniture, clothing and electronics. It is a separate limit, so choose it on purpose.</li>
+<li><strong>Not covered by the NFIP:</strong> hotel or rent while you are displaced, cars (auto comprehensive covers those), and most items in a basement.</li>
+</ul>
+<h2>9. Buying a home in West Palm Beach?</h2>
+<p>Quote flood as soon as you are under contract. The usual 30-day NFIP wait does not apply when the policy is bought in connection with a loan closing, and a seller may be able to assign an existing NFIP policy. See our <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">Palm Beach County home buyer insurance checklist</a>.</p>
+<p><strong>Get a flood quote:</strong> call <a href="{TEL}">{PHONE}</a>, 7 days a week, use the form on this page, or <a href="/flood-insurance">see our flood insurance page</a>. Related: <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood requirement</a> and the <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Updated December 2026. Sources: FEMA FloodSmart and Flood Map Service Center, FEMA Risk Rating 2.0, Florida Statutes section 627.351(6) on Citizens Property Insurance Corporation. Coverage depends on your policy.</p>
+""", faqs=GUIDE_FAQ, form="guide-flood-wpb", form_default="Flood", kicker="Insurance guide", article="2026-11-25",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/flood-insurance-west-palm-beach-guide", "Flood insurance guide")],
      hero_buttons=True, sitemap_priority="0.7")
 
@@ -895,6 +920,12 @@ LC_FAQ = [
      "A takeout offer is when a private insurer approved by the Florida Office of Insurance Regulation offers to take over Citizens policies. You receive a notice and can review the new insurer's coverage and price before your policy moves. Read the notice carefully, because the 20% rule can affect whether you can stay with Citizens."),
     ("Is Citizens cheaper than private insurance?",
      "Not always. Citizens premiums have risen, and Citizens policyholders must also carry flood insurance on the phased schedule. Compare Citizens plus flood against private homeowners options to see the full cost."),
+    ("If I leave Citizens, do I still need flood insurance?",
+     "The Citizens flood requirement applies only to Citizens policies. A private homeowners carrier may not require flood, but your mortgage lender will if the home is in a high-risk zone, and flood is still worth pricing in Palm Beach County because homeowners policies exclude it."),
+    ("When should I start shopping my Citizens renewal?",
+     "As soon as the renewal notice arrives. That leaves time to gather your roof year and inspection reports, compare private carriers and, if you add flood through the NFIP, get past the usual 30-day wait."),
+    ("What documents do I need to leave Citizens?",
+     "Your Citizens declarations page, the year the roof was replaced, a wind mitigation report and, for older homes, a 4-point inspection. If you already carry flood, send that declarations page too."),
 ]
 page("/blog/leaving-citizens-insurance-florida", "Leaving Citizens Insurance: Takeouts and the 20% Rule",
      "How to leave Citizens Property Insurance, how takeout offers and the 20% rule work, and what to compare. Free review: 561-777-0777.",
@@ -911,8 +942,33 @@ page("/blog/leaving-citizens-insurance-florida", "Leaving Citizens Insurance: Ta
 </ul>
 <h2>Takeout offers and the 20% rule</h2>
 <p>Private insurers approved by the Florida Office of Insurance Regulation can offer to take over Citizens policies. If you get a takeout notice, compare the coverage, deductibles and price line by line. Because of the 20% rule, a comparable private offer can affect whether you are eligible to renew with Citizens, so it pays to have an agent review the notice with you.</p>
-<p>Related: <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood insurance requirement</a>, <a href="/blog/4-point-inspection-florida">4-point inspections</a> and <a href="/homeowners-insurance">homeowners insurance in West Palm Beach</a>.</p>
-<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Source: Florida Statutes section 627.351(6) and Citizens Property Insurance Corporation eligibility and clearinghouse rules. This is general information; eligibility depends on your policy and offers received.</p>
+<h2>Why Florida homeowners are leaving Citizens</h2>
+<ul class="checks">
+<li><strong>Rising renewals.</strong> Florida law sets a yearly limit on Citizens rate increases (a "glide path"), so Citizens renewals keep climbing toward full-risk rates year after year.</li>
+<li><strong>The flood requirement.</strong> Every Citizens personal residential policy must carry flood coverage by January 1, 2027, which adds a second premium.</li>
+<li><strong>The 20% rule and the clearinghouse.</strong> If a private insurer offers comparable coverage within 20% of your Citizens renewal, you may lose eligibility to stay.</li>
+<li><strong>Private carriers are writing again.</strong> More private insurers are taking on Florida homes, so a comparable policy may now cost less than Citizens plus flood.</li>
+</ul>
+<h2>What to compare, line by line</h2>
+<table class="facts">
+<tr><th>Hurricane deductible</th><td>2%, 5% or 10% of the dwelling limit. Turn the percentage into dollars before you compare. <a href="/blog/hurricane-deductible-florida">Deductible examples</a>.</td></tr>
+<tr><th>Roof coverage</th><td>Replacement cost or a roof payment schedule (actual cash value) on older roofs.</td></tr>
+<tr><th>Dwelling limit</th><td>Should match what it costs to rebuild your home today, not the market value.</td></tr>
+<tr><th>Water damage</th><td>Sublimits or exclusions for non-weather water and mold.</td></tr>
+<tr><th>Screen enclosures and other structures</th><td>Many policies limit or exclude screen enclosures for hurricane loss.</td></tr>
+<tr><th>Loss of use</th><td>How long and how much the policy pays if you cannot live in the home.</td></tr>
+<tr><th>Total cost</th><td>Private homeowners (plus flood, if you want it) against Citizens plus the required flood policy.</td></tr>
+</table>
+<h2>Bring these documents</h2>
+<ul class="checks">
+<li>Citizens declarations page and renewal notice</li>
+<li>Roof replacement year or permit</li>
+<li>Wind mitigation report (<a href="/blog/wind-mitigation-inspection-florida">how it lowers your premium</a>)</li>
+<li>4-point inspection for older homes (<a href="/blog/4-point-inspection-florida">what it checks</a>)</li>
+<li>Flood declarations page, if you already carry flood</li>
+</ul>
+<p>Related: <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood insurance requirement</a>, <a href="/blog/home-insurance-renewal-increase-florida">what to do when your renewal goes up</a>, <a href="/homeowners-insurance">homeowners insurance in West Palm Beach</a> and <a href="/flood-insurance">flood insurance quotes</a>. En español: <a href="/es/salir-de-citizens">cómo salir de Citizens</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Updated December 2026. Source: Florida Statutes section 627.351(6) and Citizens Property Insurance Corporation eligibility and clearinghouse rules. This is general information; eligibility depends on your policy and offers received.</p>
 """, faqs=LC_FAQ, form="guide-leaving-citizens", form_default="Citizens review", kicker="Insurance guide", article="2026-11-26",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/leaving-citizens-insurance-florida", "Leaving Citizens")], sitemap_priority="0.8")
 
