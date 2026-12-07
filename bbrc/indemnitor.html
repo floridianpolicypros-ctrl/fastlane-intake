@@ -2142,6 +2142,49 @@ async function sendForSignature(rcp){
     /* Flattened receipt as the first file, so the executed packet opens on
        the statement of charges the way the paper one does. */
     if(rcp){ try{ body.receiptPdf = rcp.output('datauristring').split(',')[1]; }catch(_){ } }
+      /* THE CLIENT'S PHOTOGRAPHS, AS PAGES OF THE SIGNED PACKET.
+
+         The licence, the selfie and whatever else was uploaded used to travel
+         only in the intake email, while the executed packet arrived separately
+         from BoldSign. The office therefore built every file by hand out of two
+         messages, which is how a licence ends up stapled to the wrong
+         application. Drawn into a PDF here, the photos ride inside the envelope
+         and come back part of the signed document: one attachment, whole file,
+         and the images are now part of what the indemnitor actually signed
+         rather than loose pictures that arrived near it.
+
+         Each image gets its own page, scaled to fit and never stretched - these
+         are identity documents and a squashed licence is harder to read - with
+         its name printed above so a page separated from the rest can be put
+         back. The server appends this after the packet, where no field is
+         placed, so nothing here can move a signature.
+
+         Wrapped in its own try: a photo that will not decode must cost the
+         client a page, not the bond. */
+      try {
+        const shots = photoAtt();
+        if (shots && shots.length && window.jspdf) {
+          const ip = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter' });
+          const W = 612, H = 792, M = 36, TOP = 64;
+          shots.forEach(function (s, i) {
+            try {
+              const b64 = String(s.contentBase64 || '');
+              if (!b64) return;
+              const png = b64.indexOf('iVBOR') === 0;
+              const url = 'data:image/' + (png ? 'png' : 'jpeg') + ';base64,' + b64;
+              const p = ip.getImageProperties(url);
+              if (i) ip.addPage();
+              const aw = W - M * 2, ah = H - TOP - M;
+              const sc = Math.min(aw / p.width, ah / p.height);
+              const w = p.width * sc, h = p.height * sc;
+              ip.setFontSize(10);
+              ip.text(String(s.filename || 'Photo').replace(/\.[a-z]+$/i, '').replace(/-/g, ' '), M, 44);
+              ip.addImage(url, png ? 'PNG' : 'JPEG', (W - w) / 2, TOP + (ah - h) / 2, w, h);
+            } catch (_) {}
+          });
+          if (ip.getNumberOfPages() > 0) body.imagesPdf = ip.output('datauristring').split(',')[1];
+        }
+      } catch (_) {}
     const r = await fetch('/api/esign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const j = await r.json().catch(()=>({}));
     /* A documentId means BoldSign accepted it, not that it was delivered —
