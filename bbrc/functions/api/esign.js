@@ -444,6 +444,26 @@ if (action === "signlink") {
       if (rb.length > 40) files.push("data:application/pdf;base64," + rb);
     }
     files.push("data:application/pdf;base64," + packetB64);
+
+    /* The client's photographs, as pages of the document being signed.
+
+       They used to travel in the intake email while the executed packet
+       arrived separately, so the office assembled every file by hand across
+       two messages - which is how a licence ends up stapled to the wrong
+       application. Put into the envelope here, they come back inside the
+       signed PDF: one attachment holding the whole file.
+
+       It goes AFTER the packet deliberately. Every field is placed on a page
+       before this point, so appending pages here cannot move a signature.
+       Putting the images earlier would shift the entire application and is
+       not worth the risk for the sake of reading order.
+
+       A failure to build them must never cost the bond, so a missing or
+       malformed images file is simply absent rather than fatal. */
+    if (b.imagesPdf) {
+      const ip = String(b.imagesPdf).replace(/^data:[^,]*,/, "");
+      if (ip.length > 40) files.push("data:application/pdf;base64," + ip);
+    }
   }
 
   /* Addendum last, so it lands directly after the promissory note. If it
