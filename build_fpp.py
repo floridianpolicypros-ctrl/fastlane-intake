@@ -323,6 +323,14 @@ page("/", "Insurance Agency West Palm Beach | Floridian Policy Pros",
 <li><strong>Se habla español.</strong> Full service in Spanish.</li>
 <li><strong>Licensed and local since 2020.</strong> {LICENSE}.</li>
 </ul>
+<h2>Local guides Palm Beach County homeowners read most</h2>
+<div class="grid">
+<a class="card" href="/blog/flood-insurance-west-palm-beach-guide"><h3>Flood insurance in West Palm Beach</h3><p>Flood zones, NFIP vs. private flood, the 30-day wait and what it costs locally.</p></a>
+<a class="card" href="/blog/leaving-citizens-insurance-florida"><h3>Leaving Citizens Insurance</h3><p>How to get out of Citizens, what a takeout offer means and how to compare private carriers.</p></a>
+<a class="card" href="/blog/citizens-flood-insurance-requirement"><h3>Citizens flood insurance requirement</h3><p>Who must now carry flood insurance to keep a Citizens policy, and by when.</p></a>
+<a class="card" href="/blog/home-insurance-west-palm-beach"><h3>Home insurance in West Palm Beach</h3><p>What drives the price in 33406 and nearby, and six ways to lower your premium.</p></a>
+</div>
+<p><a href="/blog">See all insurance guides</a></p>
 <h2>Quick facts</h2>
 <table class="facts">
 <tr><th>Agency</th><td>Floridian Policy Pros, independent insurance agency</td></tr>
