@@ -2162,7 +2162,7 @@ async function sendForSignature(rcp){
          Wrapped in its own try: a photo that will not decode must cost the
          client a page, not the bond. */
       try {
-        const shots = photoAtt();
+                const shots = await photoAtt();   /* photoAtt reads the files asynchronously; without the await this is a Promise, shots.length is undefined, and the whole block silently does nothing. */
         if (shots && shots.length && window.jspdf) {
           const ip = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter' });
           const W = 612, H = 792, M = 36, TOP = 64;
