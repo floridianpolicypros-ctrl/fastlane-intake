@@ -21,6 +21,25 @@ function isOldWordPressUrl(url) {
   return ROOT_EXEMPT.has(url.pathname) && WP_QUERY_KEYS.some((k) => url.searchParams.has(k));
 }
 
+// Google Analytics 4 (approved by Carlos 2026-12-07). Added to every HTML page
+// here so no page can miss it. Only the path is sent (no query string), so
+// payment or e-sign ids in URLs never reach Google. Lead events: call and text
+// taps, and any form submit, are sent as generate_lead.
+const GA_ID = "G-5ZBF0Z61WX";
+const GA_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());
+gtag("config","${GA_ID}",{page_location:location.origin+location.pathname});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='tel:'],a[href^='sms:']");if(a)gtag("event","generate_lead",{method:a.href.slice(0,4)==="tel:"?"call":"text",link_url:location.pathname})},true);
+document.addEventListener("submit",function(e){gtag("event","generate_lead",{method:"form",form_id:(e.target&&e.target.id)||"form"})},true);</script>`;
+
+async function withAnalytics(response) {
+  const type = response.headers.get("Content-Type") || "";
+  if (!type.includes("text/html")) return response;
+  return new HTMLRewriter()
+    .on("head", { element(el) { el.append(GA_TAG, { html: true }); } })
+    .transform(response);
+}
+
 export async function onRequest(context) {
   const { request } = context;
   const url = new URL(request.url);
@@ -42,5 +61,7 @@ export async function onRequest(context) {
       headers: { Location: url.toString(), "Cache-Control": "no-store" },
     });
   }
-  return context.next();
+  const response = await context.next();
+  if (!isPageView || url.pathname.startsWith("/api/")) return response;
+  return withAnalytics(response);
 }
