@@ -148,24 +148,27 @@
     <div class="field"><label data-i="arrestDate">Arrest date <span class="opt" data-i="ifk">(if known)</span></label><input name="arrestDate" type="date"></div>
     <div class="field"><label data-i="booking">Booking # <span class="opt" data-i="ifk">(if known)</span></label><input name="booking"></div>
     <div class="full"><label data-i="charges">Charges <span class="opt" data-i="ifk">(if known)</span></label><input name="charges"></div>
+    <div class="full"><label class="drop" style="padding:14px"><div class="t"><span data-i="bkDoc">Booking screenshot or bond sheet</span> <span class="opt" data-i="optL">(optional)</span></div><div class="hint" data-i="bkDocH">If you have a screenshot of the jail booking page or the bond sheet, add it here. It is never required.</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="booking_doc"><img class="thumb" data-thumb alt="Uploaded document preview"></label></div>
   </div>
 </section>
 
 <!-- STEP 2 : ID PHOTOS -->
 <section class="card stp hidden" data-s="2">
   <h2 class="step" data-i="s2t">Take a photo of your ID</h2>
-  <p class="sub" data-i="s2s">Front, then back, then a quick selfie. We fill in your details for you.</p>
+  <p class="sub" data-i="s2s">Front, then back (take a photo or upload one you already have), then a live selfie. All three are required.</p>
   <div id="readBanner" class="hidden" style="background:#eaf3ff;border:1px solid #cfe0f5;border-radius:11px;padding:11px 13px;margin-bottom:12px;font-weight:700;color:var(--brand)"></div>
   <!-- All three tiles stay on screen. The old version hid the FRONT tile the
        instant a file was chosen, so anyone coming back to this step saw only
        "photograph the BACK" and thought we never wanted the front. -->
   <div class="capstep" id="cF">
     <div class="capttl" data-i="p1">Photo 1 of 3 · License FRONT</div>
-    <label class="drop"><div class="t" data-i="tapF">Tap to photograph the FRONT</div><div class="status" data-status></div><input type="file" accept="image/*" capture="environment" data-doc="id_front" id="iF"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="drop"><div class="t" data-i="tapF">Tap to photograph the FRONT</div><div class="status" data-status></div><input type="file" accept="image/*" capture="environment" data-doc="id_front" data-src="camera" id="iF"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="upl" style="display:block;text-align:center;margin-top:8px;font-size:13.5px;color:var(--brand);text-decoration:underline;cursor:pointer"><span data-i="uplF">Or upload a picture you already have</span><input type="file" accept="image/*" data-doc="id_front" data-src="upload" style="display:none"></label>
   </div>
   <div class="capstep" id="cB">
     <div class="capttl" data-i="p2">Photo 2 of 3 · License BACK</div>
-    <label class="drop"><div class="t" data-i="tapB">Tap to photograph the BACK</div><div class="status" data-status></div><input type="file" accept="image/*" capture="environment" data-doc="id_back" id="iB"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="drop"><div class="t" data-i="tapB">Tap to photograph the BACK</div><div class="status" data-status></div><input type="file" accept="image/*" capture="environment" data-doc="id_back" data-src="camera" id="iB"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="upl" style="display:block;text-align:center;margin-top:8px;font-size:13.5px;color:var(--brand);text-decoration:underline;cursor:pointer"><span data-i="uplB">Or upload a picture you already have</span><input type="file" accept="image/*" data-doc="id_back" data-src="upload" style="display:none"></label>
   </div>
   <div class="capstep" id="cS">
     <div class="capttl" data-i="p3">Photo 3 of 3 · Live selfie</div>
@@ -246,12 +249,15 @@
       <input type="hidden" name="rentOwn"></div>
     <div class="full"><label data-i="ll">Landlord / mortgage holder</label><input name="landlord"></div>
     <div class="full"><label data-i="fmr">Former home address</label><input name="formerAddress"></div>
+    <div class="field"><label><span data-i="fmrHl">How long at former address?</span> <span class="opt" data-i="optL">(optional)</span></label><input name="formerHowLong"></div>
+    <div class="field"><label><span data-i="fmrRo">Rented or owned?</span> <span class="opt" data-i="optL">(optional)</span></label><select name="formerRentOwn"><option value=""></option><option>Rent</option><option>Own</option></select></div>
+    <div class="full"><label><span data-i="fmrLl">Former landlord / mortgage holder</span> <span class="opt" data-i="optL">(optional)</span></label><input name="formerLandlord"></div>
     <div class="field"><label data-i="dob">Your date of birth</label><input name="dob" type="date"></div>
     <div class="field"><label data-i="born">Where were you born? <span class="opt">(city, state)</span></label><input name="whereBorn"></div>
     <div class="field"><label data-i="sex">Sex</label>
       <div class="chips" data-chip="sex"><div class="chip" data-v="M">M</div><div class="chip" data-v="F">F</div></div>
       <input type="hidden" name="sex"></div>
-    <div class="field"><label data-i="ssn">Social Security #</label><input name="ssn" inputmode="numeric" autocomplete="off"></div>
+    <div class="field"><label data-i="ssn">Social Security # (last 4 only)</label><input name="ssn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234"></div>
     <div class="field"><label data-i="dl">Driver license #</label><input name="dlNumber"></div>
     <div class="field"><label data-i="dls">License state</label><input name="dlState" value="FL"></div>
     <div class="full note hidden" id="stateNote"></div>
@@ -305,8 +311,11 @@
     <div class="field"><label data-i="empt">Employer phone *</label><input name="employerTel" type="tel" inputmode="tel" required></div>
     <div class="field"><label data-i="hlj">How long there?</label><input name="jobHowLong"></div>
     <div class="field"><label data-i="sup">Supervisor's name</label><input name="supervisor"></div>
-    <div class="field"><label data-i="uni">Union / Local #</label><input name="union"></div>
-    <div class="full"><label data-i="mil">Military service <span class="opt">(branch, active?, discharge date)</span></label><input name="military"></div>
+    <div class="field"><label data-i="uni">Union</label><input name="union"></div>
+    <div class="field"><label><span data-i="uniL">Local #</span> <span class="opt" data-i="optL">(optional)</span></label><input name="unionLocal"></div>
+    <div class="field"><label><span data-i="mil">Military branch</span> <span class="opt" data-i="optL">(optional)</span></label><input name="military"></div>
+    <div class="field"><label><span data-i="milA">Active duty?</span> <span class="opt" data-i="optL">(optional)</span></label><select name="milActive"><option value=""></option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label><span data-i="milD">Discharge date</span> <span class="opt" data-i="optL">(optional)</span></label><input name="milDischarge"></div>
     <div class="full"><label data-i="mar">Marital status</label>
       <div class="chips" data-chip="marital">
         <div class="chip" data-v="Married" data-i="mMarried">Married</div><div class="chip" data-v="Single" data-i="mSingle">Single</div>
@@ -321,12 +330,32 @@
     <div class="field"><label data-i="vehYMM">Year, make, model</label><input name="autoYMM" placeholder="2019 Toyota Camry"></div>
     <div class="field"><label data-i="vehPlate">Plate number</label><input name="autoPlate" placeholder="ABC1234"></div>
     <div class="field"><label data-i="vehState">Plate state</label><input name="autoState" maxlength="2" placeholder="FL"></div>
+    <div class="field"><label><span data-i="vehCol">Color</span> <span class="opt" data-i="optL">(optional)</span></label><input name="autoColor"></div>
+    <div class="field"><label><span data-i="vehFin">Where financed (lender)</span> <span class="opt" data-i="optL">(optional)</span></label><input name="autoFinanced"></div>
     <div class="field"><label data-i="vehOwed">Amount still owed <span class="opt" data-i="optL">(optional)</span></label><input name="autoOwed" type="number" min="0" step="0.01" inputmode="decimal" placeholder="$0.00" class="money"></div>
     <div class="full vehreq hidden"><label class="drop" style="padding:14px"><div class="t" data-i="vehDoc">Photo of the tag, registration or insurance card *</div><div class="hint" data-i="vehDocH">Required once you list a vehicle. It shows the VIN and that the car is yours.</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" capture="environment" data-doc="veh_doc"><img class="thumb" data-thumb alt="Uploaded document preview"></label></div>
     <div class="field spouse"><label data-i="spn">Spouse / partner name</label><input name="spouseName"></div>
     <div class="field spouse"><label data-i="spl">How long together?</label><input name="spouseHowLong"></div>
     <div class="field spouse"><label data-i="spp">Their phone</label><input name="spousePhone" type="tel" inputmode="tel"></div>
     <div class="field spouse"><label data-i="spe">Their employer</label><input name="spouseEmployer"></div>
+    <div class="full spouse"><label><span data-i="spAd">Their address</span> <span class="opt" data-i="optL">(optional)</span></label><input name="spouseAddress"></div>
+    <div class="field spouse"><label><span data-i="spEm">Their email</span> <span class="opt" data-i="optL">(optional)</span></label><input name="spouseEmail" type="email"></div>
+    <div class="field spouse"><label><span data-i="spHp">Their home phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="spouseHome" type="tel" inputmode="tel"></div>
+    <div class="field spouse"><label><span data-i="spWp">Their work phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="spouseWork" type="tel" inputmode="tel"></div>
+    <div class="field spouse"><label><span data-i="spOc">Their occupation</span> <span class="opt" data-i="optL">(optional)</span></label><input name="spouseOccupation"></div>
+    <div class="field spouse"><label><span data-i="spJl">How long at that job?</span> <span class="opt" data-i="optL">(optional)</span></label><input name="spouseJobHowLong"></div>
+    <div class="field spouse"><label><span data-i="spEt">Their employer's phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="spouseEmployerTel" type="tel" inputmode="tel"></div>
+    <div class="field spouse"><label><span data-i="spSs">Their Social Security # (last 4 only)</span> <span class="opt" data-i="optL">(optional)</span></label><input name="spouseSsn4" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+    <div class="full" style="margin-top:10px"><label style="color:var(--brand)" data-i="finT">Finances (optional)</label></div>
+    <div class="field"><label><span data-i="cash">Cash on hand</span> <span class="opt" data-i="optL">(optional)</span></label><input name="cashHand" type="number" min="0" step="0.01" inputmode="decimal" placeholder="$0.00" class="money"></div>
+    <div class="field"><label><span data-i="bank">Cash in bank</span> <span class="opt" data-i="optL">(optional)</span></label><input name="cashBank" type="number" min="0" step="0.01" inputmode="decimal" placeholder="$0.00" class="money"></div>
+    <div class="field"><label><span data-i="sal">Monthly income</span> <span class="opt" data-i="optL">(optional)</span></label><input name="monthlyIncome" type="number" min="0" step="0.01" inputmode="decimal" placeholder="$0.00" class="money"></div>
+    <div class="field"><label><span data-i="reV">Value of real estate you own</span> <span class="opt" data-i="optL">(optional)</span></label><input name="realEstateValue" type="number" min="0" step="0.01" inputmode="decimal" placeholder="$0.00" class="money"></div>
+    <div class="field"><label><span data-i="reM">Mortgage owed on it</span> <span class="opt" data-i="optL">(optional)</span></label><input name="realEstateMortgage" type="number" min="0" step="0.01" inputmode="decimal" placeholder="$0.00" class="money"></div>
+    <div class="field"><label><span data-i="title">Title in whose name?</span> <span class="opt" data-i="optL">(optional)</span></label><input name="titleName"></div>
+    <div class="full"><label><span data-i="notes">Anything we should know?</span> <span class="opt" data-i="optL">(optional)</span></label><textarea name="notes" rows="3"></textarea></div>
+    <div class="field"><label><span data-i="hasAtt">Does the defendant have a lawyer?</span> <span class="opt" data-i="optL">(optional)</span></label><select name="hasAttorney"><option value=""></option><option>Yes</option><option>No</option></select></div>
+    <div class="field"><label><span data-i="attN">Lawyer's name</span> <span class="opt" data-i="optL">(optional)</span></label><input name="attorneyName"></div>
   </div>
 </section>
 
@@ -340,16 +369,25 @@
     <div class="field"><label data-i="rrel">Relation *</label><select name="ref1Relation" class="relsel" required></select></div>
     <div class="field"><label data-i="rphone">Phone *</label><input name="ref1Phone" type="tel" inputmode="tel" required></div>
     <div class="field"><label data-i="raddr">Address <span class="opt" data-i="optL">(optional)</span></label><input name="ref1Address"></div>
+    <div class="field"><label><span data-i="rEmp">Their employer</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref1Employer"></div>
+    <div class="field"><label><span data-i="rHp">Home phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref1Home" type="tel" inputmode="tel"></div>
+    <div class="field"><label><span data-i="rWp">Work phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref1Work" type="tel" inputmode="tel"></div>
     <div class="full"><label style="color:var(--brand);margin-top:6px" data-i="ref2">Reference 2</label></div>
     <div class="field"><label data-i="rname">Name *</label><input name="ref2Name" required></div>
     <div class="field"><label data-i="rrel">Relation *</label><select name="ref2Relation" class="relsel" required></select></div>
     <div class="field"><label data-i="rphone">Phone *</label><input name="ref2Phone" type="tel" inputmode="tel" required></div>
     <div class="field"><label data-i="raddr">Address <span class="opt" data-i="optL">(optional)</span></label><input name="ref2Address"></div>
+    <div class="field"><label><span data-i="rEmp">Their employer</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref2Employer"></div>
+    <div class="field"><label><span data-i="rHp">Home phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref2Home" type="tel" inputmode="tel"></div>
+    <div class="field"><label><span data-i="rWp">Work phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref2Work" type="tel" inputmode="tel"></div>
     <div class="full"><label style="color:var(--brand);margin-top:6px" data-i="ref3">Reference 3</label></div>
     <div class="field"><label data-i="rname">Name *</label><input name="ref3Name" required></div>
     <div class="field"><label data-i="rrel">Relation *</label><select name="ref3Relation" class="relsel" required></select></div>
     <div class="field"><label data-i="rphone">Phone *</label><input name="ref3Phone" type="tel" inputmode="tel" required></div>
     <div class="field"><label data-i="raddr">Address <span class="opt" data-i="optL">(optional)</span></label><input name="ref3Address"></div>
+    <div class="field"><label><span data-i="rEmp">Their employer</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref3Employer"></div>
+    <div class="field"><label><span data-i="rHp">Home phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref3Home" type="tel" inputmode="tel"></div>
+    <div class="field"><label><span data-i="rWp">Work phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref3Work" type="tel" inputmode="tel"></div>
   </div>
 </section>
 
@@ -527,9 +565,9 @@ const ES={
  bondHint:"Escriba el monto total de la fianza. ¿No está seguro? Toque Abrir registros de la cárcel — confirmamos el monto con la cárcel antes de cobrar.",
  premT:"Costo estimado hoy", premH:"10% de la fianza, mínimo $150. Confirmamos la fianza con la cárcel antes de cualquier cargo — su monto final se basa en la fianza verificada. No reembolsable una vez publicada la fianza.",
  arrestDate:"Fecha de arresto", ifk:"(si lo sabe)", booking:"# de registro", charges:"Cargos",
- s2t:"Tome una foto de su ID", s2s:"Frente, luego reverso, luego una selfie. Llenamos sus datos por usted.",
+ s2t:"Tome una foto de su ID", s2s:"Frente, luego reverso (tome una foto o suba una que ya tenga), luego una selfie en vivo. Las tres son obligatorias.",
  p1:"Foto 1 de 3 · FRENTE de la licencia", p2:"Foto 2 de 3 · REVERSO de la licencia", p3:"Foto 3 de 3 · Selfie en vivo",
- tapF:"Toque para fotografiar el FRENTE", tapB:"Toque para fotografiar el REVERSO",
+ tapF:"Toque para fotografiar el FRENTE", tapB:"Toque para fotografiar el REVERSO", uplF:"O suba una foto que ya tenga", uplB:"O suba una foto que ya tenga",
  selfT:"Mire a la cámara — diremos “sonría” y la tomamos", startS:"Iniciar selfie", again:"Repetir",
  afOn:"Auto-llenado activado.", afD:"Su licencia llena su nombre, fecha de nacimiento y dirección.",
  s3t:"Su información", s3s:"Usted es el co-firmante (indemnizador) — la persona responsable de la fianza.",
@@ -537,13 +575,15 @@ const ES={
  mob:"Teléfono móvil *", home:"Teléfono de casa", workp:"Teléfono del trabajo", em:"Correo electrónico *",
  addr:"Dirección actual *", howlong:"¿Cuánto tiempo ahí?", rentown:"¿Renta o es dueño?", rent:"Renta", own:"Dueño",
  ll:"Arrendador / acreedor hipotecario", fmr:"Dirección anterior", dob:"Su fecha de nacimiento", born:"¿Dónde nació?",
- sex:"Sexo", ssn:"# de Seguro Social", dl:"# de licencia", dls:"Estado de licencia", race:"Raza", nat:"Nacionalidad",
+ sex:"Sexo", ssn:"# de Seguro Social (solo últimos 4)", dl:"# de licencia", dls:"Estado de licencia", race:"Raza", nat:"Nacionalidad",
  cit:"¿Ciudadano de EE.UU.?", yes:"Sí", no:"No", hlus:"¿Cuánto tiempo en EE.UU.?", alien:"# de extranjero", soc:"Redes sociales que usa",
  s4t:"Trabajo, vehículo y familia", s4s:"Omita lo que no aplique.",
  occ:"Ocupación", empl:"Empleador", empa:"Dirección del empleador", empt:"Teléfono del empleador", hlj:"¿Cuánto tiempo ahí?",
- sup:"Nombre del supervisor", uni:"Sindicato / Local #", mil:"Servicio militar", vyr:"Año / marca / modelo del vehículo",
+ sup:"Nombre del supervisor", uni:"Sindicato", mil:"Rama militar", vyr:"Año / marca / modelo del vehículo",
  vcol:"Color y placa", vfin:"¿Dónde financiado?", vowe:"Monto que debe", mar:"Estado civil",
  mMarried:"Casado", mSingle:"Soltero", mDiv:"Divorciado", mSep:"Separado", mWid:"Viudo", mCoh:"Viviendo juntos",
+ fmrHl:"¿Cuánto tiempo en la dirección anterior?", fmrRo:"¿Rentaba o era dueño?", fmrLl:"Arrendador / hipoteca anterior", uniL:"Local #", milA:"¿Servicio activo?", milD:"Fecha de baja", vehCol:"Color", vehFin:"¿Dónde está financiado? (prestamista)", spAd:"Su dirección", spEm:"Su correo electrónico", spHp:"Su teléfono de casa", spWp:"Su teléfono de trabajo", spOc:"Su ocupación", spJl:"¿Cuánto tiempo en ese trabajo?", spEt:"Teléfono de su empleador", spSs:"Su # de Seguro Social (solo últimos 4)", rEmp:"Su empleador", rHp:"Teléfono de casa", rWp:"Teléfono de trabajo",
+ bkDoc:"Captura de la reserva o hoja de fianza", bkDocH:"Si tiene una captura de la página de la cárcel o la hoja de fianza, agréguela aquí. Nunca es obligatorio.",
  spn:"Nombre del cónyuge / pareja", spl:"¿Cuánto tiempo juntos?", spp:"Su teléfono", spe:"Su empleador",
  s5t:"Dos referencias", s5s:"Personas que lo conocen — no la persona en la cárcel.",
  bondUnk:"No s\u00e9 el monto de la fianza", bondHelpT:"No hay problema — toque <b>Abrir registros de la c\u00e1rcel</b> y lo buscamos. Si no aparece, confirmaremos el monto con la c\u00e1rcel antes de cobrar.", emSendB:"Env\u00edeme un c\u00f3digo", emCheckB:"Verificar", socShot:"Captura de pantalla de su perfil de redes sociales *", socShotH:"Abra el perfil que indic\u00f3 en la p\u00e1gina anterior y tome una captura. Debe mostrar su nombre y su foto.", socWarn:"<b>Por favor lea.</b> Se verifican sus redes sociales. Si el perfil no coincide con lo que nos indic\u00f3, o la informaci\u00f3n es falsa, la fianza puede ser revocada y el acusado devuelto a custodia.", vehT:"Veh\u00edculo", vehYMM:"A\u00f1o, marca, modelo", vehPlate:"Placa #", vehState:"Estado de la placa", vehOwed:"Cantidad que a\u00fan debe", vehDoc:"Foto de la placa, registro, tarjeta de seguro o p\u00e1gina de declaraciones *", vehDocH:"Obligatorio cuando se indica un veh\u00edculo. Cualquiera de estos nos da el VIN y demuestra que el veh\u00edculo es suyo.", assetWarn:"<b>Por favor lea.</b> Se realiza una b\u00fasqueda de bienes sobre la informaci\u00f3n aqu\u00ed indicada. Si algo resulta falso o el veh\u00edculo no es suyo, la fianza puede ser revocada y el acusado devuelto a custodia.", ref1:"Referencia 1", ref2:"Referencia 2", rname:"Nombre", rrel:"Relación", rphone:"Teléfono", raddr:"Dirección",
@@ -667,9 +707,26 @@ const WAIT_DEF={en:'4 to 12 hours',es:'4 a 12 horas'};
    both charge a percentage AND generally restrict bail bonds. So this is a
    scannable code plus one job for the client: put the reference in the note.
    That reference is what lets Carlos match the money to the file by eye. */
+
+/* ===== server copy (item 5) =====
+   Email is no longer the only record. Every submission, with its PDFs and
+   photos, is also saved to the agency database by /api/store. Fire-and-forget:
+   a storage hiccup must never block or fail a client's application. */
+async function storeCopy(payload){
+  try{ await fetch('/api/store',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.assign({page:location.pathname,ua:(navigator.userAgent||'').slice(0,200)},payload)),
+    keepalive:false}); }catch(_){}
+}
+function spouseLast4(){ const d=String(val('spouseSsn4')||'').replace(/\D/g,''); return d ? 'XXX-XX-'+d.slice(-4) : ''; }
+function ssnLast4(){ const d=String(val('ssn')||'').replace(/\D/g,'');
+  return d.length>=4 ? 'XXX-XX-'+d.slice(-4) : (d?'(incomplete)':''); }
 function memoRef(){
+  /* Must NOT call recNo() here: this runs before submit, and recNo() would
+     mint a PR-TMP number that reserveNumbers() then treated as final. Show
+     the real receipt number only once the server has issued one. */
   const last=String(val('defName')||'').split(',')[0].trim().toUpperCase();
-  return [last,recNo()].filter(Boolean).join(' ');}
+  const rec=(window.__rec&&!window.__recTmp)?window.__rec:'';
+  return [last,rec].filter(Boolean).join(' ');}
 function payAltInfo(){
   const box=$('#payAlt'); if(!box)return;
   const m=val('payMethod');
@@ -741,11 +798,11 @@ async function reserveNumbers(){
   if(collTaken())want.push(['collateral','__coll']);
   for(const pair of want){
     const kind=pair[0], slot=pair[1];
-    if(window[slot])continue;
+    if(window[slot]&&!window[slot+'Tmp'])continue; // a TMP placeholder is replaced, not kept
     try{
       const r=await fetch(CONFIG.recNoEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind})});
       const d=await r.json();
-      if(d&&d.ok&&d.number){window[slot]=d.number;continue;}
+      if(d&&d.ok&&d.number){window[slot]=d.number;window[slot+'Tmp']=false;continue;}
     }catch(_){}
   }}
 function recNo(){ if(window.__rec) return window.__rec;
@@ -1347,7 +1404,7 @@ async function getGeo(){
 /* ===== uploads + AI prefill ===== */
 const b64=fl=>new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(String(x.result).split(',')[1]);x.onerror=j;x.readAsDataURL(fl);});
 const durl=fl=>new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(String(x.result));x.onerror=j;x.readAsDataURL(fl);});
-const LBL={id_front:'License front',id_back:'License back',imm_doc:'Immigration document',soc_doc:'Social media profile screenshot',coll_doc:'Collateral document',veh_doc:'Vehicle proof (tag/registration/insurance)',selfie:'Live selfie'};
+const LBL={booking_doc:'Booking screenshot or bond sheet',emp_doc:'Employer proof',id_front:'License front',id_back:'License back',imm_doc:'Immigration document',soc_doc:'Social media profile screenshot',coll_doc:'Collateral document',veh_doc:'Vehicle proof (tag/registration/insurance)',selfie:'Live selfie'};
 function banner(msg,good){
   const b=$('#readBanner'); if(!b)return;
   b.textContent=msg; b.classList.remove('hidden');
@@ -1360,7 +1417,7 @@ async function ingest(fl,k,box){
   box.classList.add('done');
   try{const d=await durl(fl);imgs[k]=d;if((fl.type||'').startsWith('image')){th.src=d;th.style.display='inline-block';}}catch(_){}
   st.style.color=''; st.textContent='✓';
-  if(CONFIG.aiEndpoint.indexOf('REPLACE')<0){
+  if(CONFIG.aiEndpoint.indexOf('REPLACE')<0 && k!=='booking_doc'){
     st.textContent=LANG==='es'?'Leyendo…':'Reading…';
     /* The capture tiles hide themselves the instant a photo is taken, so any
        progress written onto the tile is invisible. This banner sits on the step
@@ -1379,9 +1436,24 @@ async function ingest(fl,k,box){
   }
   review();
 }
+/* Where each ID photo came from (Carlos, Dec 8: an uploaded picture must be
+   flagged so he verifies it against the live selfie). It counts as taken
+   live only when it came from the camera button AND the file is brand new;
+   a picker on a computer or an old photo is marked uploaded. */
+window.__idSrc={};
 $$('input[type=file][data-doc]').forEach(inp=>inp.addEventListener('change',e=>{
-  const fl=e.target.files[0]; if(fl) ingest(fl,inp.dataset.doc,inp.closest('.drop'));
+  const fl=e.target.files[0]; if(!fl) return;
+  const k=inp.dataset.doc;
+  if(k==='id_front'||k==='id_back'){
+    const fresh=fl.lastModified && (Date.now()-fl.lastModified) < 3*60*1000;
+    window.__idSrc[k]=(inp.dataset.src==='camera'&&fresh)?'camera':'upload';
+  }
+  const box=inp.closest('.drop')||(inp.closest('.capstep')&&inp.closest('.capstep').querySelector('.drop'));
+  ingest(fl,k,box);
 }));
+function idSrcText(k){ const s=(window.__idSrc||{})[k];
+  return !s?'':(s==='camera'?'Taken live with the phone camera'
+    :'UPLOADED existing picture, not taken live. VERIFY against the live selfie'); }
 /* The paste-a-booking-screenshot capture was removed. The bond amount comes
    from the jail-records lookup or from the agency confirming it with the
    jail, and a client-supplied screenshot was never evidence we would rely on
@@ -1583,6 +1655,14 @@ $('#bNext').addEventListener('click',()=>{
      false, so this guard never fired and vehicle proof went uncollected. */
   /* The vehicle boxes are on step 5, so the demand for proof belongs there.
      Asking on step 6 meant asking for a photo of something a page back. */
+  /* ID step. Carlos, Dec 8: license front and back are required but may be
+     an existing picture; the LIVE selfie is a must (it cannot be uploaded). */
+  if(step===2){
+    const needId=!imgs.id_front?(LANG==='es'?'la foto del FRENTE de su licencia':'a photo of the FRONT of your license')
+      :!imgs.id_back?(LANG==='es'?'la foto del REVERSO de su licencia':'a photo of the BACK of your license')
+      :!imgs.selfie?(LANG==='es'?'la selfie en vivo':'the live selfie'):'';
+    if(needId){ toast((LANG==='es'?'Falta: ':'Please add: ')+needId); return; }
+  }
   if(step===5 && vehListed() && !imgs.veh_doc){
     toast(LANG==='es'?'Agregue una foto de la placa, registro o seguro del vehículo'
                      :'Please add a photo of the tag, registration or insurance for the vehicle');
@@ -1654,10 +1734,11 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
      view can place tap targets on the real spots instead of guessing. */
   window.__sigFields=[];
   d.setFontSize(15);d.setTextColor(36,58,107);d.text('Bail Bond Release Center of the Palm Beaches',M,y);
-  y+=17;d.setFontSize(11);d.setTextColor(70);d.text('BAIL BOND APPLICATION — INDEMNITOR (CO-SIGNER) — SIGNED',M,y);
+  y+=17;d.setFontSize(11);d.setTextColor(70);d.text('BAIL BOND APPLICATION — INDEMNITOR (CO-SIGNER) — DATA COPY, NOT SIGNED',M,y);
   y+=8;d.setDrawColor(200);d.line(M,y,572,y);y+=16;
-  const S=t=>{if(y>720){d.addPage();y=46;}d.setFontSize(10.5);d.setTextColor(36,58,107);d.setFont(undefined,'bold');d.text(t,M,y);d.setFont(undefined,'normal');y+=13;};
-  const R=(k,v)=>{if(!v)return;if(y>735){d.addPage();y=46;}d.setFontSize(9.5);d.setTextColor(20);
+  const rows=window.__appRows=[];
+  const S=t=>{rows.push('\n'+t);if(y>720){d.addPage();y=46;}d.setFontSize(10.5);d.setTextColor(36,58,107);d.setFont(undefined,'bold');d.text(t,M,y);d.setFont(undefined,'normal');y+=13;};
+  const R=(k,v)=>{if(!v)return;rows.push(k+': '+String(v));if(y>735){d.addPage();y=46;}d.setFontSize(9.5);d.setTextColor(20);
     d.setFont(undefined,'bold');d.text(k+':',M,y);d.setFont(undefined,'normal');
     const t=d.splitTextToSize(String(v),350);d.text(t,M+165,y);y+=Math.max(12,t.length*11);};
   R('Submitted',new Date().toLocaleString());
@@ -1679,9 +1760,13 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
   R('Nickname / alias',val('nickname'));R('Phone — mobile',val('phone'));R('Phone — home',val('phoneHome'));R('Phone — work',val('phoneWork'));
   R('Email',val('email'));R('Current home address',val('address'));R('How long',val('addrHowLong'));
   R('Rent / Own',val('rentOwn'));R('Landlord / mortgage holder',val('landlord'));R('Former home address',val('formerAddress'));
+  R('How long at former',val('formerHowLong'));R('Former rent / own',val('formerRentOwn'));R('Former landlord',val('formerLandlord'));
   R('Social media',val('social'));
+  S('ID PHOTOS');
+  R('License front',idSrcText('id_front')||'not provided');R('License back',idSrcText('id_back')||'not provided');
+  R('Live selfie',imgs.selfie?'Taken live on the form':'not provided');
   S('2. PERSONAL DESCRIPTION');
-  R('Date of birth',val('dob'));R('Where born',val('whereBorn'));R('Sex',val('sex'));R('Social Security #',val('ssn'));
+  R('Date of birth',val('dob'));R('Where born',val('whereBorn'));R('Sex',val('sex'));R('Social Security # (last 4)',ssnLast4());
   R('Driver license #',val('dlNumber'));R('Issuing state',val('dlState'));
   if(outOfState())R('*** OUT-OF-STATE ID','Issued in '+val('dlState').toUpperCase()+' — not Florida. Verify residency / collection risk ***');R('Race',val('race'));
   R('U.S. citizen',val('citizen'));R('Nationality',val('nationality'));
@@ -1692,18 +1777,24 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
   S('3. EMPLOYMENT');
   R('Occupation',val('occupation'));R('Employer',val('employer'));R('Employer address',val('employerAddress'));
   R('Employer tel',val('employerTel'));R('How long',val('jobHowLong'));R('Supervisor',val('supervisor'));
-  R('Union / Local #',val('union'));R('Military service',val('military'));
+  R('Union',val('union'));R('Local #',val('unionLocal'));R('Military branch',val('military'));R('Active duty',val('milActive'));R('Discharge date',val('milDischarge'));
   S('4. AUTOMOBILE');
-  R('Vehicle',val('vehicle'));R('Color / plate',val('vehiclePlate'));R('Where financed',val('vehicleFinanced'));R('Amount owed',val('vehicleOwed'));
+  if(f.elements['noVehicle']&&f.elements['noVehicle'].checked)R('Vehicle','Does not own a vehicle');
+  else{R('Year / make / model',val('autoYMM'));R('Color',val('autoColor'));R('Plate',[val('autoPlate'),val('autoState')].filter(Boolean).join(' '));
+  R('Where financed',val('autoFinanced'));R('Amount owed',val('autoOwed'));}
   S('5. MARITAL STATUS');
   R('Status',val('marital'));R('Spouse / partner',val('spouseName'));R('How long together',val('spouseHowLong'));
-  R('Their phone',val('spousePhone'));R('Their employer',val('spouseEmployer'));
+  R('Their phone — cell',val('spousePhone'));R('Their phone — home',val('spouseHome'));R('Their phone — work',val('spouseWork'));
+  R('Their address',val('spouseAddress'));R('Their email',val('spouseEmail'));R('Their SSN (last 4)',spouseLast4());
+  R('Their employer',val('spouseEmployer'));R('Their employer tel',val('spouseEmployerTel'));R('Their occupation',val('spouseOccupation'));R('How long at job',val('spouseJobHowLong'));
   S('6. REFERENCES');
   R('Ref 1',[val('ref1Name'),val('ref1Relation'),val('ref1Phone'),val('ref1Address')].filter(Boolean).join(' · '));
   R('Ref 2',[val('ref2Name'),val('ref2Relation'),val('ref2Phone'),val('ref2Address')].filter(Boolean).join(' · '));
+  R('Ref 3',[val('ref3Name'),val('ref3Relation'),val('ref3Phone'),val('ref3Address')].filter(Boolean).join(' · '));
+  [1,2,3].forEach(function(n){const x=[val('ref'+n+'Employer')&&('employer '+val('ref'+n+'Employer')),val('ref'+n+'Home')&&('home '+val('ref'+n+'Home')),val('ref'+n+'Work')&&('work '+val('ref'+n+'Work'))].filter(Boolean).join(' · '); if(x)R('Ref '+n+' — more',x);});
   S('7. FINANCIAL STATEMENT');
-  R('Cash on hand',val('cashHand'));R('Cash in bank',val('cashBank'));R('Real estate value',val('realEstateValue'));
-  R('Real estate mortgage',val('realEstateMortgage'));R('Title in name of',val('titleName'));R('Monthly income',val('monthlyIncome'));
+  R('Cash on hand',val('cashHand'));R('Cash in bank',val('cashBank'));R('Real estate value',val('realEstateValue')||val('collValue'));
+  R('Real estate mortgage',val('realEstateMortgage')||val('collMortgage'));R('Title in name of',val('titleName')||val('collTitleName'));R('Monthly income',val('monthlyIncome'));
   S('COLLATERAL');
   R('Collateral taken',collTaken()?'YES':'No');
   if(collTaken()){R('Type / details',collSummary());R('Collateral receipt no.',collNo());
@@ -1736,11 +1827,16 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
         x:M+70, y:y-15, w:190, h:54,
         pw:d.internal.pageSize.getWidth(), ph:d.internal.pageSize.getHeight(),
         label:(LANG==='es'?'Firme aquí':'Sign here')}); }catch(_){}
-  /* Signature line intentionally left blank — executed copy comes from BoldSign. */
+  /* No signature is captured on this form; the executed copy comes from BoldSign.
+     Say so on the page so nobody mistakes this copy for the signed one. */
+  try{ d.setFont(undefined,'bold'); d.setTextColor(170,30,30); d.setFontSize(10);
+    d.text('UNSIGNED DATA COPY — the signed application is the BoldSign document.',M+70,y);
+    d.setTextColor(20); d.setFont(undefined,'normal'); }catch(_){}
   d.addPage();let iy=58;d.setFontSize(12);d.setTextColor(36,58,107);d.text('Identity verification',M,40);
   [['id_front','Driver License — FRONT'],['id_back','Driver License — BACK'],['selfie','Live selfie']].forEach(([k,l])=>{
     if(!imgs[k])return;if(iy>600){d.addPage();iy=58;}
-    try{d.setFontSize(9);d.setTextColor(60);d.text(l,M,iy);d.addImage(imgs[k],imgs[k].indexOf('image/png')>0?'PNG':'JPEG',M,iy+6,250,166);}catch(_){}
+    const up=(window.__idSrc||{})[k]==='upload'; if(up)l+='  -  UPLOADED, NOT LIVE: verify against selfie';
+    try{d.setFontSize(9);if(up)d.setTextColor(190,30,30);else d.setTextColor(60);d.text(l,M,iy);d.addImage(imgs[k],imgs[k].indexOf('image/png')>0?'PNG':'JPEG',M,iy+6,250,166);}catch(_){}
     iy+=196;});
   if(imgs.imm_doc){if(iy>600){d.addPage();iy=58;}try{d.setFontSize(9);d.text('Immigration document',M,iy);d.addImage(imgs.imm_doc,'JPEG',M,iy+6,250,166);}catch(_){}iy+=196;}
   if(val('payMethod')==='Credit Card') ccAuthPage(d,prem);
@@ -1816,7 +1912,7 @@ function auditPage(d){
     row('Approximate location',geo||'not captured');
     row('Browser / device',(navigator.userAgent||'').slice(0,150));
     row('Language',LANG==='es'?'Spanish':'English');
-    row('Signature method','Drawn on touchscreen or mouse, captured as an image and embedded in this document');
+    row('Signature method','Not signed on this form. The client signs electronically in BoldSign; that executed document is the signed copy.');
     row('Documents attached',(Object.keys(files).map(k=>LBL[k]||k).join(', ')||'none'));
     row('Document fingerprint',window.__docHash||'(computing)');
     y+=6; d.setDrawColor(210); d.line(M,y,572,y); y+=14;
@@ -2020,6 +2116,10 @@ function esignData(){
     how_long:       val('addrHowLong'),
     landlord:       val('landlord'),
     former_address: val('formerAddress'),
+    former_how_long: val('formerHowLong'),
+    former_landlord: val('formerLandlord'),
+    rent_former:    val('formerRentOwn')==='Rent' ? 'Yes' : '',
+    own_former:     val('formerRentOwn')==='Own'  ? 'Yes' : '',
 
     /* ───── everything the packet asks for, which until now the form
        collected and then threw away. The names on the left are the packet's;
@@ -2029,7 +2129,7 @@ function esignData(){
 
     /* personal description */
     dob:            val('dob'),
-    ssn:            val('ssn'),
+    ssn:            ssnLast4(),
     dl_number:      val('dlNumber'),
     dl_state:       val('dlState'),
     alien_number:   val('alienNo'),
@@ -2051,6 +2151,9 @@ function esignData(){
     employer_tel:     val('employerTel'),
     union:            val('union'),
     military_branch:  val('military'),
+    union_local:      val('unionLocal'),
+    military_active:  val('milActive'),
+    military_discharge: val('milDischarge'),
 
     /* automobile. The form asks for year, make and model as one line because
        that is how people say it; the packet wants three boxes. Split on the
@@ -2067,6 +2170,8 @@ function esignData(){
     auto_plate:    val('autoPlate') || val('collPlate'),
     auto_state:    val('autoState'),
     auto_owed:     val('autoOwed') || val('collLien'),
+    auto_color:    val('autoColor'),
+    auto_financed: val('autoFinanced') || val('collLien'),
 
     /* marital status - the tick boxes, driven by the one chip they chose */
     m_married:   val('marital')==='Married'   ? 'Yes' : '',
@@ -2079,6 +2184,14 @@ function esignData(){
     spouse_how_long:  val('spouseHowLong'),
     spouse_tel_cell:  val('spousePhone'),
     spouse_employer:  val('spouseEmployer'),
+    spouse_address:   val('spouseAddress'),
+    spouse_email:     val('spouseEmail'),
+    spouse_ssn:       spouseLast4(),
+    spouse_tel_home:  val('spouseHome'),
+    spouse_tel_work:  val('spouseWork'),
+    spouse_occupation: val('spouseOccupation'),
+    spouse_job_how_long: val('spouseJobHowLong'),
+    spouse_employer_tel: val('spouseEmployerTel'),
 
     /* references. The form collects one number each; it goes in the cell
        column because that is what people give. */
@@ -2088,11 +2201,24 @@ function esignData(){
     ref2_address: val('ref2Address'), ref2_tel_cell: val('ref2Phone'),
     ref3_name: val('ref3Name'), ref3_relation: val('ref3Relation'),
     ref3_address: val('ref3Address'), ref3_tel_cell: val('ref3Phone'),
+    ref1_employer: val('ref1Employer'), ref1_tel_home: val('ref1Home'), ref1_tel_work: val('ref1Work'),
+    ref2_employer: val('ref2Employer'), ref2_tel_home: val('ref2Home'), ref2_tel_work: val('ref2Work'),
+    ref3_employer: val('ref3Employer'), ref3_tel_home: val('ref3Home'), ref3_tel_work: val('ref3Work'),
 
     /* financial statement */
-    real_estate_value:    val('collValue'),
-    real_estate_mortgage: val('collMortgage'),
-    title_name:           val('collTitleName'),
+    real_estate_value:    val('realEstateValue') || val('collValue'),
+    real_estate_mortgage: val('realEstateMortgage') || val('collMortgage'),
+    title_name:           val('titleName') || val('collTitleName'),
+    cash_on_hand:         val('cashHand'),
+    /* The packet's four note lines take the free-text notes, wrapped by words. */
+    ...(function(){ const w=String(val('notes')||'').replace(/\s+/g,' ').trim().split(' '); const L=['','','',''];
+      let i=0; for(const x of w){ if(i>3)break; if((L[i]+' '+x).trim().length>80){i++; if(i>3)break;} L[i]=(L[i]+' '+x).trim(); }
+      return {notes_1:L[0],notes_2:L[1],notes_3:L[2],notes_4:L[3]}; })(),
+    cash_in_bank:         val('cashBank'),
+    monthly_income:       val('monthlyIncome'),
+    fin_tel_home:         val('phoneHome'),
+    fin_tel_work:         val('phoneWork'),
+    fin_tel_cell:         val('phone'),
 
     /* citizenship ticks */
     citizen_y: val('citizen')==='Yes' ? 'Yes' : '',
@@ -2212,14 +2338,14 @@ async function submit(){
   try{rcp=await receiptPDF();}catch(e){}
   const rcpName='Receipt-'+recNo()+'.pdf';
   window.__rcpDoc=rcp; window.__rcpName=rcpName;
-  const body='BAIL BOND APPLICATION — INDEMNITOR (AGENCY COPY — NOT EXECUTED)\n'
+  let body='BAIL BOND APPLICATION — INDEMNITOR (AGENCY COPY — NOT EXECUTED)\n'
     +'This is the data sheet. The EXECUTED packet arrives separately from BoldSign\n'
     +'once the co-signer signs it. Do not treat this attachment as a signed document.\n'
     +'Submitted: '+new Date().toLocaleString()+'\n\n'
     +'DEFENDANT: '+val('defName')+'\nJail: '+val('jail')+'\nHOLD: '+(val('hold')||'not answered')+'\nBond total: $'+(Number(val('bond'))||0).toLocaleString()
     +'\nBreakdown: '+feeBreak()+'\nESTIMATED TOTAL DUE: $'+prem.toLocaleString()+'\nBond evidence: '+(bondVerified?('VERIFIED — '+verifiedInfo):'NONE — client-stated only')+(bondVerified?'':'\n*** VERIFY bond on PBSO blotter before charging the card ***')+'\n\n'
     +'INDEMNITOR: '+val('firstName')+' '+val('lastName')+'\nRelationship: '+relText()
-    +'\nPhone: '+val('phone')+'\nEmail: '+val('email')+'\nAddress: '+val('address')+'\nDOB: '+val('dob')+'\nSSN: '+val('ssn')
+    +'\nPhone: '+val('phone')+'\nEmail: '+val('email')+'\nAddress: '+val('address')+'\nDOB: '+val('dob')+'\nSSN (last 4): '+ssnLast4()
     +'\nDL: '+val('dlNumber')+' '+val('dlState')+'\nEmployer: '+val('employer')
     +(vehListed()?('\nVEHICLE: '+[val('autoYMM'),val('autoPlate')?('plate '+val('autoPlate')+' '+val('autoState')):'',val('autoOwed')?('owes $'+val('autoOwed')):''].filter(Boolean).join(', ')+'\nProof photo: '+(imgs.veh_doc?'ATTACHED':'NOT PROVIDED')):'')+'\n\n'
     +'Attested by: '+val('signName')+'  Date: '+val('signDate')+'\nGPS: '+(geo||'not captured')+'\nIP: '+(ip||'n/a')+'\n'
@@ -2250,11 +2376,19 @@ async function submit(){
            +'\nNo automatic confirmation exists for this method. Check the app and match the note.')
         : '')
     +((window.__recTmp||window.__collTmp)?'\n\n*** NUMBERING WARNING ***\nThe sequential counter could not be reached, so a TMP number was issued.\nThis number is NOT part of the consecutive series. Reissue a numbered\nreceipt manually and record the correction.':'');
+  /* The FULL application, every answered question, as text in the email
+     itself. The PDF attachment carries the same thing, but if a phone or
+     mail app shows only one attachment, nothing on the application is lost. */
+  if(Object.values(window.__idSrc||{}).indexOf('upload')>-1)
+    body='*** ID PHOTO UPLOADED, NOT TAKEN LIVE. VERIFY THE LICENSE AGAINST THE LIVE SELFIE ***\n\n'+body;
+  body+='\n\n==================== FULL APPLICATION ====================\n'
+    +(window.__appRows||[]).join('\n')+'\n'
+    +'Photos attached: '+(Object.keys(files).map(k=>LBL[k]||k).join(', ')||'none')+'\n';
   const subj=(needsApproval()?'[HOLD — APPROVAL NEEDED] ':'')+(holdUnknown()?'[HOLD UNKNOWN — VERIFY] ':'')+(val('collType')==='Real Estate'?'[MORTGAGE NEEDED] ':(collTaken()?'[COLLATERAL] ':''))+(outOfState()?'[OUT-OF-STATE ID] ':'')+'Indemnitor Application — '+val('defName');
-  let sent=false;
+  let sent=false, atts=[];
   if(doc&&CONFIG.sendEndpoint.indexOf('REPLACE')<0){
     try{
-      const atts=[{filename:fn,contentBase64:doc.output('datauristring').split(',')[1]}]
+      atts=[{filename:fn,contentBase64:doc.output('datauristring').split(',')[1]}]
         .concat(rcp?[{filename:rcpName,contentBase64:rcp.output('datauristring').split(',')[1]}]:[])
         .concat(await photoAtt());
       /* AGENCY ONLY. The client is deliberately not on this email and gets no
@@ -2274,6 +2408,11 @@ async function submit(){
      agent still gets the full application and can paper it by hand rather
      than losing the submission entirely. */
   window.__esign = await sendForSignature(rcp);
+  storeCopy({kind:'indemnitor', ref:recNo(), coll:(collTaken()?collNo():''), tmp:!!(window.__recTmp||window.__collTmp),
+    defendant:val('defName'), client:[val('firstName'),val('lastName')].filter(Boolean).join(' '),
+    email:val('email'), phone:val('phone'), bond:val('bond'), premium:calc(), payMethod:val('payMethod'),
+    subject:subj, text:body, emailed:sent, emailError:window.__sendErr||'',
+    esign:window.__esign||null, attachments:atts});
   $('#revLink').href=CONFIG.reviewUrl;updatePins();releaseInfo();payAltInfo();
   /* Second attorney ask. The first one sits mid-form where people are rushing;
      by the time the bond is handled they actually think about the case. */
