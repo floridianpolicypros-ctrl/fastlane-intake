@@ -155,18 +155,18 @@
 <!-- STEP 2 : ID PHOTOS -->
 <section class="card stp hidden" data-s="2">
   <h2 class="step" data-i="s2t">Take a photo of your ID</h2>
-  <p class="sub" data-i="s2s">Front, then back, then a quick selfie. We fill in your details for you.</p>
+  <p class="sub" data-i="s2s">Front, then back (take a photo or upload one you already have), then a live selfie. All three are required.</p>
   <div id="readBanner" class="hidden" style="background:#eaf3ff;border:1px solid #cfe0f5;border-radius:11px;padding:11px 13px;margin-bottom:12px;font-weight:700;color:var(--brand)"></div>
   <!-- All three tiles stay on screen. The old version hid the FRONT tile the
        instant a file was chosen, so anyone coming back to this step saw only
        "photograph the BACK" and thought we never wanted the front. -->
   <div class="capstep" id="cF">
     <div class="capttl" data-i="p1">Photo 1 of 3 · License FRONT</div>
-    <label class="drop"><div class="t" data-i="tapF">Tap to photograph the FRONT</div><div class="status" data-status></div><input type="file" accept="image/*" capture="environment" data-doc="id_front" id="iF"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="drop"><div class="t" data-i="tapF">Tap to take or upload a photo of the FRONT</div><div class="status" data-status></div><input type="file" accept="image/*" data-doc="id_front" id="iF"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
   </div>
   <div class="capstep" id="cB">
     <div class="capttl" data-i="p2">Photo 2 of 3 · License BACK</div>
-    <label class="drop"><div class="t" data-i="tapB">Tap to photograph the BACK</div><div class="status" data-status></div><input type="file" accept="image/*" capture="environment" data-doc="id_back" id="iB"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="drop"><div class="t" data-i="tapB">Tap to take or upload a photo of the BACK</div><div class="status" data-status></div><input type="file" accept="image/*" data-doc="id_back" id="iB"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
   </div>
   <div class="capstep" id="cS">
     <div class="capttl" data-i="p3">Photo 3 of 3 · Live selfie</div>
@@ -563,9 +563,9 @@ const ES={
  bondHint:"Escriba el monto total de la fianza. ¿No está seguro? Toque Abrir registros de la cárcel — confirmamos el monto con la cárcel antes de cobrar.",
  premT:"Costo estimado hoy", premH:"10% de la fianza, mínimo $150. Confirmamos la fianza con la cárcel antes de cualquier cargo — su monto final se basa en la fianza verificada. No reembolsable una vez publicada la fianza.",
  arrestDate:"Fecha de arresto", ifk:"(si lo sabe)", booking:"# de registro", charges:"Cargos",
- s2t:"Tome una foto de su ID", s2s:"Frente, luego reverso, luego una selfie. Llenamos sus datos por usted.",
+ s2t:"Tome una foto de su ID", s2s:"Frente, luego reverso (tome una foto o suba una que ya tenga), luego una selfie en vivo. Las tres son obligatorias.",
  p1:"Foto 1 de 3 · FRENTE de la licencia", p2:"Foto 2 de 3 · REVERSO de la licencia", p3:"Foto 3 de 3 · Selfie en vivo",
- tapF:"Toque para fotografiar el FRENTE", tapB:"Toque para fotografiar el REVERSO",
+ tapF:"Toque para tomar o subir una foto del FRENTE", tapB:"Toque para tomar o subir una foto del REVERSO",
  selfT:"Mire a la cámara — diremos “sonría” y la tomamos", startS:"Iniciar selfie", again:"Repetir",
  afOn:"Auto-llenado activado.", afD:"Su licencia llena su nombre, fecha de nacimiento y dirección.",
  s3t:"Su información", s3s:"Usted es el co-firmante (indemnizador) — la persona responsable de la fianza.",
@@ -1638,6 +1638,14 @@ $('#bNext').addEventListener('click',()=>{
      false, so this guard never fired and vehicle proof went uncollected. */
   /* The vehicle boxes are on step 5, so the demand for proof belongs there.
      Asking on step 6 meant asking for a photo of something a page back. */
+  /* ID step. Carlos, Dec 8: license front and back are required but may be
+     an existing picture; the LIVE selfie is a must (it cannot be uploaded). */
+  if(step===2){
+    const needId=!imgs.id_front?(LANG==='es'?'la foto del FRENTE de su licencia':'a photo of the FRONT of your license')
+      :!imgs.id_back?(LANG==='es'?'la foto del REVERSO de su licencia':'a photo of the BACK of your license')
+      :!imgs.selfie?(LANG==='es'?'la selfie en vivo':'the live selfie'):'';
+    if(needId){ toast((LANG==='es'?'Falta: ':'Please add: ')+needId); return; }
+  }
   if(step===5 && vehListed() && !imgs.veh_doc){
     toast(LANG==='es'?'Agregue una foto de la placa, registro o seguro del vehículo'
                      :'Please add a photo of the tag, registration or insurance for the vehicle');
