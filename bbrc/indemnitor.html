@@ -148,6 +148,7 @@
     <div class="field"><label data-i="arrestDate">Arrest date <span class="opt" data-i="ifk">(if known)</span></label><input name="arrestDate" type="date"></div>
     <div class="field"><label data-i="booking">Booking # <span class="opt" data-i="ifk">(if known)</span></label><input name="booking"></div>
     <div class="full"><label data-i="charges">Charges <span class="opt" data-i="ifk">(if known)</span></label><input name="charges"></div>
+    <div class="full"><label class="drop" style="padding:14px"><div class="t"><span data-i="bkDoc">Booking screenshot or bond sheet</span> <span class="opt" data-i="optL">(optional)</span></div><div class="hint" data-i="bkDocH">If you have a screenshot of the jail booking page or the bond sheet, add it here. It is never required.</div><div class="status" data-status></div><input type="file" accept="image/*,.pdf" data-doc="booking_doc"><img class="thumb" data-thumb alt="Uploaded document preview"></label></div>
   </div>
 </section>
 
@@ -580,6 +581,7 @@ const ES={
  vcol:"Color y placa", vfin:"¿Dónde financiado?", vowe:"Monto que debe", mar:"Estado civil",
  mMarried:"Casado", mSingle:"Soltero", mDiv:"Divorciado", mSep:"Separado", mWid:"Viudo", mCoh:"Viviendo juntos",
  fmrHl:"¿Cuánto tiempo en la dirección anterior?", fmrRo:"¿Rentaba o era dueño?", fmrLl:"Arrendador / hipoteca anterior", uniL:"Local #", milA:"¿Servicio activo?", milD:"Fecha de baja", vehCol:"Color", vehFin:"¿Dónde está financiado? (prestamista)", spAd:"Su dirección", spEm:"Su correo electrónico", spHp:"Su teléfono de casa", spWp:"Su teléfono de trabajo", spOc:"Su ocupación", spJl:"¿Cuánto tiempo en ese trabajo?", spEt:"Teléfono de su empleador", spSs:"Su # de Seguro Social (solo últimos 4)", rEmp:"Su empleador", rHp:"Teléfono de casa", rWp:"Teléfono de trabajo",
+ bkDoc:"Captura de la reserva o hoja de fianza", bkDocH:"Si tiene una captura de la página de la cárcel o la hoja de fianza, agréguela aquí. Nunca es obligatorio.",
  spn:"Nombre del cónyuge / pareja", spl:"¿Cuánto tiempo juntos?", spp:"Su teléfono", spe:"Su empleador",
  s5t:"Dos referencias", s5s:"Personas que lo conocen — no la persona en la cárcel.",
  bondUnk:"No s\u00e9 el monto de la fianza", bondHelpT:"No hay problema — toque <b>Abrir registros de la c\u00e1rcel</b> y lo buscamos. Si no aparece, confirmaremos el monto con la c\u00e1rcel antes de cobrar.", emSendB:"Env\u00edeme un c\u00f3digo", emCheckB:"Verificar", socShot:"Captura de pantalla de su perfil de redes sociales *", socShotH:"Abra el perfil que indic\u00f3 en la p\u00e1gina anterior y tome una captura. Debe mostrar su nombre y su foto.", socWarn:"<b>Por favor lea.</b> Se verifican sus redes sociales. Si el perfil no coincide con lo que nos indic\u00f3, o la informaci\u00f3n es falsa, la fianza puede ser revocada y el acusado devuelto a custodia.", vehT:"Veh\u00edculo", vehYMM:"A\u00f1o, marca, modelo", vehPlate:"Placa #", vehState:"Estado de la placa", vehOwed:"Cantidad que a\u00fan debe", vehDoc:"Foto de la placa, registro, tarjeta de seguro o p\u00e1gina de declaraciones *", vehDocH:"Obligatorio cuando se indica un veh\u00edculo. Cualquiera de estos nos da el VIN y demuestra que el veh\u00edculo es suyo.", assetWarn:"<b>Por favor lea.</b> Se realiza una b\u00fasqueda de bienes sobre la informaci\u00f3n aqu\u00ed indicada. Si algo resulta falso o el veh\u00edculo no es suyo, la fianza puede ser revocada y el acusado devuelto a custodia.", ref1:"Referencia 1", ref2:"Referencia 2", rname:"Nombre", rrel:"Relación", rphone:"Teléfono", raddr:"Dirección",
@@ -1400,7 +1402,7 @@ async function getGeo(){
 /* ===== uploads + AI prefill ===== */
 const b64=fl=>new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(String(x.result).split(',')[1]);x.onerror=j;x.readAsDataURL(fl);});
 const durl=fl=>new Promise((r,j)=>{const x=new FileReader();x.onload=()=>r(String(x.result));x.onerror=j;x.readAsDataURL(fl);});
-const LBL={id_front:'License front',id_back:'License back',imm_doc:'Immigration document',soc_doc:'Social media profile screenshot',coll_doc:'Collateral document',veh_doc:'Vehicle proof (tag/registration/insurance)',selfie:'Live selfie'};
+const LBL={booking_doc:'Booking screenshot or bond sheet',emp_doc:'Employer proof',id_front:'License front',id_back:'License back',imm_doc:'Immigration document',soc_doc:'Social media profile screenshot',coll_doc:'Collateral document',veh_doc:'Vehicle proof (tag/registration/insurance)',selfie:'Live selfie'};
 function banner(msg,good){
   const b=$('#readBanner'); if(!b)return;
   b.textContent=msg; b.classList.remove('hidden');
@@ -1413,7 +1415,7 @@ async function ingest(fl,k,box){
   box.classList.add('done');
   try{const d=await durl(fl);imgs[k]=d;if((fl.type||'').startsWith('image')){th.src=d;th.style.display='inline-block';}}catch(_){}
   st.style.color=''; st.textContent='✓';
-  if(CONFIG.aiEndpoint.indexOf('REPLACE')<0){
+  if(CONFIG.aiEndpoint.indexOf('REPLACE')<0 && k!=='booking_doc'){
     st.textContent=LANG==='es'?'Leyendo…':'Reading…';
     /* The capture tiles hide themselves the instant a photo is taken, so any
        progress written onto the tile is invisible. This banner sits on the step
@@ -1709,8 +1711,9 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
   d.setFontSize(15);d.setTextColor(36,58,107);d.text('Bail Bond Release Center of the Palm Beaches',M,y);
   y+=17;d.setFontSize(11);d.setTextColor(70);d.text('BAIL BOND APPLICATION — INDEMNITOR (CO-SIGNER) — DATA COPY, NOT SIGNED',M,y);
   y+=8;d.setDrawColor(200);d.line(M,y,572,y);y+=16;
-  const S=t=>{if(y>720){d.addPage();y=46;}d.setFontSize(10.5);d.setTextColor(36,58,107);d.setFont(undefined,'bold');d.text(t,M,y);d.setFont(undefined,'normal');y+=13;};
-  const R=(k,v)=>{if(!v)return;if(y>735){d.addPage();y=46;}d.setFontSize(9.5);d.setTextColor(20);
+  const rows=window.__appRows=[];
+  const S=t=>{rows.push('\n'+t);if(y>720){d.addPage();y=46;}d.setFontSize(10.5);d.setTextColor(36,58,107);d.setFont(undefined,'bold');d.text(t,M,y);d.setFont(undefined,'normal');y+=13;};
+  const R=(k,v)=>{if(!v)return;rows.push(k+': '+String(v));if(y>735){d.addPage();y=46;}d.setFontSize(9.5);d.setTextColor(20);
     d.setFont(undefined,'bold');d.text(k+':',M,y);d.setFont(undefined,'normal');
     const t=d.splitTextToSize(String(v),350);d.text(t,M+165,y);y+=Math.max(12,t.length*11);};
   R('Submitted',new Date().toLocaleString());
@@ -2306,7 +2309,7 @@ async function submit(){
   try{rcp=await receiptPDF();}catch(e){}
   const rcpName='Receipt-'+recNo()+'.pdf';
   window.__rcpDoc=rcp; window.__rcpName=rcpName;
-  const body='BAIL BOND APPLICATION — INDEMNITOR (AGENCY COPY — NOT EXECUTED)\n'
+  let body='BAIL BOND APPLICATION — INDEMNITOR (AGENCY COPY — NOT EXECUTED)\n'
     +'This is the data sheet. The EXECUTED packet arrives separately from BoldSign\n'
     +'once the co-signer signs it. Do not treat this attachment as a signed document.\n'
     +'Submitted: '+new Date().toLocaleString()+'\n\n'
@@ -2344,6 +2347,12 @@ async function submit(){
            +'\nNo automatic confirmation exists for this method. Check the app and match the note.')
         : '')
     +((window.__recTmp||window.__collTmp)?'\n\n*** NUMBERING WARNING ***\nThe sequential counter could not be reached, so a TMP number was issued.\nThis number is NOT part of the consecutive series. Reissue a numbered\nreceipt manually and record the correction.':'');
+  /* The FULL application, every answered question, as text in the email
+     itself. The PDF attachment carries the same thing, but if a phone or
+     mail app shows only one attachment, nothing on the application is lost. */
+  body+='\n\n==================== FULL APPLICATION ====================\n'
+    +(window.__appRows||[]).join('\n')+'\n'
+    +'Photos attached: '+(Object.keys(files).map(k=>LBL[k]||k).join(', ')||'none')+'\n';
   const subj=(needsApproval()?'[HOLD — APPROVAL NEEDED] ':'')+(holdUnknown()?'[HOLD UNKNOWN — VERIFY] ':'')+(val('collType')==='Real Estate'?'[MORTGAGE NEEDED] ':(collTaken()?'[COLLATERAL] ':''))+(outOfState()?'[OUT-OF-STATE ID] ':'')+'Indemnitor Application — '+val('defName');
   let sent=false, atts=[];
   if(doc&&CONFIG.sendEndpoint.indexOf('REPLACE')<0){
