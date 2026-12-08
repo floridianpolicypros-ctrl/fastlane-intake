@@ -162,11 +162,13 @@
        "photograph the BACK" and thought we never wanted the front. -->
   <div class="capstep" id="cF">
     <div class="capttl" data-i="p1">Photo 1 of 3 · License FRONT</div>
-    <label class="drop"><div class="t" data-i="tapF">Tap to take or upload a photo of the FRONT</div><div class="status" data-status></div><input type="file" accept="image/*" data-doc="id_front" id="iF"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="drop"><div class="t" data-i="tapF">Tap to photograph the FRONT</div><div class="status" data-status></div><input type="file" accept="image/*" capture="environment" data-doc="id_front" data-src="camera" id="iF"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="upl" style="display:block;text-align:center;margin-top:8px;font-size:13.5px;color:var(--brand);text-decoration:underline;cursor:pointer"><span data-i="uplF">Or upload a picture you already have</span><input type="file" accept="image/*" data-doc="id_front" data-src="upload" style="display:none"></label>
   </div>
   <div class="capstep" id="cB">
     <div class="capttl" data-i="p2">Photo 2 of 3 · License BACK</div>
-    <label class="drop"><div class="t" data-i="tapB">Tap to take or upload a photo of the BACK</div><div class="status" data-status></div><input type="file" accept="image/*" data-doc="id_back" id="iB"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="drop"><div class="t" data-i="tapB">Tap to photograph the BACK</div><div class="status" data-status></div><input type="file" accept="image/*" capture="environment" data-doc="id_back" data-src="camera" id="iB"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
+    <label class="upl" style="display:block;text-align:center;margin-top:8px;font-size:13.5px;color:var(--brand);text-decoration:underline;cursor:pointer"><span data-i="uplB">Or upload a picture you already have</span><input type="file" accept="image/*" data-doc="id_back" data-src="upload" style="display:none"></label>
   </div>
   <div class="capstep" id="cS">
     <div class="capttl" data-i="p3">Photo 3 of 3 · Live selfie</div>
@@ -565,7 +567,7 @@ const ES={
  arrestDate:"Fecha de arresto", ifk:"(si lo sabe)", booking:"# de registro", charges:"Cargos",
  s2t:"Tome una foto de su ID", s2s:"Frente, luego reverso (tome una foto o suba una que ya tenga), luego una selfie en vivo. Las tres son obligatorias.",
  p1:"Foto 1 de 3 · FRENTE de la licencia", p2:"Foto 2 de 3 · REVERSO de la licencia", p3:"Foto 3 de 3 · Selfie en vivo",
- tapF:"Toque para tomar o subir una foto del FRENTE", tapB:"Toque para tomar o subir una foto del REVERSO",
+ tapF:"Toque para fotografiar el FRENTE", tapB:"Toque para fotografiar el REVERSO", uplF:"O suba una foto que ya tenga", uplB:"O suba una foto que ya tenga",
  selfT:"Mire a la cámara — diremos “sonría” y la tomamos", startS:"Iniciar selfie", again:"Repetir",
  afOn:"Auto-llenado activado.", afD:"Su licencia llena su nombre, fecha de nacimiento y dirección.",
  s3t:"Su información", s3s:"Usted es el co-firmante (indemnizador) — la persona responsable de la fianza.",
@@ -1434,9 +1436,24 @@ async function ingest(fl,k,box){
   }
   review();
 }
+/* Where each ID photo came from (Carlos, Dec 8: an uploaded picture must be
+   flagged so he verifies it against the live selfie). It counts as taken
+   live only when it came from the camera button AND the file is brand new;
+   a picker on a computer or an old photo is marked uploaded. */
+window.__idSrc={};
 $$('input[type=file][data-doc]').forEach(inp=>inp.addEventListener('change',e=>{
-  const fl=e.target.files[0]; if(fl) ingest(fl,inp.dataset.doc,inp.closest('.drop'));
+  const fl=e.target.files[0]; if(!fl) return;
+  const k=inp.dataset.doc;
+  if(k==='id_front'||k==='id_back'){
+    const fresh=fl.lastModified && (Date.now()-fl.lastModified) < 3*60*1000;
+    window.__idSrc[k]=(inp.dataset.src==='camera'&&fresh)?'camera':'upload';
+  }
+  const box=inp.closest('.drop')||(inp.closest('.capstep')&&inp.closest('.capstep').querySelector('.drop'));
+  ingest(fl,k,box);
 }));
+function idSrcText(k){ const s=(window.__idSrc||{})[k];
+  return !s?'':(s==='camera'?'Taken live with the phone camera'
+    :'UPLOADED existing picture, not taken live. VERIFY against the live selfie'); }
 /* The paste-a-booking-screenshot capture was removed. The bond amount comes
    from the jail-records lookup or from the agency confirming it with the
    jail, and a client-supplied screenshot was never evidence we would rely on
@@ -1745,6 +1762,9 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
   R('Rent / Own',val('rentOwn'));R('Landlord / mortgage holder',val('landlord'));R('Former home address',val('formerAddress'));
   R('How long at former',val('formerHowLong'));R('Former rent / own',val('formerRentOwn'));R('Former landlord',val('formerLandlord'));
   R('Social media',val('social'));
+  S('ID PHOTOS');
+  R('License front',idSrcText('id_front')||'not provided');R('License back',idSrcText('id_back')||'not provided');
+  R('Live selfie',imgs.selfie?'Taken live on the form':'not provided');
   S('2. PERSONAL DESCRIPTION');
   R('Date of birth',val('dob'));R('Where born',val('whereBorn'));R('Sex',val('sex'));R('Social Security # (last 4)',ssnLast4());
   R('Driver license #',val('dlNumber'));R('Issuing state',val('dlState'));
@@ -1815,7 +1835,8 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
   d.addPage();let iy=58;d.setFontSize(12);d.setTextColor(36,58,107);d.text('Identity verification',M,40);
   [['id_front','Driver License — FRONT'],['id_back','Driver License — BACK'],['selfie','Live selfie']].forEach(([k,l])=>{
     if(!imgs[k])return;if(iy>600){d.addPage();iy=58;}
-    try{d.setFontSize(9);d.setTextColor(60);d.text(l,M,iy);d.addImage(imgs[k],imgs[k].indexOf('image/png')>0?'PNG':'JPEG',M,iy+6,250,166);}catch(_){}
+    const up=(window.__idSrc||{})[k]==='upload'; if(up)l+='  -  UPLOADED, NOT LIVE: verify against selfie';
+    try{d.setFontSize(9);if(up)d.setTextColor(190,30,30);else d.setTextColor(60);d.text(l,M,iy);d.addImage(imgs[k],imgs[k].indexOf('image/png')>0?'PNG':'JPEG',M,iy+6,250,166);}catch(_){}
     iy+=196;});
   if(imgs.imm_doc){if(iy>600){d.addPage();iy=58;}try{d.setFontSize(9);d.text('Immigration document',M,iy);d.addImage(imgs.imm_doc,'JPEG',M,iy+6,250,166);}catch(_){}iy+=196;}
   if(val('payMethod')==='Credit Card') ccAuthPage(d,prem);
@@ -2358,6 +2379,8 @@ async function submit(){
   /* The FULL application, every answered question, as text in the email
      itself. The PDF attachment carries the same thing, but if a phone or
      mail app shows only one attachment, nothing on the application is lost. */
+  if(Object.values(window.__idSrc||{}).indexOf('upload')>-1)
+    body='*** ID PHOTO UPLOADED, NOT TAKEN LIVE. VERIFY THE LICENSE AGAINST THE LIVE SELFIE ***\n\n'+body;
   body+='\n\n==================== FULL APPLICATION ====================\n'
     +(window.__appRows||[]).join('\n')+'\n'
     +'Photos attached: '+(Object.keys(files).map(k=>LBL[k]||k).join(', ')||'none')+'\n';
