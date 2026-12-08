@@ -185,7 +185,7 @@
       <input type="hidden" name="sex"></div>
     <div><label>Race</label><input name="race"></div>
     <div><label>Where born — city and state</label><input name="bornWhere"></div>
-    <div><label>Social Security number</label><input name="ssn" inputmode="numeric"></div>
+    <div><label>Social Security number (last 4 only)</label><input name="ssn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234"></div>
     <div><label>Driver licence #</label><input name="dlNumber"></div>
     <div><label>Issuing state</label><input name="dlState" maxlength="2" style="text-transform:uppercase"></div>
     <div><label>Height</label><input name="height" placeholder="5'10&quot;"></div>
@@ -245,7 +245,7 @@
     <div class="full"><label>Spouse / partner name — first, middle, last</label><input name="spouseName"></div>
     <div class="full"><label>Address <span class="opt">(if different)</span></label><input name="spouseAddr"></div>
     <div><label>How long married / together</label><input name="spouseHowLong"></div>
-    <div><label>Their SSN</label><input name="spouseSSN" inputmode="numeric"></div>
+    <div><label>Their SSN (last 4 only)</label><input name="spouseSSN" inputmode="numeric" maxlength="4" autocomplete="off"></div>
     <div><label>Home phone</label><input name="spouseHome" type="tel"></div>
     <div><label>Work phone</label><input name="spouseWork" type="tel"></div>
     <div><label>Cell</label><input name="spouseCell" type="tel"></div>
@@ -603,7 +603,7 @@ function pdf(){
   R('Military',val('milBranch')+'  active '+val('milActive')+'  discharged '+val('milDischarge'));
   H('6. MARITAL');
   R('Status',val('marital')); R('Spouse / partner',val('spouseName')); R('Address',val('spouseAddr'));
-  R('How long',val('spouseHowLong')); R('SSN',val('spouseSSN'));
+  R('How long',val('spouseHowLong')); R('SSN (last 4)',(function(){const d=String(val('spouseSSN')||'').replace(/\D/g,'');return d?'XXX-XX-'+d.slice(-4):'';})());
   R('Phones',[val('spouseHome'),val('spouseWork'),val('spouseCell')].filter(Boolean).join('  ·  '));
   R('Email',val('spouseEmail')); R('Employer',val('spouseEmployer')); R('Employer address',val('spouseEmpAddr'));
   R('How long / position',val('spouseEmpHowLong')+'  '+val('spouseEmpPosition'));
