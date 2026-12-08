@@ -2165,8 +2165,11 @@ function esignData(){
        only when no car was declared, so a file that has one but not the other
        still prints something true. */
     auto_year:     (/^\s*(\d{4})\b/.exec(val('autoYMM')||val('collVehicle'))||[])[1] || '',
-    auto_make:     String(val('autoYMM')||val('collVehicle')||'').replace(/^\s*\d{4}\b\s*/,''),
-    auto_model:    val('collVIN') ? ('VIN ' + val('collVIN')) : '',
+    /* "2020 Toyota Camry" is one box on the form but three on the packet:
+       first word after the year is the make, the rest is the model. */
+    auto_make:     String(val('autoYMM')||val('collVehicle')||'').replace(/^\s*\d{4}\b\s*/,'').trim().split(/\s+/)[0] || '',
+    auto_model:    [String(val('autoYMM')||val('collVehicle')||'').replace(/^\s*\d{4}\b\s*/,'').trim().split(/\s+/).slice(1).join(' '),
+                    val('collVIN') ? ('VIN ' + val('collVIN')) : ''].filter(Boolean).join(' · '),
     auto_plate:    val('autoPlate') || val('collPlate'),
     auto_state:    val('autoState'),
     auto_owed:     val('autoOwed') || val('collLien'),
