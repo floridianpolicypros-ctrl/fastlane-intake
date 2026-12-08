@@ -667,9 +667,25 @@ const WAIT_DEF={en:'4 to 12 hours',es:'4 a 12 horas'};
    both charge a percentage AND generally restrict bail bonds. So this is a
    scannable code plus one job for the client: put the reference in the note.
    That reference is what lets Carlos match the money to the file by eye. */
+
+/* ===== server copy (item 5) =====
+   Email is no longer the only record. Every submission, with its PDFs and
+   photos, is also saved to the agency database by /api/store. Fire-and-forget:
+   a storage hiccup must never block or fail a client's application. */
+async function storeCopy(payload){
+  try{ await fetch('/api/store',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.assign({page:location.pathname,ua:(navigator.userAgent||'').slice(0,200)},payload)),
+    keepalive:false}); }catch(_){}
+}
+function ssnLast4(){ const d=String(val('ssn')||'').replace(/\D/g,'');
+  return d.length>=4 ? 'XXX-XX-'+d.slice(-4) : (d?'(incomplete)':''); }
 function memoRef(){
+  /* Must NOT call recNo() here: this runs before submit, and recNo() would
+     mint a PR-TMP number that reserveNumbers() then treated as final. Show
+     the real receipt number only once the server has issued one. */
   const last=String(val('defName')||'').split(',')[0].trim().toUpperCase();
-  return [last,recNo()].filter(Boolean).join(' ');}
+  const rec=(window.__rec&&!window.__recTmp)?window.__rec:'';
+  return [last,rec].filter(Boolean).join(' ');}
 function payAltInfo(){
   const box=$('#payAlt'); if(!box)return;
   const m=val('payMethod');
@@ -741,11 +757,11 @@ async function reserveNumbers(){
   if(collTaken())want.push(['collateral','__coll']);
   for(const pair of want){
     const kind=pair[0], slot=pair[1];
-    if(window[slot])continue;
+    if(window[slot]&&!window[slot+'Tmp'])continue; // a TMP placeholder is replaced, not kept
     try{
       const r=await fetch(CONFIG.recNoEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind})});
       const d=await r.json();
-      if(d&&d.ok&&d.number){window[slot]=d.number;continue;}
+      if(d&&d.ok&&d.number){window[slot]=d.number;window[slot+'Tmp']=false;continue;}
     }catch(_){}
   }}
 function recNo(){ if(window.__rec) return window.__rec;
@@ -1654,7 +1670,7 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
      view can place tap targets on the real spots instead of guessing. */
   window.__sigFields=[];
   d.setFontSize(15);d.setTextColor(36,58,107);d.text('Bail Bond Release Center of the Palm Beaches',M,y);
-  y+=17;d.setFontSize(11);d.setTextColor(70);d.text('BAIL BOND APPLICATION — INDEMNITOR (CO-SIGNER) — SIGNED',M,y);
+  y+=17;d.setFontSize(11);d.setTextColor(70);d.text('BAIL BOND APPLICATION — INDEMNITOR (CO-SIGNER) — DATA COPY, NOT SIGNED',M,y);
   y+=8;d.setDrawColor(200);d.line(M,y,572,y);y+=16;
   const S=t=>{if(y>720){d.addPage();y=46;}d.setFontSize(10.5);d.setTextColor(36,58,107);d.setFont(undefined,'bold');d.text(t,M,y);d.setFont(undefined,'normal');y+=13;};
   const R=(k,v)=>{if(!v)return;if(y>735){d.addPage();y=46;}d.setFontSize(9.5);d.setTextColor(20);
@@ -1681,7 +1697,7 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
   R('Rent / Own',val('rentOwn'));R('Landlord / mortgage holder',val('landlord'));R('Former home address',val('formerAddress'));
   R('Social media',val('social'));
   S('2. PERSONAL DESCRIPTION');
-  R('Date of birth',val('dob'));R('Where born',val('whereBorn'));R('Sex',val('sex'));R('Social Security #',val('ssn'));
+  R('Date of birth',val('dob'));R('Where born',val('whereBorn'));R('Sex',val('sex'));R('Social Security # (last 4)',ssnLast4());
   R('Driver license #',val('dlNumber'));R('Issuing state',val('dlState'));
   if(outOfState())R('*** OUT-OF-STATE ID','Issued in '+val('dlState').toUpperCase()+' — not Florida. Verify residency / collection risk ***');R('Race',val('race'));
   R('U.S. citizen',val('citizen'));R('Nationality',val('nationality'));
@@ -1736,7 +1752,11 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
         x:M+70, y:y-15, w:190, h:54,
         pw:d.internal.pageSize.getWidth(), ph:d.internal.pageSize.getHeight(),
         label:(LANG==='es'?'Firme aquí':'Sign here')}); }catch(_){}
-  /* Signature line intentionally left blank — executed copy comes from BoldSign. */
+  /* No signature is captured on this form; the executed copy comes from BoldSign.
+     Say so on the page so nobody mistakes this copy for the signed one. */
+  try{ d.setFont(undefined,'bold'); d.setTextColor(170,30,30); d.setFontSize(10);
+    d.text('UNSIGNED DATA COPY — the signed application is the BoldSign document.',M+70,y);
+    d.setTextColor(20); d.setFont(undefined,'normal'); }catch(_){}
   d.addPage();let iy=58;d.setFontSize(12);d.setTextColor(36,58,107);d.text('Identity verification',M,40);
   [['id_front','Driver License — FRONT'],['id_back','Driver License — BACK'],['selfie','Live selfie']].forEach(([k,l])=>{
     if(!imgs[k])return;if(iy>600){d.addPage();iy=58;}
@@ -1816,7 +1836,7 @@ function auditPage(d){
     row('Approximate location',geo||'not captured');
     row('Browser / device',(navigator.userAgent||'').slice(0,150));
     row('Language',LANG==='es'?'Spanish':'English');
-    row('Signature method','Drawn on touchscreen or mouse, captured as an image and embedded in this document');
+    row('Signature method','Not signed on this form. The client signs electronically in BoldSign; that executed document is the signed copy.');
     row('Documents attached',(Object.keys(files).map(k=>LBL[k]||k).join(', ')||'none'));
     row('Document fingerprint',window.__docHash||'(computing)');
     y+=6; d.setDrawColor(210); d.line(M,y,572,y); y+=14;
@@ -2029,7 +2049,7 @@ function esignData(){
 
     /* personal description */
     dob:            val('dob'),
-    ssn:            val('ssn'),
+    ssn:            ssnLast4(),
     dl_number:      val('dlNumber'),
     dl_state:       val('dlState'),
     alien_number:   val('alienNo'),
@@ -2219,7 +2239,7 @@ async function submit(){
     +'DEFENDANT: '+val('defName')+'\nJail: '+val('jail')+'\nHOLD: '+(val('hold')||'not answered')+'\nBond total: $'+(Number(val('bond'))||0).toLocaleString()
     +'\nBreakdown: '+feeBreak()+'\nESTIMATED TOTAL DUE: $'+prem.toLocaleString()+'\nBond evidence: '+(bondVerified?('VERIFIED — '+verifiedInfo):'NONE — client-stated only')+(bondVerified?'':'\n*** VERIFY bond on PBSO blotter before charging the card ***')+'\n\n'
     +'INDEMNITOR: '+val('firstName')+' '+val('lastName')+'\nRelationship: '+relText()
-    +'\nPhone: '+val('phone')+'\nEmail: '+val('email')+'\nAddress: '+val('address')+'\nDOB: '+val('dob')+'\nSSN: '+val('ssn')
+    +'\nPhone: '+val('phone')+'\nEmail: '+val('email')+'\nAddress: '+val('address')+'\nDOB: '+val('dob')+'\nSSN (last 4): '+ssnLast4()
     +'\nDL: '+val('dlNumber')+' '+val('dlState')+'\nEmployer: '+val('employer')
     +(vehListed()?('\nVEHICLE: '+[val('autoYMM'),val('autoPlate')?('plate '+val('autoPlate')+' '+val('autoState')):'',val('autoOwed')?('owes $'+val('autoOwed')):''].filter(Boolean).join(', ')+'\nProof photo: '+(imgs.veh_doc?'ATTACHED':'NOT PROVIDED')):'')+'\n\n'
     +'Attested by: '+val('signName')+'  Date: '+val('signDate')+'\nGPS: '+(geo||'not captured')+'\nIP: '+(ip||'n/a')+'\n'
@@ -2251,10 +2271,10 @@ async function submit(){
         : '')
     +((window.__recTmp||window.__collTmp)?'\n\n*** NUMBERING WARNING ***\nThe sequential counter could not be reached, so a TMP number was issued.\nThis number is NOT part of the consecutive series. Reissue a numbered\nreceipt manually and record the correction.':'');
   const subj=(needsApproval()?'[HOLD — APPROVAL NEEDED] ':'')+(holdUnknown()?'[HOLD UNKNOWN — VERIFY] ':'')+(val('collType')==='Real Estate'?'[MORTGAGE NEEDED] ':(collTaken()?'[COLLATERAL] ':''))+(outOfState()?'[OUT-OF-STATE ID] ':'')+'Indemnitor Application — '+val('defName');
-  let sent=false;
+  let sent=false, atts=[];
   if(doc&&CONFIG.sendEndpoint.indexOf('REPLACE')<0){
     try{
-      const atts=[{filename:fn,contentBase64:doc.output('datauristring').split(',')[1]}]
+      atts=[{filename:fn,contentBase64:doc.output('datauristring').split(',')[1]}]
         .concat(rcp?[{filename:rcpName,contentBase64:rcp.output('datauristring').split(',')[1]}]:[])
         .concat(await photoAtt());
       /* AGENCY ONLY. The client is deliberately not on this email and gets no
@@ -2274,6 +2294,11 @@ async function submit(){
      agent still gets the full application and can paper it by hand rather
      than losing the submission entirely. */
   window.__esign = await sendForSignature(rcp);
+  storeCopy({kind:'indemnitor', ref:recNo(), coll:(collTaken()?collNo():''), tmp:!!(window.__recTmp||window.__collTmp),
+    defendant:val('defName'), client:[val('firstName'),val('lastName')].filter(Boolean).join(' '),
+    email:val('email'), phone:val('phone'), bond:val('bond'), premium:calc(), payMethod:val('payMethod'),
+    subject:subj, text:body, emailed:sent, emailError:window.__sendErr||'',
+    esign:window.__esign||null, attachments:atts});
   $('#revLink').href=CONFIG.reviewUrl;updatePins();releaseInfo();payAltInfo();
   /* Second attorney ask. The first one sits mid-form where people are rushing;
      by the time the bond is handled they actually think about the case. */

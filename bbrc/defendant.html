@@ -329,6 +329,18 @@
 <div class="toast" id="toast"></div>
 
 <script>
+
+/* ===== server copy (item 5) =====
+   Email is no longer the only record. Every submission, with its PDFs and
+   photos, is also saved to the agency database by /api/store. Fire-and-forget:
+   a storage hiccup must never block or fail a client's application. */
+async function storeCopy(payload){
+  try{ await fetch('/api/store',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.assign({page:location.pathname,ua:(navigator.userAgent||'').slice(0,200)},payload)),
+    keepalive:false}); }catch(_){}
+}
+function ssnLast4(){ const d=String((document.querySelector('[name=ssn]')||{}).value||'').replace(/\D/g,'');
+  return d.length>=4 ? 'XXX-XX-'+d.slice(-4) : (d?'(incomplete)':''); }
 /* ==========================================================
    DEFENDANT APPLICATION
    Sun Surety form SSIC-DAA. Ten sections, ~120 fields.
@@ -576,7 +588,7 @@ function pdf(){
   R('Ever failed to appear',val('fta'));
   H('4. PERSONAL DESCRIPTION');
   R('Date of birth',val('dob')); R('Sex',val('sex')); R('Race',val('race')); R('Born',val('bornWhere'));
-  R('SSN',val('ssn')); R('DL #',val('dlNumber')+' '+val('dlState'));
+  R('SSN (last 4)',ssnLast4()); R('DL #',val('dlNumber')+' '+val('dlState'));
   R('Height / weight',val('height')+'  '+val('weight')); R('Eyes / hair',val('eyes')+'  '+val('hair'));
   R('Marks',val('marks')); R('U.S. citizen',val('citizen')); R('How long in U.S.',val('howLongUS'));
   R('Nationality',val('nationality')); R('Alien #',val('alienNo')); R('Medical',val('medical'));
@@ -660,7 +672,7 @@ async function submit(){
     +'This is the data sheet. The EXECUTED application arrives separately from BoldSign\n'
     +'once the defendant signs it. Do not treat this attachment as a signed document.\n'
     +'Submitted: '+new Date().toLocaleString()+'\n\n'
-    +'DEFENDANT: '+val('defName')+'\nDOB: '+val('dob')+'\nSSN: '+val('ssn')+'\nDL: '+val('dlNumber')+' '+val('dlState')+'\n'
+    +'DEFENDANT: '+val('defName')+'\nDOB: '+val('dob')+'\nSSN (last 4): '+ssnLast4()+'\nDL: '+val('dlNumber')+' '+val('dlState')+'\n'
     +'Bond: '+val('bond')+'\nCourt: '+val('courtName')+'  County: '+val('county')+'\nCharges: '+val('charges')+'\n\n'
     +'Mobile: '+val('phone')+'\nEmail: '+val('email')+(emailVerified?' (VERIFIED)':' (NOT verified)')+'\n'
     +'Address: '+val('address')+'\n\n'
@@ -675,12 +687,12 @@ async function submit(){
     +(sc.case?'':'\n>>> DO NOT TEXT THIS NUMBER — no consent on file.')+'\n\n'
     +'Attested by: '+val('signName')+'  Date: '+val('signDate')+'\nIP: '+(ip||'n/a')+'\nLocation: '+(geo||'not captured');
   const subj=((val('fta')==='Yes'||val('otherBond')==='Yes')?'[REVIEW] ':'')+'Defendant Application — '+val('defName');
-  let sent=false, err='';
+  let sent=false, err='', atts=[];
   try{
     /* AGENCY ONLY, with the licence photos. The defendant is deliberately not
        on this email and receives no paperwork by mail — the one thing they
        act on is the signing request. */
-    const atts=(doc?[{filename:fn,contentBase64:doc.output('datauristring').split(',')[1]}]:[])
+    atts=(doc?[{filename:fn,contentBase64:doc.output('datauristring').split(',')[1]}]:[])
       .concat(await photoAtt());
     const r=await fetch('/api/send',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({to:['bailbondreleasecenter@gmail.com'],
@@ -688,6 +700,9 @@ async function submit(){
     const j=await r.json().catch(()=>({})); sent = r.ok && j.ok!==false;
     if(!sent) err=(j&&j.error)||('HTTP '+r.status);
   }catch(e){ err=String(e&&e.message||e); }
+  storeCopy({kind:'defendant', ref:'DEF-'+Date.now().toString(36).toUpperCase(),
+    defendant:val('defName'), client:val('defName'), email:val('email'), phone:val('phone'), bond:val('bond'),
+    subject:subj, text:body, emailed:sent, emailError:err, attachments:atts});
 
   /* Send the prefilled application out for signature. Deliberately AFTER the
      agency email: if BoldSign is down the agent still has the full
