@@ -405,8 +405,16 @@ FLOOD_FAQ = [
      "LiDAR is laser-measured elevation data. Some flood insurers use it to rate a home's elevation, which can lower the premium for homes that sit higher than the surrounding area. We check this when we quote."),
     ("Can you bind flood insurance the same day?",
      "Same-day binding is available for many flood policies, subject to the insurer's rules and waiting periods."),
+    ("Is private flood insurance available in Florida?",
+     "Yes. Florida has an active private flood market, and many lenders accept private flood policies that meet federal requirements. Private flood can offer higher limits, shorter waiting periods and extras such as additional living expenses. We quote private and NFIP side by side so you can compare."),
+    ("Do I need flood insurance in flood zone X?",
+     "It is not usually required by lenders in zone X, but it is still recommended. Zone X means moderate to low risk, not no risk, and policies there are often much cheaper than in high-risk zones."),
+    ("Do I need an elevation certificate for flood insurance?",
+     "Not always. NFIP pricing under Risk Rating 2.0 does not require one, but a certificate can lower the price for some homes, and some private carriers use it too. If you already have one, send it with your quote request."),
+    ("Does flood insurance cover my car?",
+     "No. Flood damage to a car is covered by the comprehensive coverage on your auto policy, not by a flood policy."),
 ]
-page("/flood-insurance", "Flood Insurance West Palm Beach FL | Floridian Policy Pros",
+page("/flood-insurance", "Flood Insurance West Palm Beach FL | NFIP and Private Flood",
      "NFIP and private flood insurance quotes in West Palm Beach. LiDAR elevation discounts, high-limit options, same-day binding. Call 561-777-0777.",
      "Flood Insurance in West Palm Beach & Palm Beach County",
      "Homeowners insurance does not cover flood. We quote NFIP and private flood side by side, look for LiDAR elevation discounts, and can often bind the same day.",
@@ -431,6 +439,37 @@ page("/flood-insurance", "Flood Insurance West Palm Beach FL | Floridian Policy 
 <p class="note">Limits and features vary by insurer and policy. Your agent will confirm the details of any quote.</p>
 <h2>Citizens policyholders: the flood requirement</h2>
 <p>Florida law requires Citizens Property Insurance policyholders to carry flood insurance on a phased schedule based on the home's replacement value, with every Citizens personal residential policy required to have flood coverage by January 1, 2027. If you're with Citizens, call us before your renewal.</p>
+<h2>Private flood insurance in Florida</h2>
+<p>Private flood insurance is flood coverage written by an insurance company instead of the federal NFIP. Florida has one of the most active private flood markets in the country, and many mortgage lenders accept private policies that meet federal requirements. Private flood can make sense when:</p>
+<ul class="checks">
+<li>Your home is worth more than the NFIP's $250,000 building limit or you need more than $100,000 for contents.</li>
+<li>You need coverage to start sooner than the usual 30-day NFIP wait.</li>
+<li>You want additional living expenses if a flood forces you out of the home.</li>
+<li>Your home sits higher than its surroundings, which some private carriers price favorably using elevation data.</li>
+</ul>
+<p>NFIP is still the better fit for some homes, so we quote both and show you the difference in price and coverage.</p>
+<h2>What drives flood insurance cost in Palm Beach County</h2>
+<p>Under FEMA's Risk Rating 2.0, NFIP prices are based on the individual home rather than only the flood zone. The main factors are distance to the ocean, Intracoastal or canals, the home's elevation and first-floor height, foundation type, the cost to rebuild, and the types of flooding that can reach the property, including storm surge and heavy rain. Private carriers weigh similar factors. That is why two homes on the same street can pay very different prices.</p>
+<h2>Flood zones in Palm Beach County</h2>
+<table class="facts">
+<tr><th>VE</th><td>Coastal high-hazard areas exposed to storm surge and waves. Highest risk and price.</td></tr>
+<tr><th>AE</th><td>High-risk areas with a 1% annual chance of flooding. Lenders require flood insurance on federally backed loans.</td></tr>
+<tr><th>X (shaded and unshaded)</th><td>Moderate to low risk. Not usually required, but flooding still happens, and policies are often affordable.</td></tr>
+</table>
+<p>Look up your zone with the FEMA Flood Map Service Center or Palm Beach County's flood zone tools, or call us and we will check it for you. See <a href="/blog/florida-flood-zones">Florida flood zones explained</a>.</p>
+<h2>Condo, rental and business flood</h2>
+<p>Condo associations insure the building under a master flood policy, while unit owners can buy their own flood policy for contents and their share of interior finishes. Landlords need flood on rental homes because tenant and homeowners policies exclude it. Businesses can buy NFIP commercial flood up to $500,000 for the building and $500,000 for contents, with private options above that. See <a href="/business-insurance">business insurance</a> and <a href="/blog/condo-insurance-florida">condo insurance in Florida</a>.</p>
+<h2>Where we write flood insurance</h2>
+<p>We quote flood for homes and businesses in West Palm Beach, <a href="/insurance-agency/boynton-beach">Boynton Beach</a>, <a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a>, <a href="/insurance-agency/jupiter">Jupiter</a>, <a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a>, <a href="/insurance-agency/wellington">Wellington</a>, <a href="/insurance-agency/boca-raton">Boca Raton</a> and <a href="/insurance-agency/delray-beach">Delray Beach</a>, and statewide, including <a href="/insurance-agency/broward">Broward County</a> and <a href="/insurance-agency/miami-dade">Miami-Dade</a>.</p>
+<h2>What to have ready for a flood quote</h2>
+<ul class="checks">
+<li>The property address and year built</li>
+<li>Foundation type (slab, crawlspace, elevated) and number of floors</li>
+<li>An elevation certificate, if you have one</li>
+<li>Your current flood or homeowners declarations page</li>
+<li>Your lender's flood requirement, if you are buying or refinancing</li>
+</ul>
+<p>Floridian Policy Pros, {ADDRESS}. Call {PHONE} for NFIP and private flood quotes side by side.</p>
 <h2>Read more</h2>
 <p><a href="/blog/flood-insurance-west-palm-beach-guide">Flood Insurance in West Palm Beach: 2026 Guide</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood insurance requirement</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a></p>
 """, faqs=FLOOD_FAQ, form="flood", form_default="Flood", kicker="Flood insurance", crumbs=[("/", "Home"), ("/flood-insurance", "Flood insurance")])
