@@ -473,9 +473,17 @@ BIZ_FAQ = [
      "Yes. Existing clients can request certificates through our client center or by calling 561-777-0777."),
     ("What does general liability cover?",
      "General liability covers bodily injury and property damage that your business causes to others, plus related legal defense costs, within the policy limits."),
+    ("When is workers' comp required in Florida?",
+     "Under Chapter 440, Florida Statutes, construction businesses generally must carry workers' compensation with one or more employees, non-construction businesses with four or more employees, and agricultural businesses with six or more regular employees or 12 or more seasonal workers. Some corporate officers can apply for an exemption through the Florida Division of Workers' Compensation."),
+    ("What is a business owners policy (BOP)?",
+     "A BOP packages general liability and commercial property in one policy, often at a lower price than buying them separately. It fits many small offices, shops and service businesses in Palm Beach County."),
+    ("Does general liability cover my tools and equipment?",
+     "No. General liability covers harm to others. Tools and equipment you take to job sites are usually covered by an inland marine (tools and equipment) policy, and items at your location by commercial property."),
+    ("Does business insurance cover flood?",
+     "Standard commercial property policies exclude flood. NFIP commercial flood insurance covers up to $500,000 for the building and $500,000 for contents, and private flood can offer higher limits. Businesses in Palm Beach County flood zones should quote both."),
 ]
-page("/business-insurance", "Business Insurance West Palm Beach | Floridian Policy Pros",
-     "Business insurance in West Palm Beach: general liability, commercial auto and workers' comp for contractors and small businesses. Call 561-777-0777.",
+page("/business-insurance", "Business Insurance West Palm Beach, FL | Contractors & More",
+     "Business insurance in West Palm Beach and Palm Beach County: general liability, workers' comp, commercial auto, BOP and flood. Call 561-777-0777.",
      "Business Insurance in West Palm Beach, Florida",
      "General liability, commercial auto and workers' compensation for Palm Beach County contractors and small businesses, quoted from multiple A-rated carriers.",
      f"""
@@ -486,7 +494,34 @@ page("/business-insurance", "Business Insurance West Palm Beach | Floridian Poli
 <div class="card"><h3>Commercial auto</h3><p>Trucks, vans and cars used for work.</p></div>
 <div class="card"><h3>Workers' compensation</h3><p>Medical and wage benefits for employees hurt on the job.</p></div>
 <div class="card"><h3>Commercial property</h3><p>Your building, equipment and inventory.</p></div>
+<div class="card"><h3>Business owners policy (BOP)</h3><p>Liability and property in one package for offices, shops and service businesses.</p></div>
+<div class="card"><h3>Commercial flood</h3><p>Flood is excluded from standard property policies. NFIP and private options.</p></div>
 </div>
+<h2>Coverage by type of business</h2>
+<table class="facts">
+<tr><th>Contractors and trades</th><td>General liability, workers' compensation, commercial auto, and tools and equipment (inland marine).</td></tr>
+<tr><th>Offices and professional services</th><td>Business owners policy, professional liability (errors and omissions), workers' comp and cyber.</td></tr>
+<tr><th>Retail shops</th><td>Business owners policy covering liability, the space and inventory, plus workers' comp.</td></tr>
+<tr><th>Restaurants and food service</th><td>Business owners policy, workers' comp, and liquor liability if you serve alcohol.</td></tr>
+<tr><th>Landlords and property owners</th><td>Commercial property, general liability and flood for rental and commercial buildings.</td></tr>
+</table>
+<h2>Florida workers' compensation rules</h2>
+<p>Under Chapter 440, Florida Statutes, construction businesses generally must carry workers' compensation with one or more employees. Non-construction businesses generally must carry it with four or more employees, and agricultural businesses with six or more regular employees or 12 or more seasonal workers. Some corporate officers can apply for an exemption through the Florida Division of Workers' Compensation. If you are unsure whether you need a policy, call us before you bid your next job.</p>
+<h2>Certificates of insurance</h2>
+<p>General contractors, property managers, landlords and HOAs often require a certificate of insurance, sometimes naming them as additional insured, before you start work. Existing clients can request certificates by calling {PHONE} or through the client center, and we turn requests around fast so you don't lose the job.</p>
+<h2>Business flood insurance in Palm Beach County</h2>
+<p>Standard commercial property policies exclude flood. NFIP commercial flood insurance covers up to $500,000 for the building and $500,000 for contents, and private flood carriers can offer higher limits and business interruption options. If your building is in a high-risk zone with a federally backed loan, flood coverage is usually required. See <a href="/flood-insurance">flood insurance in West Palm Beach</a> and <a href="/blog/florida-flood-zones">Florida flood zones explained</a>.</p>
+<h2>Where we insure businesses</h2>
+<p>We insure contractors and small businesses across Palm Beach County, including West Palm Beach, <a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a>, <a href="/insurance-agency/wellington">Wellington</a>, <a href="/insurance-agency/greenacres">Greenacres</a>, <a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a>, <a href="/insurance-agency/boynton-beach">Boynton Beach</a>, <a href="/insurance-agency/boca-raton">Boca Raton</a> and <a href="/insurance-agency/jupiter">Jupiter</a>, and businesses throughout Florida.</p>
+<h2>What to have ready for a quote</h2>
+<ul class="checks">
+<li>Business name, entity type and years in business</li>
+<li>What you do, your annual revenue and payroll</li>
+<li>Number of employees and any subcontractors you use</li>
+<li>Vehicles used for work, with drivers</li>
+<li>Your current policy or declarations page, if you have one</li>
+</ul>
+<p>Floridian Policy Pros, {ADDRESS}. We shop 30+ A-rated carriers for business insurance. Call {PHONE} for a quote.</p>
 """, faqs=BIZ_FAQ, form="business", form_default="Business", kicker="Business insurance", crumbs=[("/", "Home"), ("/business-insurance", "Business insurance")])
 
 # ---------------------------------------------------------------- Services hub (old WordPress URL)
@@ -783,6 +818,14 @@ ROOF_FAQ = [
      "Usually. A new roof can open up more carriers, improve the price, and qualify for better wind mitigation credits. Get a new wind mitigation inspection after the roof is finished and send it to your agent."),
     ("What is a roof certification or 4-point inspection?",
      "A 4-point inspection reviews the roof, electrical, plumbing and HVAC, and a roof certification estimates the roof's remaining life. Insurers often ask for one or both on older homes."),
+    ("How old can a roof be for insurance in Florida?",
+     "There is no single cutoff. Florida law bars insurers from refusing to write or renew a homeowners policy solely because the roof is under 15 years old, and a roof 15 years or older that passes an inspection showing at least five years of remaining useful life can't be refused on age alone. Above that, each carrier sets its own rules by roof material."),
+    ("How long does a shingle roof last in Florida?",
+     "Asphalt shingle roofs in South Florida often last about 15 to 20 years because of sun, heat and storms. Tile and metal roofs usually last longer. The inspection, not the calendar, decides what an insurer will accept."),
+    ("How do I find my roof's age in Palm Beach County?",
+     "Look up the roof permit by address with the building department that covers the home: the city's building department for addresses inside a city, or Palm Beach County Planning, Zoning and Building for unincorporated areas. Insurers usually use the permit's final inspection date as the roof's age."),
+    ("What if my insurer non-renews me because of my roof?",
+     "If the roof is 15 years or older, ask for an inspection showing its remaining useful life. Then compare other carriers, because roof rules differ a lot from one company to the next. Call 561-777-0777 and we will check which carriers accept your roof."),
 ]
 page("/blog/roof-age-home-insurance-florida", "Roof Age and Home Insurance in Florida: The 15-Year Rule",
      "Can a Florida insurer drop you for an old roof? The 15-year rule, inspections and options for older roofs. Call 561-777-0777 for a quote.",
@@ -799,6 +842,28 @@ page("/blog/roof-age-home-insurance-florida", "Roof Age and Home Insurance in Fl
 <li><strong>Get a wind mitigation inspection</strong> after any roof work to capture the credits. <a href="/blog/wind-mitigation-inspection-florida">How wind mitigation works</a>.</li>
 <li><strong>Shop more than one carrier.</strong> We compare 30+ A-rated carriers, which matters most when a roof is older.</li>
 </ul>
+<h2>How old can a roof be for insurance in Florida?</h2>
+<p>There is no single age limit that applies to every company. Florida law (section 627.7011, Florida Statutes) sets the floor:</p>
+<ul class="checks">
+<li><strong>Under 15 years old:</strong> an insurer may not refuse to write or renew a homeowners policy solely because of the roof's age.</li>
+<li><strong>15 years or older:</strong> you can have the roof inspected by an authorized inspector. If the inspection shows at least five years of remaining useful life, the insurer may not refuse coverage based on roof age alone.</li>
+</ul>
+<p>Above that floor, every carrier writes its own roof guidelines. Some accept older tile or metal roofs, some price older shingle roofs much higher, and some limit how roof claims are paid. That is why the same home can get very different answers from different companies.</p>
+<h2>Typical roof life by material in South Florida</h2>
+<table class="facts">
+<tr><th>Asphalt shingle</th><td>Often about 15 to 20 years in South Florida heat and storms.</td></tr>
+<tr><th>Concrete or clay tile</th><td>The tiles can last 30 years or more, but the underlayment beneath them often needs replacing sooner.</td></tr>
+<tr><th>Metal</th><td>Often 30 years or more with good fasteners and maintenance.</td></tr>
+<tr><th>Flat or low-slope</th><td>Often about 10 to 20 years, depending on the membrane.</td></tr>
+</table>
+<p class="note">These ranges are general industry estimates, not insurer rules. The inspection and the carrier's guidelines decide what is accepted.</p>
+<h2>Roof age and how roof claims are paid</h2>
+<p>Some Florida homeowners policies pay roof claims on a payment schedule or at actual cash value once the roof reaches a certain age, instead of full replacement cost. Check your declarations page and endorsements for roof payment terms before storm season, and ask us to compare policies that pay replacement cost on your roof.</p>
+<h2>Finding your roof's age in Palm Beach County</h2>
+<p>Carriers usually treat the roof permit's final inspection date as the roof's age. Roof permits are issued by the building department that covers the home: the city's building department for addresses inside West Palm Beach, Boynton Beach, Boca Raton and other cities, or Palm Beach County Planning, Zoning and Building for unincorporated areas. Search by address, save the permit number and final date, and keep a copy with your policy. If no permit is on record, a roof inspection or certification can document the age and condition.</p>
+<h2>Buying a home with an older roof</h2>
+<p>Order the 4-point and wind mitigation reports during your inspection period, then send them to us before you are locked in. Knowing which carriers accept the roof, and what the premium will be, before closing avoids surprises with your lender. See the <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">Palm Beach County home buyer insurance checklist</a> and <a href="/blog/4-point-inspection-florida">what a 4-point inspection checks</a>.</p>
+<p>Floridian Policy Pros, {ADDRESS}. Call {PHONE} or get a free quote online.</p>
 <p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Source: Florida Statutes section 627.7011 (roof age and inspections, 2022). This is general information, not legal advice; coverage depends on your policy and insurer.</p>
 """, faqs=ROOF_FAQ, form="guide-roof-age", form_default="Homeowners", kicker="Insurance guide", article="2026-11-25",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/roof-age-home-insurance-florida", "Roof age")], sitemap_priority="0.7")
@@ -850,6 +915,12 @@ FOUR_FAQ = [
      "No. A 4-point inspection tells the insurer whether it will write the home. A wind mitigation inspection documents hurricane-resistant features that earn discounts. Many inspectors do both in one visit."),
     ("How long is a 4-point inspection good for?",
      "Many carriers accept a 4-point report for about a year, but each carrier sets its own rule. Ask before you buy a new one."),
+    ("How much does a 4-point inspection cost in Palm Beach County?",
+     "Prices vary by inspector and home size. Many inspectors charge roughly $75 to $175 for a 4-point alone and less per report when it is bundled with a wind mitigation inspection. These are typical estimates, so get a quote from the inspector."),
+    ("Who can sign a 4-point inspection in Florida?",
+     "It depends on the form the carrier accepts. Most forms must be completed and signed by a Florida-licensed professional, such as a home inspector, general, building or residential contractor, engineer or architect. Ask us which form your carrier wants before you book."),
+    ("Do condos need a 4-point inspection?",
+     "Sometimes. Some carriers ask for one on older condo units, mainly to check the unit's electrical panel, plumbing and water heater. The building's roof is usually covered by the association's master policy."),
 ]
 page("/blog/4-point-inspection-florida", "4-Point Inspection in Florida: What Fails and Why It Matters",
      "What a Florida 4-point inspection checks, what fails it and when insurers require one for older homes. Free quote: 561-777-0777.",
@@ -877,7 +948,21 @@ page("/blog/4-point-inspection-florida", "4-Point Inspection in Florida: What Fa
 <li>Keep permits and receipts for roof, panel, plumbing and HVAC updates. Inspectors and carriers use them to confirm ages.</li>
 <li>If an item fails, ask us which carriers accept the home as is and which accept it after a repair.</li>
 </ul>
-<p>Related: <a href="/homeowners-insurance">homeowners insurance in West Palm Beach</a>.</p>
+<h2>What carriers look for in each system</h2>
+<table class="facts">
+<tr><th>Roof</th><td>Remaining useful life and no active leaks. Shingle roofs often draw the most questions as they age. See <a href="/blog/roof-age-home-insurance-florida">how old a roof can be for insurance in Florida</a>.</td></tr>
+<tr><th>Electrical</th><td>A breaker panel from an accepted brand with enough capacity, no fuses, and no hazards like double taps, open junctions or aluminum branch wiring without approved repairs.</td></tr>
+<tr><th>Plumbing</th><td>Copper, CPVC or PEX supply lines are widely accepted. Polybutylene and older galvanized pipes often must be replaced first.</td></tr>
+<tr><th>HVAC and water heater</th><td>Working systems in good condition. Very old water heaters, or ones without a drain pan where required, can raise questions.</td></tr>
+</table>
+<h2>What a 4-point inspection costs and how long it takes</h2>
+<p>Many Palm Beach County inspectors charge roughly $75 to $175 for a 4-point alone and less per report when you add a wind mitigation inspection in the same visit. The visit usually takes under an hour, and most reports arrive within a day or two. These are typical estimates; prices vary by inspector and home size.</p>
+<h2>Who can do a 4-point inspection</h2>
+<p>Most 4-point forms must be completed and signed by a Florida-licensed professional, such as a home inspector, a general, building or residential contractor, an engineer or an architect. Many carriers accept the widely used Citizens 4-point form, while some use their own. Ask us which form your carrier accepts before you book, so you only pay once.</p>
+<h2>Older homes in Palm Beach County</h2>
+<p>Many neighborhoods in West Palm Beach, Lake Worth Beach, Lantana, Palm Springs and Boynton Beach were built from the 1950s through the 1980s, so 4-point inspections are routine here. If your home was updated, keep the permits for the roof, panel, re-pipe and HVAC. Updates with permits can move a home from "declined" to "accepted" with several carriers.</p>
+<p>Related: <a href="/homeowners-insurance">homeowners insurance in West Palm Beach</a> and <a href="/blog/leaving-citizens-insurance-florida">leaving Citizens</a>.</p>
+<p>Floridian Policy Pros, {ADDRESS}. Call {PHONE} and send us your 4-point report for a side-by-side quote.</p>
 <p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Requirements and accepted report ages vary by insurer. This is general information, not a guarantee of coverage.</p>
 """, faqs=FOUR_FAQ, form="guide-4-point", form_default="Homeowners", kicker="Insurance guide", article="2026-11-26",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/4-point-inspection-florida", "4-point inspection")], sitemap_priority="0.7")
