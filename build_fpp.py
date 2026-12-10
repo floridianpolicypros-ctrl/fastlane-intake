@@ -388,7 +388,7 @@ page("/homeowners-insurance", "Homeowners Insurance West Palm Beach | Floridian 
 <h2>Condo, renters and landlord policies</h2>
 <p>We also quote condo unit-owner (HO-6), renters (HO-4) and landlord dwelling policies across Palm Beach County.</p>
 <h2>Guides</h2>
-<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">Home buyer insurance checklist</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
+<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-west-palm-beach">Hurricane insurance in West Palm Beach</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">Home buyer insurance checklist</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
 """, faqs=HO_FAQ, form="homeowners", form_default="Homeowners", kicker="Homeowners insurance", crumbs=[("/", "Home"), ("/homeowners-insurance", "Homeowners insurance")])
 
 # ---------------------------------------------------------------- Flood
@@ -1634,6 +1634,60 @@ page("/es/seguro-de-condominio", "Seguro de condominio (HO-6) en Florida: qué n
 """, faqs=ECO_FAQ, form="es-condominio", form_default="Condo or renters", lang="es", kicker="Guía de seguros", article="2026-12-05",
      crumbs=[("/seguro-en-espanol", "Inicio"), ("/es/seguro-de-condominio", "Seguro de condominio")])
 
+HW_FAQ = [
+    ("Is hurricane insurance a separate policy in Florida?",
+     "No. In Florida, hurricane wind damage is normally covered by your homeowners, condo or dwelling policy, with a separate hurricane deductible. Some coastal homes carry a wind-only policy, often through Citizens, alongside a policy that excludes wind. Storm surge and rising water are flood, which needs a separate flood policy."),
+    ("How does the hurricane deductible work in Florida?",
+     "Florida insurers offer hurricane deductibles of $500 or 2%, 5% or 10% of the dwelling limit (section 627.701, Florida Statutes). The percentage is of your dwelling coverage, not the damage. It applies once per calendar year: if a second hurricane hits the same year, you pay the higher of the remaining hurricane deductible or your all-other-perils deductible."),
+    ("Can I buy hurricane coverage when a storm is coming?",
+     "Usually not. Most carriers stop binding new policies and coverage increases in an area once a hurricane watch or warning is issued, and NFIP flood policies generally have a 30-day waiting period. The time to fix gaps is before June 1."),
+    ("Does homeowners insurance cover storm surge in West Palm Beach?",
+     "No. Storm surge is flood. Homeowners policies exclude flood, so you need an NFIP or private flood policy to cover surge and rising water, even if you are not in a high-risk zone."),
+    ("How can I lower hurricane insurance costs in Palm Beach County?",
+     "Get a current wind mitigation inspection so you receive every credit Florida law requires insurers to offer, document your roof's age, compare hurricane deductible options in dollars, consider opening protection like impact windows or approved shutters, and have an independent agent compare several carriers."),
+]
+page("/blog/hurricane-insurance-west-palm-beach", "Hurricane Insurance in West Palm Beach: How It Works",
+     "How hurricane insurance works in West Palm Beach: wind coverage, hurricane deductibles, storm surge, and how to lower the cost. Free review: 561-777-0777.",
+     "Hurricane Insurance in West Palm Beach and Palm Beach County",
+     "What covers hurricane wind, what covers storm surge, how the hurricane deductible works, and how to pay less.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> In West Palm Beach there is no separate "hurricane policy" for most homes. Hurricane wind damage is covered by your homeowners, condo or dwelling policy, subject to a hurricane deductible of $500 or 2%, 5% or 10% of your dwelling limit. Storm surge and rising water are flood, which needs a separate flood policy. To lower the cost, keep a current wind mitigation report, choose a deductible you can afford in dollars, and compare carriers. Free hurricane coverage review: {PHONE}.</p>
+<h2>What covers what in a hurricane</h2>
+<table class="facts">
+<tr><th>Damage</th><th>Covered by</th><th>Deductible</th></tr>
+<tr><td>Wind tears off roof shingles</td><td>Homeowners, condo (HO-6) or dwelling policy</td><td>Hurricane deductible</td></tr>
+<tr><td>Rain enters through wind damage to the roof or windows</td><td>Homeowners or condo policy</td><td>Hurricane deductible</td></tr>
+<tr><td>Storm surge floods the first floor</td><td>Flood policy (NFIP or private)</td><td>Flood deductible</td></tr>
+<tr><td>Heavy rain floods the street and enters the home</td><td>Flood policy</td><td>Flood deductible</td></tr>
+<tr><td>Tree falls on your car</td><td>Auto comprehensive coverage</td><td>Comprehensive deductible</td></tr>
+<tr><td>You can't live at home during repairs</td><td>Additional living expense on the home or condo policy (and limited flood coverage)</td><td>Follows the covered claim</td></tr>
+</table>
+<h2>How the Florida hurricane deductible works</h2>
+<p>Under section 627.701, Florida Statutes, insurers offer hurricane deductibles of $500 or 2%, 5% or 10% of the dwelling limit. It applies to hurricane losses from the time a hurricane watch or warning is issued for any part of Florida until 72 hours after it ends. It applies once per calendar year, so a second storm in the same year doesn't restart the full deductible.</p>
+<table class="facts">
+<tr><th>Dwelling limit</th><th>2% deductible</th><th>5% deductible</th><th>10% deductible</th></tr>
+<tr><td>$300,000</td><td>$6,000</td><td>$15,000</td><td>$30,000</td></tr>
+<tr><td>$400,000</td><td>$8,000</td><td>$20,000</td><td>$40,000</td></tr>
+<tr><td>$600,000</td><td>$12,000</td><td>$30,000</td><td>$60,000</td></tr>
+</table>
+<p>A higher percentage lowers the premium but raises what you pay after a storm. We price each option side by side. More in <a href="/blog/hurricane-deductible-florida">hurricane deductibles explained</a>.</p>
+<h2>Storm surge and flood in West Palm Beach</h2>
+<p>Neighborhoods along the Intracoastal, the Lake Worth Lagoon and low-lying streets can take surge and heavy-rain flooding. Homeowners policies exclude flood, and NFIP flood policies usually take 30 days to start, so buy flood before the season. Check your zone with <a href="https://discover.pbc.gov/oem/Pages/Know-Your-Zone.aspx" rel="noopener">Palm Beach County Know Your Zone</a> and read <a href="/flood-insurance">flood insurance in West Palm Beach</a>.</p>
+<h2>5 ways to lower hurricane insurance costs</h2>
+<ol>
+<li><strong>Wind mitigation report.</strong> Florida requires insurers to offer credits for roof shape, roof-to-wall connections, roof deck attachment and opening protection (section 627.0629). <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspection</a>.</li>
+<li><strong>Roof documentation.</strong> A newer roof with a permit opens more carriers. <a href="/blog/roof-age-home-insurance-florida">Roof age and home insurance</a>.</li>
+<li><strong>Opening protection.</strong> Impact windows and doors or approved shutters can earn the largest wind credits. The state's My Safe Florida Home program has offered grants for these upgrades when funded.</li>
+<li><strong>Deductible choice.</strong> Compare 2%, 5% and 10% in dollars, not percentages.</li>
+<li><strong>Compare carriers.</strong> Wind pricing varies widely by carrier. We shop 30+ A-rated carriers, plus Citizens alternatives. See <a href="/blog/leaving-citizens-insurance-florida">leaving Citizens</a>.</li>
+</ol>
+<h2>When you can't buy coverage</h2>
+<p>Most carriers stop binding new policies and coverage increases in an area once a hurricane watch or warning is issued, and restrictions are lifted after the storm passes. If you're buying a home or switching carriers in season, bind before a storm forms. Use the <a href="/blog/hurricane-insurance-checklist-florida">hurricane insurance checklist</a> to review your policy before June 1.</p>
+<p>Related: <a href="/homeowners-insurance">homeowners insurance in West Palm Beach</a>, <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> and <a href="/blog/condo-insurance-florida">condo insurance in Florida</a>. En español: <a href="/es/lista-seguro-huracan">lista de seguro para huracanes</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros, {ADDRESS}. Sources: sections 627.701 and 627.0629, Florida Statutes; FEMA/FloodSmart.gov (NFIP waiting period); Palm Beach County OEM. Checked December 2026. General information, not a coverage determination; your policy wording controls.</p>
+""", faqs=HW_FAQ, form="guide-hurricane-wpb", form_default="Homeowners", kicker="Insurance guide", article="2026-12-10",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/hurricane-insurance-west-palm-beach", "Hurricane insurance in West Palm Beach")], sitemap_priority="0.8")
+
 page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
      "Plain-English Florida insurance guides on flood, homeowners and hurricane deductibles from a West Palm Beach agency. Call 561-777-0777.",
      "Florida Insurance Guides",
@@ -1648,6 +1702,7 @@ page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
 <a class="card" href="/blog/home-insurance-west-palm-beach"><h3>Home Insurance in West Palm Beach</h3><p>What drives the price and 6 ways to lower your rate.</p></a>
 <a class="card" href="/blog/cheap-car-insurance-west-palm-beach"><h3>Cheap Car Insurance in West Palm Beach</h3><p>Florida minimums and 7 ways to pay less.</p></a>
 <a class="card" href="/blog/leaving-citizens-insurance-florida"><h3>Leaving Citizens Property Insurance</h3><p>Takeout offers, the 20% rule and switching without a gap.</p></a>
+<a class="card" href="/blog/hurricane-insurance-west-palm-beach"><h3>Hurricane Insurance in West Palm Beach</h3><p>What covers wind vs. storm surge, the hurricane deductible in dollars, and 5 ways to pay less.</p></a>
 <a class="card" href="/blog/hurricane-insurance-checklist-florida"><h3>Hurricane Insurance Checklist</h3><p>What to check before June 1, what to document and what to do after a storm.</p></a>
 <a class="card" href="/blog/hurricane-deductible-florida"><h3>Florida Hurricane Deductibles</h3><p>2%, 5% and 10% examples, when it applies and the once-a-year rule.</p></a>
 <a class="card" href="/blog/4-point-inspection-florida"><h3>4-Point Inspections in Florida</h3><p>What the report checks, what fails it and when insurers require one.</p></a>
@@ -1673,7 +1728,34 @@ CITIES = [
      "focus": "Condo owners need an HO-6 policy that fits the association's master policy, and single-family owners benefit most from a current wind mitigation report and the right hurricane deductible.",
      "flood": "East Boynton near the Intracoastal and canal-front homes deserve a flood quote even when the lender does not require one.",
      "extra": ("What condo insurance do I need in Boynton Beach?",
-               "Most condo owners need an HO-6 policy covering interior walls, fixtures, personal property, liability and loss assessment. The right amount depends on your association's master policy, so bring your condo documents and we'll match the coverage.")},
+               "Most condo owners need an HO-6 policy covering interior walls, fixtures, personal property, liability and loss assessment. The right amount depends on your association's master policy, so bring your condo documents and we'll match the coverage."),
+     "more_faqs": [
+        ("Is home insurance cheaper in west Boynton Beach than near the beach?",
+         "Often, yes. Homes west of I-95 are farther from the coast and many were built after Florida's 2002 statewide building code, so they tend to qualify for stronger wind mitigation credits. Distance to the coast, roof age and the hurricane deductible still drive the price, so we quote both carriers that favor newer homes and carriers that write coastal homes."),
+        ("Do I need loss assessment coverage for my Boynton Beach condo or HOA?",
+         "If you own in a condo or HOA community, yes, it is worth adding. When the association's master policy has a large hurricane deductible, or a repair or reserve project leads to a special assessment for a covered loss, loss assessment coverage on your HO-6 or homeowners policy can pay your share up to the limit you choose."),
+        ("Can I get insurance on an older home in a Boynton Beach 55+ community?",
+         "Usually. Carriers look at the roof age, a 4-point inspection of the roof, electrical, plumbing and water heater, and a wind mitigation report. If one carrier declines because of the roof or older systems, we look for another that will write the home and tell you which updates would open more options."),
+     ],
+     "deep": """<h2>Boynton Beach insurance by neighborhood</h2>
+<table class="facts">
+<tr><th>Area</th><th>Typical homes</th><th>What drives the price</th></tr>
+<tr><td>East of Federal Hwy and the Intracoastal</td><td>Coastal condos, waterfront and canal homes</td><td>Distance to the coast, flood zone, building age, master policy deductible</td></tr>
+<tr><td>Central Boynton (I-95 to Federal)</td><td>Older single-family homes and townhomes</td><td>Roof age, 4-point inspection, wind mitigation features</td></tr>
+<tr><td>West of I-95 and west of Military Trail</td><td>Gated communities, 55+ communities, newer single-family homes</td><td>Construction year, roof shape and straps, HOA loss assessment needs</td></tr>
+</table>
+<h3>Boynton Beach condo owners: HO-6 and the master policy</h3>
+<p>Florida law (section 718.111(11), Florida Statutes) splits condo insurance between the association and the unit owner. The association's master policy usually covers the building structure, and your HO-6 covers interior finishes, cabinets, flooring, your belongings, liability and loss assessment. Since Florida's 2022 condo safety law, many associations are completing milestone inspections and funding reserves, so it pays to know how your policy handles an assessment after a covered loss. See <a href="/blog/condo-insurance-florida">condo insurance in Florida</a>.</p>
+<h3>Single-family homes: roof, wind mitigation and the hurricane deductible</h3>
+<p>For Boynton Beach houses, the three biggest price levers are the roof's age and condition, a current wind mitigation report, and the hurricane deductible you choose. Read <a href="/blog/roof-age-home-insurance-florida">how roof age affects Florida home insurance</a>, <a href="/blog/wind-mitigation-inspection-florida">what a wind mitigation inspection is worth</a> and <a href="/blog/hurricane-insurance-west-palm-beach">how hurricane insurance works in Palm Beach County</a>.</p>
+<h3>What to send for a Boynton Beach quote</h3>
+<ul class="checks">
+<li>Your current declarations page (a phone photo is fine).</li>
+<li>Roof replacement year or permit, and any wind mitigation or 4-point report.</li>
+<li>For condos: the insurance section of your condo documents and the building's year and number of floors.</li>
+<li>Your flood zone if you know it. We can look it up from the address.</li>
+</ul>
+"""},
     {"slug": "wellington", "name": "Wellington", "zips": "33411, 33414, 33449, 33467",
      "homes": "larger single-family homes, gated communities and equestrian properties",
      "focus": "Higher-value homes often need replacement-cost coverage set correctly, higher liability limits and an umbrella policy, and equestrian properties may need extra coverage for barns and liability.",
@@ -1777,7 +1859,7 @@ for c in CITIES + METROS:
          "Homeowners policies do not cover flood. If your lender requires it you must carry it, and Citizens policyholders must carry flood coverage by January 1, 2027. Even outside high-risk zones, a flood quote is worth getting because many claims come from lower-risk areas."),
         c["extra"],
         ("Do you offer service in Spanish?", "Yes. Se habla español. You can get your quote and service entirely in Spanish."),
-    ]
+    ] + c.get("more_faqs", [])
     page(path, f"{n} FL Home, Auto & Flood Insurance Agency",
          f"Home, auto, flood and business insurance in {n}, FL. A licensed {'Florida' if remote else 'local'} agent compares 30+ A-rated carriers. Free quotes: 561-777-0777.",
          f"{n} Home, Auto, Flood & Business Insurance",
@@ -1800,7 +1882,7 @@ for c in CITIES + METROS:
 <a class="card" href="/auto-insurance"><h3>Auto</h3><p>Florida PIP plus the liability and uninsured motorist coverage that protects you.</p></a>
 <a class="card" href="/business-insurance"><h3>Business</h3><p>General liability, commercial auto and workers' comp.</p></a>
 </div>
-<h2>{n} quick facts</h2>
+{c.get("deep", "")}<h2>{n} quick facts</h2>
 <table class="facts">
 <tr><th>Area served</th><td>{c["area"] if remote else n + ", FL (ZIP codes " + c["zips"] + ") and all of Palm Beach County"}</td></tr>
 <tr><th>{"Office" if remote else "Nearest office"}</th><td>{ADDRESS}{" (we serve you by phone, text and online)" if remote else ""}</td></tr>
