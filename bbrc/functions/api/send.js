@@ -72,7 +72,71 @@ export async function onRequestPost(context) {
     context.waitUntil(textAlert(env, intakeLine(b), b.text));
   }
 
-  return j({ ok:true, id:out.id });
+  /* SERVER COPY. The page used to save its own copy to /api/store as its
+     very last step, after the email and the e-sign request. A client who
+     left the page in those ~40 seconds (phone locked, switched to the
+     BoldSign email) killed that upload silently: PR-900007 Stile, Dec 10,
+     was emailed and texted but never saved. Now the record is written here,
+     on the server, the moment the agency email succeeds. waitUntil keeps it
+     running even if the client disconnects. The page still calls
+     /api/store afterwards with storeId, which only fills in the e-sign
+     result and payment method on this same row. */
+  let storeId = "";
+  const kind = intakeKind(b);
+  if (kind && env.DB) {
+    storeId = crypto.randomUUID();
+    context.waitUntil(serverCopy(env, storeId, kind, b, request).catch(() => {}));
+  }
+
+  return j({ ok:true, id:out.id, storeId });
+}
+
+function intakeKind(b) {
+  const subj = String(b.subject || "");
+  if (/Indemnitor Application/i.test(subj)) return "indemnitor";
+  if (/Defendant Application/i.test(subj)) return "defendant";
+  return "";
+}
+
+async function serverCopy(env, id, kind, b, request) {
+  const t = String(b.text || "");
+  const grab = re => { const m = re.exec(t); return m ? m[1].trim() : ""; };
+  const s = v => (v == null ? "" : String(v)).slice(0, 500);
+  const def = grab(/^DEFENDANT:\s*(.+)$/m);
+  const ref = grab(/^Receipt No:\s*(.+)$/m);
+  const coll = grab(/^Collateral Receipt No:\s*(.+)$/m);
+  const client = kind === "indemnitor" ? grab(/^INDEMNITOR:\s*(.+)$/m) : def;
+  const phone = grab(/^(?:Phone|Mobile):\s*(.+)$/m);
+  const email = grab(/^Email:\s*(\S+)/m);
+  const bond = grab(/^Bond(?: total)?:\s*(.+)$/m).replace(/[$,]/g, "");
+  const due = grab(/^ESTIMATED TOTAL DUE:\s*(.+)$/m).replace(/[$,]/g, "");
+  const files = (Array.isArray(b.attachments) ? b.attachments : [])
+    .filter(a => a && a.filename && a.contentBase64).slice(0, 20);
+
+  await env.DB.prepare(
+    `INSERT INTO submissions (id, kind, ref, coll_ref, ref_is_tmp, defendant, client, email, phone,
+       bond, premium, pay_method, subject, body, emailed, email_error, esign_id, esign_ok,
+       file_count, ip, page, ua, created_at)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+  ).bind(
+    id, kind, s(ref), s(coll), /TMP/.test(ref) ? 1 : 0, s(def), s(client), s(email), s(phone),
+    s(bond), s(due), "", s(b.subject), t.slice(0, 60000), 1, "", "", 0,
+    files.length, request.headers.get("cf-connecting-ip") || "", "server:/api/send",
+    s(request.headers.get("user-agent")), Date.now()
+  ).run();
+
+  const CHUNK = 900 * 1024, stmts = [];
+  files.forEach((f, i) => {
+    const data = String(f.contentBase64);
+    const name = s(f.filename) || ("file-" + i);
+    const parts = Math.max(1, Math.ceil(data.length / CHUNK));
+    for (let p = 0; p < parts; p++) {
+      stmts.push(env.DB.prepare(
+        "INSERT INTO submission_files (submission_id, file_no, filename, part, parts, data) VALUES (?,?,?,?,?,?)"
+      ).bind(id, i, name, p, parts, data.slice(p * CHUNK, (p + 1) * CHUNK)));
+    }
+  });
+  for (let k = 0; k < stmts.length; k += 5) await env.DB.batch(stmts.slice(k, k + 5));
 }
 
 /* The agency copy is the one addressed to, or blind-copied to, the agency

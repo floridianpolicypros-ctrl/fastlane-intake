@@ -40,8 +40,33 @@ export async function onRequestPost(context) {
 
   await ensureTables(env.DB);
 
-  const id = crypto.randomUUID();
   const s = v => (v == null ? "" : String(v)).slice(0, 500);
+
+  /* /api/send already saved this application server-side (with its files)
+     and gave the page this id. Only add what the server could not know:
+     the e-sign result, payment method, real receipt flags, page and device.
+     If the row is somehow missing, fall through and save a full copy. */
+  const sid = String(b.storeId || "").slice(0, 60);
+  if (sid) {
+    const upd = () => env.DB.prepare(
+      `UPDATE submissions SET ref = COALESCE(NULLIF(?, ''), ref), coll_ref = ?, ref_is_tmp = ?,
+         client = COALESCE(NULLIF(?, ''), client), email = COALESCE(NULLIF(?, ''), email),
+         phone = COALESCE(NULLIF(?, ''), phone), premium = COALESCE(NULLIF(?, ''), premium),
+         pay_method = ?, emailed = ?, email_error = ?, esign_id = ?, esign_ok = ?, page = ?, ua = ?
+       WHERE id = ?`
+    ).bind(
+      s(b.ref), s(b.coll), b.tmp ? 1 : 0, s(b.client), s(b.email), s(b.phone), s(b.premium),
+      s(b.payMethod), b.emailed ? 1 : 0, s(b.emailError),
+      s(b.esign && (b.esign.id || b.esign.documentId)), b.esign && b.esign.ok ? 1 : 0,
+      s(b.page), s(b.ua), sid
+    ).run();
+    let r = await upd();
+    // The server copy may still be writing; give it a moment once.
+    if (!(r.meta && r.meta.changes > 0)) { await new Promise(res => setTimeout(res, 2500)); r = await upd(); }
+    if (r.meta && r.meta.changes > 0) return j({ ok: true, id: sid, updated: true });
+  }
+
+  const id = crypto.randomUUID();
   const files = Array.isArray(b.attachments) ? b.attachments.slice(0, 20) : [];
 
   await env.DB.prepare(

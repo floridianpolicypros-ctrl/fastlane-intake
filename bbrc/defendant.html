@@ -698,9 +698,10 @@ async function submit(){
       body:JSON.stringify({to:['bailbondreleasecenter@gmail.com'],
                            subject:subj,text:body,attachments:atts})});
     const j=await r.json().catch(()=>({})); sent = r.ok && j.ok!==false;
+    if(j && j.storeId) window.__storeId=j.storeId;
     if(!sent) err=(j&&j.error)||('HTTP '+r.status);
   }catch(e){ err=String(e&&e.message||e); }
-  storeCopy({kind:'defendant', ref:'DEF-'+Date.now().toString(36).toUpperCase(),
+  storeCopy({kind:'defendant', storeId:window.__storeId||'', ref:'DEF-'+Date.now().toString(36).toUpperCase(),
     defendant:val('defName'), client:val('defName'), email:val('email'), phone:val('phone'), bond:val('bond'),
     subject:subj, text:body, emailed:sent, emailError:err, attachments:atts});
 

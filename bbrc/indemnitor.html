@@ -2402,6 +2402,7 @@ async function submit(){
         body:JSON.stringify({to:[CONFIG.recipient],subject:subj,text:body,attachments:atts})});
       let jr={}; try{ jr=await r.json(); }catch(_){}
       sent = r.ok && jr && jr.ok !== false;
+      if(jr && jr.storeId) window.__storeId=jr.storeId;
       /* Never fail silently again: if the send is refused we now say so on
          screen, with the reason, instead of quietly opening a mail client. */
       if(!sent) window.__sendErr=(jr&&jr.error)||('HTTP '+r.status);
@@ -2411,7 +2412,7 @@ async function submit(){
      agent still gets the full application and can paper it by hand rather
      than losing the submission entirely. */
   window.__esign = await sendForSignature(rcp);
-  storeCopy({kind:'indemnitor', ref:recNo(), coll:(collTaken()?collNo():''), tmp:!!(window.__recTmp||window.__collTmp),
+  storeCopy({kind:'indemnitor', storeId:window.__storeId||'', ref:recNo(), coll:(collTaken()?collNo():''), tmp:!!(window.__recTmp||window.__collTmp),
     defendant:val('defName'), client:[val('firstName'),val('lastName')].filter(Boolean).join(' '),
     email:val('email'), phone:val('phone'), bond:val('bond'), premium:calc(), payMethod:val('payMethod'),
     subject:subj, text:body, emailed:sent, emailError:window.__sendErr||'',
