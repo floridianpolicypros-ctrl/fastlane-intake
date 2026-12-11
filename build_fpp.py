@@ -360,6 +360,12 @@ HO_FAQ = [
      "No. Flood and storm surge need a separate flood policy. See our flood insurance page or call 561-777-0777."),
     ("Can I switch from Citizens?",
      "Often, yes. When a private carrier offers comparable coverage we can help you compare it with your Citizens renewal. Ask us for a review before your renewal date."),
+    ("What is the difference between HO-3 and HO-5 in Florida?",
+     "An HO-3 covers the house against all risks except those excluded, but covers your belongings only for named perils. An HO-5 extends open-peril coverage to your belongings too, and is usually offered on newer, well-maintained homes. Both still exclude flood and need a hurricane deductible."),
+    ("How long do I have to file a homeowners claim in Florida?",
+     "For losses on or after December 16, 2022, Florida law gives you one year from the date of loss to give the insurer notice of a new or reopened claim, and 18 months for a supplemental claim (section 627.70132, Florida Statutes). Report damage as soon as you can and photograph it before cleanup."),
+    ("Should I insure my home for market value or replacement cost?",
+     "Replacement cost. Market value includes the land and the local real estate market. Your dwelling limit should match what it would cost to rebuild the house today with similar materials. Many Florida homes are underinsured because the limit was set years ago."),
 ]
 page("/homeowners-insurance", "Homeowners Insurance West Palm Beach | Floridian Policy Pros",
      "Homeowners insurance quotes in West Palm Beach. Hurricane coverage, wind mitigation discounts and Citizens alternatives. Call 561-777-0777 today.",
@@ -385,8 +391,34 @@ page("/homeowners-insurance", "Homeowners Insurance West Palm Beach | Floridian 
 <li><strong>Bundle</strong> home, flood and auto where it saves money.</li>
 <li>Shop at every renewal. That's our job: we compare 30+ carriers for you.</li>
 </ul>
+<h2>Which policy type do you need?</h2>
+<table class="facts">
+<tr><th>Policy</th><th>Who it's for</th><th>Key point</th></tr>
+<tr><td>HO-3</td><td>Most owner-occupied single-family homes</td><td>Open-peril on the house, named-peril on belongings</td></tr>
+<tr><td>HO-5</td><td>Newer or higher-value homes</td><td>Open-peril on the house and belongings</td></tr>
+<tr><td>HO-6</td><td>Condo unit owners</td><td>Interior, belongings, liability and loss assessment. <a href="/blog/condo-insurance-florida">Condo guide</a></td></tr>
+<tr><td>HO-4</td><td>Renters</td><td>Belongings, liability and loss of use</td></tr>
+<tr><td>DP-3</td><td>Landlords and rental homes</td><td>Dwelling and loss of rent; tenants need their own HO-4</td></tr>
+</table>
+<h2>What drives the price of home insurance in West Palm Beach</h2>
+<table class="facts">
+<tr><th>Factor</th><th>Why it matters</th><th>What you can do</th></tr>
+<tr><td>Roof age and type</td><td>Many carriers limit or surcharge older roofs</td><td>Keep the permit or replacement invoice. <a href="/blog/roof-age-home-insurance-florida">Roof age guide</a></td></tr>
+<tr><td>Wind mitigation features</td><td>Florida law requires credits for wind-resistant features (section 627.0629)</td><td>Get a current report. <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation guide</a></td></tr>
+<tr><td>Year built and systems</td><td>Older homes may need a 4-point inspection</td><td>Document electrical, plumbing and HVAC updates. <a href="/blog/4-point-inspection-florida">4-point guide</a></td></tr>
+<tr><td>Distance to the coast</td><td>Closer to the water means higher wind risk</td><td>Compare carriers; wind pricing varies widely</td></tr>
+<tr><td>Hurricane deductible</td><td>2%, 5% or 10% of the dwelling limit</td><td>Compare it in dollars. <a href="/blog/hurricane-deductible-florida">Deductible guide</a></td></tr>
+<tr><td>Claims history</td><td>Recent claims can raise the price or limit carriers</td><td>Fix small issues before they become claims</td></tr>
+</table>
+<h2>How we quote your home</h2>
+<ol>
+<li>Send your current declarations page (a phone photo is fine), roof year and any wind mitigation or 4-point report.</li>
+<li>We check the dwelling limit against today's rebuild cost and look for missing credits.</li>
+<li>We compare 30+ A-rated carriers, plus Citizens if it fits, and show coverage and price side by side.</li>
+<li>You choose, we bind the new policy to start the day the old one ends, and we notify your mortgage company.</li>
+</ol>
 <h2>Condo, renters and landlord policies</h2>
-<p>We also quote condo unit-owner (HO-6), renters (HO-4) and landlord dwelling policies across Palm Beach County.</p>
+<p>We also quote condo unit-owner (HO-6), renters (HO-4) and landlord dwelling policies across Palm Beach County, including <a href="/insurance-agency/boynton-beach">Boynton Beach</a>, <a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a>, <a href="/insurance-agency/wellington">Wellington</a> and <a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a>.</p>
 <h2>Guides</h2>
 <p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-west-palm-beach">Hurricane insurance in West Palm Beach</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">Home buyer insurance checklist</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
 """, faqs=HO_FAQ, form="homeowners", form_default="Homeowners", kicker="Homeowners insurance", crumbs=[("/", "Home"), ("/homeowners-insurance", "Homeowners insurance")])
