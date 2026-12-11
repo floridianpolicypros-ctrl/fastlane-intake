@@ -268,7 +268,7 @@ def page(path, title, desc, h1, lead, body, faqs=None, kicker="Floridian Policy 
 <footer class="site"><div class="in">
 <div><h4>Floridian Policy Pros</h4><p>Shining light on all your insurance needs.</p><p>{LICENSE}. Licensed agent Carlos Sevilla.</p></div>
 <div><h4>{'Contacto' if lang == 'es' else 'Contact'}</h4><ul><li>{LEGAL_NAME}</li><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ADDRESS}</li><li>{'Abierto 7 días, 9 AM a 5 PM' if lang == 'es' else HOURS}</li><li>Se habla español</li></ul></div>
-<div><h4>Insurance</h4><ul><li><a href="/homeowners-insurance">Homeowners insurance</a></li><li><a href="/flood-insurance">Flood insurance</a></li><li><a href="/auto-insurance">Auto insurance</a></li><li><a href="/business-insurance">Business insurance</a></li><li><a href="/our-services">All coverage</a></li></ul></div>
+<div><h4>Insurance</h4><ul><li><a href="/homeowners-insurance">Homeowners insurance</a></li><li><a href="/flood-insurance">Flood insurance</a></li><li><a href="/auto-insurance">Auto insurance</a></li><li><a href="/business-insurance">Business insurance</a></li><li><a href="/business-insurance/contractors">Contractor insurance</a></li><li><a href="/business-insurance/restaurants">Restaurant insurance</a></li><li><a href="/our-services">All coverage</a></li></ul></div>
 <div><h4>Areas we serve</h4><ul><li><a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a></li><li><a href="/insurance-agency/boynton-beach">Boynton Beach</a></li><li><a href="/insurance-agency/wellington">Wellington</a></li><li><a href="/insurance-agency/royal-palm-beach">Royal Palm Beach</a></li><li><a href="/insurance-agency/jupiter">Jupiter</a></li><li><a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a></li><li><a href="/florida-insurance">All of Florida</a></li><li><a href="/areas-we-serve">All areas</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/insurance-providers">Our carriers</a></li><li><a href="/blog">Insurance guides</a></li><li><a href="/faq">FAQ</a></li><li><a href="{LOGIN_URL}" rel="noopener">Client login</a></li><li><a href="/privacy">Privacy policy</a></li></ul></div>
 </div><div class="legal">&copy; {year} {LEGAL_NAME}. {LICENSE}. Coverage is subject to the terms, conditions and availability of each insurance company.</div></footer>
@@ -568,6 +568,14 @@ page("/business-insurance", "Business Insurance West Palm Beach, FL | Contractor
 <div class="card"><h3>Business owners policy (BOP)</h3><p>Liability and property in one package for offices, shops and service businesses.</p></div>
 <div class="card"><h3>Commercial flood</h3><p>Flood is excluded from standard property policies. NFIP and private options.</p></div>
 </div>
+<h2>Insurance by industry</h2>
+<div class="grid">
+<a class="card" href="/business-insurance/contractors"><h3>Contractors and trades</h3><p>GL, workers' comp from 1 employee, commercial auto, tools and builder's risk.</p></a>
+<a class="card" href="/business-insurance/restaurants"><h3>Restaurants and bars</h3><p>Property, liquor liability, spoilage, business income and comp.</p></a>
+<a class="card" href="/business-insurance/retail-stores"><h3>Retail stores</h3><p>BOP, slip-and-fall liability, inventory, crime and flood.</p></a>
+<a class="card" href="/business-insurance/warehouses"><h3>Warehouses and industrial</h3><p>Building, stock, customers' goods, forklifts and trucks.</p></a>
+<a class="card" href="/business-insurance/offices"><h3>Offices and professionals</h3><p>BOP, professional liability (E&amp;O), cyber and EPLI.</p></a>
+</div>
 <h2>Coverage by type of business</h2>
 <table class="facts">
 <tr><th>Contractors and trades</th><td>General liability, workers' compensation, commercial auto, and tools and equipment (inland marine).</td></tr>
@@ -595,6 +603,175 @@ page("/business-insurance", "Business Insurance West Palm Beach, FL | Contractor
 <p>Floridian Policy Pros, {ADDRESS}. We shop 30+ A-rated carriers for business insurance. Call {PHONE} for a quote.</p>
 """, faqs=BIZ_FAQ, form="business", form_default="Business", kicker="Business insurance", crumbs=[("/", "Home"), ("/business-insurance", "Business insurance")])
 
+# ---------------------------------------------------------------- Commercial by industry
+CITY_LINKS = ('West Palm Beach, <a href="/insurance-agency/palm-springs">Palm Springs</a>, <a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a>, '
+              '<a href="/insurance-agency/boynton-beach">Boynton Beach</a>, <a href="/insurance-agency/delray-beach">Delray Beach</a>, <a href="/insurance-agency/boca-raton">Boca Raton</a>, '
+              '<a href="/insurance-agency/riviera-beach">Riviera Beach</a>, <a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a>, <a href="/insurance-agency/jupiter">Jupiter</a>, '
+              '<a href="/insurance-agency/wellington">Wellington</a> and <a href="/insurance-agency/greenacres">Greenacres</a>')
+INDUSTRIES = [
+  {"slug": "contractors", "name": "Contractor", "plural": "contractors and construction businesses",
+   "title": "Contractor Insurance West Palm Beach | GL & Workers' Comp",
+   "desc": "Contractor insurance in Palm Beach County: general liability, workers' comp, commercial auto, tools and builder's risk. Fast COIs. Call 561-777-0777.",
+   "h1": "Contractor Insurance in West Palm Beach and Palm Beach County",
+   "lead": "General liability, workers' comp, commercial auto, tools and builder's risk for Palm Beach County contractors and trades, with certificates of insurance turned around fast.",
+   "answer": "Most Palm Beach County contractors need general liability, workers' compensation (required in Florida construction with one or more employees), commercial auto for work trucks, and inland marine for tools and equipment. Many general contractors, HOAs and property managers also require a certificate of insurance naming them as additional insured before you start work.",
+   "who": "general contractors, roofers, electricians, plumbers, HVAC, painters, pool builders, landscapers, handymen, flooring, drywall and remodelers",
+   "rows": [("General liability", "Injury to others and damage to a client's property from your work, plus completed operations", "Every contractor; required for state-certified and registered contractor licenses"),
+            ("Workers' compensation", "Medical bills and lost wages for employees hurt on the job", "Florida construction businesses with 1 or more employees (Chapter 440)"),
+            ("Commercial auto", "Trucks, vans and trailers used for work", "Any business vehicle; personal auto policies often exclude business use"),
+            ("Inland marine (tools and equipment)", "Tools, equipment and machinery at job sites or in transit", "Trades with expensive tools or heavy equipment"),
+            ("Builder's risk", "The structure while it is being built or renovated", "Owners and contractors on new construction and major remodels"),
+            ("Commercial umbrella", "Extra liability limits above GL, auto and employer's liability", "Contracts that require $2M or more in total limits")],
+   "florida": """<h2>Florida rules contractors should know</h2>
+<ul class="checks">
+<li><strong>Workers' comp at one employee.</strong> Under Chapter 440, Florida Statutes, construction businesses generally must carry workers' compensation with one or more employees. Eligible corporate officers can apply for an exemption through the Florida Division of Workers' Compensation, but the exemption doesn't cover your employees.</li>
+<li><strong>Uninsured subcontractors.</strong> A contractor can be responsible for the workers' comp benefits of an uninsured subcontractor's employees. Collect a certificate of insurance or a valid exemption from every sub before they start.</li>
+<li><strong>Licensing.</strong> Florida's Construction Industry Licensing Board requires certified and registered contractors to carry general liability insurance. The minimum limits depend on the license type.</li>
+<li><strong>Contract requirements.</strong> Commercial jobs often ask for additional insured status, primary and non-contributory wording and a waiver of subrogation. We check the contract before you sign so the certificate matches.</li>
+</ul>""",
+   "price": "Your trade, annual revenue, payroll by job class, subcontractor costs, years in business, claims history, roofing or height work, and the vehicles and drivers you put on the policy.",
+   "faqs": [("How much is general liability insurance for a contractor in Florida?", "It depends on your trade, revenue, payroll, subcontractor use and claims history. Roofers and new-home builders pay much more than painters or handymen. We compare several carriers and show you the price at the limits your contracts require."),
+            ("Do I need workers' comp if I'm a one-person contractor in Florida?", "If you have no employees and you are an eligible corporate officer, you can apply for a construction exemption through the Florida Division of Workers' Compensation. Once you hire one employee, Florida construction businesses generally must carry a workers' comp policy."),
+            ("How fast can I get a certificate of insurance?", "Existing clients can request a certificate by calling 561-777-0777 or through our client center, and we usually turn it around the same business day so you don't lose the job."),
+            ("Does general liability cover my tools?", "No. General liability covers harm to others. Your tools and equipment need an inland marine (tools and equipment) policy."),
+            ("What is a waiver of subrogation?", "It's an endorsement that stops your insurer from recovering a claim payment from the party you're working for. Many commercial contracts require it on general liability, auto and workers' comp. We add it when your contract calls for it.")]},
+  {"slug": "restaurants", "name": "Restaurant", "plural": "restaurants, cafes, bars and food service businesses",
+   "title": "Restaurant & Bar Insurance West Palm Beach | Liquor & Comp",
+   "desc": "Restaurant and bar insurance in West Palm Beach: property, liability, liquor liability, workers' comp, spoilage and business income. Call 561-777-0777.",
+   "h1": "Restaurant and Bar Insurance in West Palm Beach",
+   "lead": "Property, liability, liquor liability, workers' comp, food spoilage and business income for Palm Beach County restaurants, cafes, bars and food trucks.",
+   "answer": "Most West Palm Beach restaurants need a business owners policy or a restaurant package (property and general liability), workers' compensation once you have four or more employees, liquor liability if you serve alcohol, and business income coverage for the days you're closed after a covered loss. Food spoilage, equipment breakdown and flood are common gaps in South Florida.",
+   "who": "full-service restaurants, quick-service and fast casual, cafes and bakeries, bars and breweries, caterers, food trucks and ghost kitchens",
+   "rows": [("Restaurant package or BOP", "Building or improvements, kitchen equipment, furniture, inventory and general liability in one policy", "Most restaurants and cafes"),
+            ("Liquor liability", "Claims tied to serving alcohol, which general liability usually excludes for businesses that sell it", "Any restaurant or bar that sells or serves alcohol"),
+            ("Workers' compensation", "Burns, cuts, slips and other employee injuries", "Florida non-construction businesses with 4 or more employees"),
+            ("Business income", "Lost profit and ongoing expenses while you're closed after a covered loss", "Every restaurant; check how hurricane closures are handled"),
+            ("Food spoilage and equipment breakdown", "Spoiled stock and repairs after a power outage or cooler, freezer or hood failure", "Kitchens with walk-ins and expensive equipment"),
+            ("Hired and non-owned auto", "Liability when employees drive their own cars for deliveries or errands", "Restaurants that deliver or cater")],
+   "florida": """<h2>What's different for South Florida restaurants</h2>
+<ul class="checks">
+<li><strong>Hurricane deductibles.</strong> Commercial property in Palm Beach County usually carries a separate named storm or hurricane deductible, often a percentage of the property limit. Know the dollar amount before June 1.</li>
+<li><strong>Power outages.</strong> Spoilage coverage, and off-premises utility coverage when the outage starts away from your building, protect your inventory after a storm.</li>
+<li><strong>Flood.</strong> Commercial property policies exclude flood. Ground-floor restaurants near the Intracoastal, downtown West Palm Beach and low-lying plazas should price commercial flood. See <a href="/flood-insurance">flood insurance</a>.</li>
+<li><strong>Alcohol.</strong> Florida's dram shop law (section 768.125) limits a seller's liability, but there are exceptions, such as serving a minor or someone known to be habitually addicted to alcohol. Liquor liability covers claims and defense when they happen.</li>
+<li><strong>Leases.</strong> Landlords usually require general liability naming them as additional insured, plus specific limits for your improvements. We read the lease requirements before we quote.</li>
+</ul>""",
+   "price": "Annual sales and the share from alcohol, seating, hours, cooking methods and fire suppression, building age and construction, distance to the coast, claims history and payroll.",
+   "faqs": [("Does general liability cover a restaurant that serves alcohol?", "Usually not for alcohol-related claims. Businesses that sell or serve alcohol normally need a separate liquor liability policy or endorsement."),
+            ("When do Florida restaurants need workers' comp?", "Under Chapter 440, Florida Statutes, non-construction businesses generally must carry workers' compensation once they have four or more employees, counting part-time staff."),
+            ("Does restaurant insurance cover food spoilage after a hurricane?", "Only if the policy includes spoilage coverage, and sometimes off-premises utility coverage when the power failure starts outside your building. Many basic policies leave it out, so ask for it by name."),
+            ("Is a food truck covered by restaurant insurance?", "A food truck needs commercial auto for the vehicle plus general liability and equipment coverage. We quote them together."),
+            ("What will my landlord require?", "Most retail leases require general liability naming the landlord as additional insured and coverage for your improvements. Send us the insurance section of the lease and we'll match it.")]},
+  {"slug": "retail-stores", "name": "Retail store", "plural": "retail stores, storefronts and shops",
+   "title": "Retail Store Insurance West Palm Beach, FL | BOP & Liability",
+   "desc": "Retail store insurance in West Palm Beach: BOP, slip-and-fall liability, inventory, business income, crime and flood coverage. Call 561-777-0777.",
+   "h1": "Retail Store and Storefront Insurance in West Palm Beach",
+   "lead": "Liability, inventory, business income, crime and flood coverage for Palm Beach County shops, boutiques, salons and plaza storefronts.",
+   "answer": "Most West Palm Beach retail stores are best served by a business owners policy that combines general liability (customer slip-and-fall and product claims) with coverage for inventory, fixtures and business income. Add workers' comp at four or more employees, crime coverage for theft and fraud, cyber if you take cards, and commercial flood for ground-floor stores.",
+   "who": "boutiques, convenience stores, salons and barbershops, pharmacies, phone and electronics stores, furniture stores, smoke and vape shops, and plaza storefronts",
+   "rows": [("Business owners policy (BOP)", "General liability plus your inventory, fixtures and improvements", "Most small shops and storefronts"),
+            ("General liability", "Customer injuries like slip-and-falls and damage you cause to others", "Every store; required by almost every lease"),
+            ("Business income", "Lost income and expenses while you're closed after a covered loss", "Stores that can't sell while repairs are made"),
+            ("Crime and employee dishonesty", "Theft by employees, forged checks and money stolen from the premises", "Stores handling cash or valuable stock"),
+            ("Cyber liability", "Costs after a data breach or card-system hack", "Any store that takes cards or keeps customer data"),
+            ("Workers' compensation", "Employee injuries on the job", "Florida non-construction businesses with 4 or more employees")],
+   "florida": """<h2>What South Florida stores should check</h2>
+<ul class="checks">
+<li><strong>Hurricane deductible in dollars.</strong> Commercial property usually has a separate named storm deductible. A 5% deductible on $200,000 of inventory and fixtures is $10,000.</li>
+<li><strong>Flood.</strong> Ground-floor stores in low-lying plazas can flood from heavy rain. Commercial property excludes flood, and NFIP commercial flood covers up to $500,000 for contents.</li>
+<li><strong>Seasonal stock.</strong> Ask for a peak-season limit if your inventory jumps before the holidays.</li>
+<li><strong>Lease requirements.</strong> Plaza landlords usually require additional insured status, specific liability limits and coverage for your improvements.</li>
+</ul>""",
+   "price": "What you sell, annual sales, inventory value, square footage, building construction and age, security systems, distance to the coast, claims history and payroll.",
+   "faqs": [("What insurance does a small retail store need in Florida?", "Most need a business owners policy (general liability plus inventory and fixtures), business income coverage, and workers' comp once they have four or more employees. Crime, cyber and flood fill common gaps."),
+            ("Does my BOP cover inventory damaged by a hurricane?", "Wind damage is usually covered, subject to the hurricane or named storm deductible. Flood and storm surge are excluded and need a separate flood policy."),
+            ("Am I covered if a customer slips and falls in my store?", "General liability covers a customer's injury claim and your legal defense, up to the policy limit, when you are legally responsible."),
+            ("Does business insurance cover employee theft?", "Not by default. Employee theft is covered by crime or employee dishonesty coverage, which can be added to many BOPs.")]},
+  {"slug": "warehouses", "name": "Warehouse", "plural": "warehouses, distributors and industrial businesses",
+   "title": "Warehouse & Industrial Insurance West Palm Beach, FL",
+   "desc": "Warehouse insurance in Palm Beach County: property, warehouse legal liability, GL, workers' comp, forklifts, trucks and flood. Call 561-777-0777.",
+   "h1": "Warehouse, Distribution and Industrial Insurance in Palm Beach County",
+   "lead": "Building, stock, customers' goods, equipment, trucks and workers' comp for Palm Beach County warehouses, distributors, light manufacturers and flex space.",
+   "answer": "Palm Beach County warehouses usually need commercial property for the building and your own stock, warehouse legal liability for customers' goods in your care, general liability, workers' comp, and inland marine or equipment coverage for forklifts. If you move goods, add commercial auto and motor truck cargo. Named storm deductibles and flood are the biggest South Florida risks to price correctly.",
+   "who": "storage and distribution warehouses, wholesalers, 3PLs, light manufacturers, flex and industrial bay tenants, and building owners",
+   "rows": [("Commercial property", "Your building or improvements, machinery, racking and your own inventory", "Owners and tenants with stock or equipment"),
+            ("Warehouse legal liability", "Customers' goods damaged while in your care, custody or control", "Warehouses storing other people's goods"),
+            ("General liability", "Injury to visitors and drivers and damage to others' property", "Every warehouse; required by most leases"),
+            ("Workers' compensation", "Lifting, forklift and loading dock injuries", "Florida non-construction businesses with 4 or more employees"),
+            ("Equipment and inland marine", "Forklifts, pallet jacks and mobile equipment", "Operations with owned or leased equipment"),
+            ("Commercial auto and cargo", "Box trucks and tractors, plus the goods you haul", "Businesses that deliver or pick up")],
+   "florida": """<h2>What drives warehouse risk in Palm Beach County</h2>
+<ul class="checks">
+<li><strong>Named storm deductible.</strong> On large buildings and stock values, a 2% to 5% named storm deductible can be a six-figure number. Price more than one option.</li>
+<li><strong>Flood.</strong> Industrial areas near canals and low-lying streets can take heavy-rain flooding. NFIP commercial flood covers up to $500,000 for the building and $500,000 for contents, and private flood can go higher.</li>
+<li><strong>Construction and protection.</strong> Masonry or steel construction, roof age, sprinklers and alarms have a big effect on price.</li>
+<li><strong>Contracts.</strong> Storage agreements and leases set your liability for customers' goods and who insures the building. Send them with your quote request.</li>
+</ul>""",
+   "price": "Building construction, age and roof, sprinklers and alarms, stock values and what you store, customers' goods in your care, payroll, equipment, vehicles and drivers, and distance to the coast.",
+   "faqs": [("Does commercial property cover my customers' goods in my warehouse?", "Usually not fully. Your own property is covered by commercial property, but customers' goods in your care need warehouse legal liability (or bailee) coverage."),
+            ("Are forklifts covered by general liability?", "Forklift damage to the machine itself needs equipment or inland marine coverage, and employee injuries fall under workers' comp. Using a forklift on public roads can also raise auto coverage questions, so we review how it's used."),
+            ("Do I need flood insurance for a warehouse in Palm Beach County?", "If the building has a federally backed mortgage in a high-risk zone, flood is usually required. Even outside high-risk zones, stock on the floor is exposed to heavy-rain flooding, and property policies exclude flood."),
+            ("Who insures the building if I lease warehouse space?", "Your lease decides. Usually the landlord insures the building and you insure your improvements, stock, equipment and liability. Send us the lease and we'll match the requirements.")]},
+  {"slug": "offices", "name": "Office", "plural": "offices and professional service firms",
+   "title": "Office & Professional Insurance West Palm Beach | E&O, Cyber",
+   "desc": "Insurance for West Palm Beach offices and professional firms: BOP, professional liability (E&O), cyber, EPLI and workers' comp. Call 561-777-0777.",
+   "h1": "Office and Professional Services Insurance in West Palm Beach",
+   "lead": "Business owners policies, professional liability, cyber and employment practices coverage for Palm Beach County offices, consultants, medical and real estate practices.",
+   "answer": "Most West Palm Beach offices need a business owners policy (general liability plus equipment and furniture), professional liability (errors and omissions) for mistakes in the advice or service you provide, cyber liability for client data, and workers' comp once you have four or more employees. Employment practices liability is worth adding as your team grows.",
+   "who": "accountants and bookkeepers, consultants, real estate offices, title and mortgage companies, marketing and IT firms, architects and engineers, medical and dental offices, and nonprofits",
+   "rows": [("Business owners policy (BOP)", "General liability plus office equipment, furniture, improvements and business income", "Most small offices"),
+            ("Professional liability (E&O)", "Claims that your advice, work or service caused a client a financial loss", "Any firm that gives advice or professional services"),
+            ("Cyber liability", "Data breach response, ransomware, client notification and liability", "Any office that stores client or patient data"),
+            ("Employment practices liability (EPLI)", "Claims of discrimination, harassment or wrongful termination", "Employers, especially with 5 or more employees"),
+            ("Workers' compensation", "Employee injuries on the job", "Florida non-construction businesses with 4 or more employees"),
+            ("Hired and non-owned auto", "Liability when employees drive their own cars on company errands", "Offices whose staff drive for work")],
+   "florida": """<h2>What to check for a Palm Beach County office</h2>
+<ul class="checks">
+<li><strong>Your lease.</strong> Office leases usually require general liability naming the landlord, coverage for your improvements, and sometimes a waiver of subrogation.</li>
+<li><strong>Licensing and client contracts.</strong> Some licenses and many client contracts require professional liability at specific limits. Send us the requirement.</li>
+<li><strong>Hurricane closures.</strong> Business income and extra expense coverage help pay to keep operating from another location after a covered loss.</li>
+<li><strong>Data.</strong> Florida's data breach law (section 501.171) requires notice to affected people after certain breaches. Cyber coverage pays for that response.</li>
+</ul>""",
+   "price": "Your profession and services, revenue, number of employees, client contract requirements, claims history, the data you store, and the value of your equipment and improvements.",
+   "faqs": [("What's the difference between general liability and professional liability?", "General liability covers bodily injury and property damage, like a client tripping in your office. Professional liability (E&O) covers financial loss a client claims your advice or service caused. Most professional firms need both."),
+            ("Does a BOP cover my laptops and office equipment?", "Yes, business personal property in a BOP covers equipment and furniture at your office for covered losses. Laptops taken off-site may need an extension."),
+            ("Do I need cyber insurance for a small office?", "If you store client names, Social Security numbers, financial or health information, a single breach can cost more than most small offices can absorb. Cyber liability covers notification, recovery and claims."),
+            ("When does a Florida office need workers' comp?", "Under Chapter 440, Florida Statutes, non-construction businesses generally must carry workers' compensation once they have four or more employees, including part-time staff.")]},
+]
+for ind in INDUSTRIES:
+    path = "/business-insurance/" + ind["slug"]
+    rows = "\n".join(f"<tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in ind["rows"])
+    others = " · ".join(f'<a href="/business-insurance/{o["slug"]}">{o["name"]} insurance</a>' for o in INDUSTRIES if o is not ind)
+    page(path, ind["title"], ind["desc"], ind["h1"], ind["lead"], f"""
+<p class="answer"><strong>In short:</strong> {ind["answer"]} Floridian Policy Pros compares 30+ A-rated carriers for {ind["plural"]} from our office at {ADDRESS}. Call {PHONE}.</p>
+<h2>{ind["name"]} insurance coverage at a glance</h2>
+<table class="facts">
+<tr><th>Coverage</th><th>What it pays for</th><th>Who needs it</th></tr>
+{rows}
+</table>
+<p>We insure {ind["who"]}.</p>
+{ind["florida"]}
+<h2>What affects the price</h2>
+<p>{ind["price"]} We quote several carriers at once and show coverage and price side by side, so you're not comparing a cheap policy with missing coverage against a complete one.</p>
+<h2>What to send for a quote</h2>
+<ul class="checks">
+<li>Business name, entity type and years in business</li>
+<li>What you do, annual revenue and payroll</li>
+<li>Your current declarations pages, if you have them</li>
+<li>Any lease or contract insurance requirements</li>
+<li>Building or space details: address, square footage, year built and roof age</li>
+</ul>
+<h2>Where we insure {ind["plural"]}</h2>
+<p>We work with {ind["plural"]} across Palm Beach County, including {CITY_LINKS}, and throughout Florida by phone and online. Se habla español.</p>
+<p>Other industries: {others} · <a href="/business-insurance">All business insurance</a></p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros ({LICENSE}). Sources: Chapter 440, Florida Statutes (workers' compensation); FEMA NFIP commercial flood limits. General information, not a coverage determination; your policy wording controls.</p>
+""", faqs=ind["faqs"], form="biz-" + ind["slug"], form_default="Business", kicker="Commercial insurance",
+         crumbs=[("/", "Home"), ("/business-insurance", "Business insurance"), (path, ind["name"] + " insurance")],
+         extra_schema=[{"@type": "Service", "@id": SITE + path + "#service", "name": ind["name"] + " insurance in West Palm Beach, FL",
+                        "serviceType": ind["name"] + " insurance", "provider": {"@id": ORG_ID},
+                        "areaServed": [{"@type": "City", "name": "West Palm Beach, Florida"}, {"@type": "AdministrativeArea", "name": "Palm Beach County, Florida"}]}],
+         sitemap_priority="0.8")
+
 # ---------------------------------------------------------------- Services hub (old WordPress URL)
 page("/our-services", "Insurance Services | Floridian Policy Pros, West Palm Beach",
      "Home, flood, auto, condo, renters, business, boat, motorcycle, RV and life insurance in Palm Beach County. Call 561-777-0777 for a free quote.",
@@ -606,6 +783,8 @@ page("/our-services", "Insurance Services | Floridian Policy Pros, West Palm Bea
 <a class="card" href="/flood-insurance"><h3>Flood</h3><p>NFIP and private flood, same-day binding available.</p></a>
 <a class="card" href="/auto-insurance"><h3>Auto</h3><p>Car, motorcycle, boat and RV.</p></a>
 <a class="card" href="/business-insurance"><h3>Business</h3><p>General liability, commercial auto, workers' comp.</p></a>
+<a class="card" href="/business-insurance/contractors"><h3>Contractors</h3><p>GL, workers' comp, tools and certificates.</p></a>
+<a class="card" href="/business-insurance/restaurants"><h3>Restaurants and retail</h3><p>Property, liability, liquor and spoilage.</p></a>
 <a class="card" href="/homeowners-insurance"><h3>Condo and renters</h3><p>HO-6 and HO-4 policies.</p></a>
 <a class="card" href="/contact-us"><h3>Life</h3><p>Ask us about life insurance options.</p></a>
 </div>
