@@ -516,6 +516,14 @@ AUTO_FAQ = [
      "Yes. Many carriers discount home and auto together. We check bundled and separate prices so you see which is cheaper."),
     ("Do you insure motorcycles, boats and RVs?",
      "Yes. We quote motorcycle, boat and RV insurance as well as standard auto."),
+    ("How does PIP work in Florida?",
+     "Florida is a no-fault state. Your own Personal Injury Protection pays 80% of reasonable medical bills and 60% of lost wages, up to $10,000, no matter who caused the crash. You must get treatment within 14 days, and benefits are limited to $2,500 unless a doctor finds an emergency medical condition."),
+    ("Is bodily injury liability required in Florida?",
+     "Not for most drivers. Florida's minimum is PIP and property damage liability only. But if you cause a crash with injuries and have no bodily injury coverage, you can be held personally responsible and may need an SR-22 with at least 10/20/10 limits. After a DUI conviction, Florida requires an FR-44 with 100/300/50 limits."),
+    ("Is uninsured motorist coverage required in Florida?",
+     "No, but insurers must offer it when you buy bodily injury liability, and you can only turn it down in writing. With so many uninsured drivers in Florida, it is one of the most valuable coverages you can carry. Stacked UM costs more and lets you combine limits across your vehicles."),
+    ("What happens if my car insurance lapses in Florida?",
+     "Insurers report cancellations to the state, and the FLHSMV can suspend your driver license and registration. Getting them back means proving new coverage and paying a reinstatement fee that rises with each lapse, up to $500. A lapse also tends to raise your next premium, so call us before a policy cancels."),
 ]
 page("/auto-insurance", "Auto Insurance West Palm Beach FL | Floridian Policy Pros",
      "Car insurance quotes in West Palm Beach from 30+ A-rated carriers. Florida PIP, liability, uninsured motorist and bundles. Call 561-777-0777.",
@@ -531,9 +539,48 @@ page("/auto-insurance", "Auto Insurance West Palm Beach FL | Floridian Policy Pr
 <li><strong>PIP and property damage:</strong> the Florida minimums.</li>
 <li><strong>Roadside and rental:</strong> low-cost extras that save headaches.</li>
 </ul>
+<h2>Florida minimums vs. what we usually recommend</h2>
+<table class="facts">
+<thead><tr><th>Coverage</th><th>Florida minimum</th><th>Common starting point we quote</th></tr></thead>
+<tbody>
+<tr><td>Personal Injury Protection (PIP)</td><td>$10,000</td><td>$10,000, with a deductible that fits your health coverage</td></tr>
+<tr><td>Property damage liability</td><td>$10,000</td><td>$50,000 or more (a newer car or truck can cost more than $10,000 to replace)</td></tr>
+<tr><td>Bodily injury liability</td><td>Not required for most drivers</td><td>$100,000 per person / $300,000 per crash</td></tr>
+<tr><td>Uninsured motorist</td><td>Not required (must be offered)</td><td>Match your bodily injury limits</td></tr>
+<tr><td>Collision and comprehensive</td><td>Required only by your lender or lease</td><td>Any car you could not afford to replace out of pocket</td></tr>
+</tbody>
+</table>
+<p>These are starting points for a conversation, not one-size-fits-all advice. If you own a home or have savings to protect, higher liability limits and an <a href="/our-services">umbrella policy</a> are worth pricing.</p>
+<h2>How Florida no-fault (PIP) works</h2>
+<p>After a crash, your own PIP pays first, whoever was at fault: 80% of reasonable medical bills and 60% of lost income, up to $10,000. You must get care within 14 days of the accident, and benefits stop at $2,500 unless a doctor finds an emergency medical condition. PIP does not pay for your car and does not protect you if you injure someone else. That is what property damage, bodily injury and collision are for.</p>
+<h2>Why uninsured motorist coverage matters in South Florida</h2>
+<p>Florida consistently ranks among the states with the most uninsured drivers, according to Insurance Research Council estimates. If one of them injures you, uninsured motorist (UM) coverage pays for injuries beyond what PIP covers, such as pain and suffering and larger medical bills. Since Florida's 2023 tort reform, a driver found more than 50% at fault generally cannot recover damages from the other side, and the deadline to sue for negligence is two years, which makes your own coverage more important.</p>
+<h2>What drives your car insurance price</h2>
+<table class="facts">
+<thead><tr><th>Factor</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Garaging ZIP code</td><td>Traffic, theft and claim costs vary block by block across Palm Beach County.</td></tr>
+<tr><td>Driving record</td><td>Accidents, tickets and DUIs raise the price for three to five years.</td></tr>
+<tr><td>Vehicle</td><td>Repair cost, safety ratings and theft rates for your make and model.</td></tr>
+<tr><td>Prior insurance</td><td>A lapse in coverage can raise your rate even after you are insured again.</td></tr>
+<tr><td>Coverage and deductibles</td><td>Higher deductibles lower the premium; make sure you could pay them.</td></tr>
+<tr><td>Bundles and discounts</td><td>Home, condo or renters bundles, multi-car, safe-driver and paid-in-full discounts.</td></tr>
+</tbody>
+</table>
+<h2>SR-22 and FR-44 in Florida</h2>
+<p>An SR-22 or FR-44 is a filing your insurer sends to the state to prove you carry required coverage. Florida may require an SR-22 after certain license suspensions or after an injury crash without bodily injury coverage, and an FR-44, with higher 100/300/50 limits, after a DUI conviction. Not every carrier files them. We can tell you which ones do and compare their prices.</p>
 <h2>Ways to save</h2>
-<ul class="checks"><li>Bundle with homeowners or renters</li><li>Multi-car and good-driver discounts</li><li>Pay-in-full and paperless discounts where offered</li><li>Shop every renewal; we do it for you</li></ul>
-<p>Read more: <a href="/blog/cheap-car-insurance-west-palm-beach">Cheap car insurance in West Palm Beach: 7 ways to pay less</a></p>
+<ul class="checks"><li>Bundle with homeowners, condo or renters</li><li>Multi-car and good-driver discounts</li><li>Pay-in-full and paperless discounts where offered</li><li>Raise deductibles you can comfortably afford</li><li>Shop every renewal; we do it for you</li></ul>
+<h2>How to get an auto quote</h2>
+<ol>
+<li><strong>Send your current declarations page,</strong> or the drivers' license numbers, vehicles (VINs) and garaging address.</li>
+<li><strong>We compare carriers</strong> at the same limits so the prices line up.</li>
+<li><strong>We review the options with you</strong> and point out gaps, like low property damage or missing UM.</li>
+<li><strong>You choose and we bind,</strong> with proof of insurance by email.</li>
+</ol>
+<p>We insure drivers in West Palm Beach, <a href="/insurance-agency/boynton-beach">Boynton Beach</a>, <a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a>, <a href="/insurance-agency/wellington">Wellington</a>, <a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a>, <a href="/insurance-agency/jupiter">Jupiter</a>, <a href="/insurance-agency/boca-raton">Boca Raton</a> and <a href="/insurance-agency/delray-beach">Delray Beach</a>, and across <a href="/florida-insurance">Florida</a>. Floridian Policy Pros, {ADDRESS}. Call {PHONE}.</p>
+<p>Read more: <a href="/blog/cheap-car-insurance-west-palm-beach">Cheap car insurance in West Palm Beach: 7 ways to pay less</a> · <a href="/blog/florida-auto-insurance-requirements">Florida auto insurance requirements</a></p>
+<p class="note">Sources: Florida Statutes sections 627.733, 627.736 (PIP), 627.727 (uninsured motorist), 324.023 (FR-44) and 768.81 (comparative fault, as amended in 2023). General information only; your policy controls.</p>
 """, faqs=AUTO_FAQ, form="auto", form_default="Auto", kicker="Auto insurance", crumbs=[("/", "Home"), ("/auto-insurance", "Auto insurance")])
 
 # ---------------------------------------------------------------- Business
@@ -1541,9 +1588,17 @@ FZ_FAQ = [
      "A and AE are high-risk areas with about a 1% chance of flooding each year; AE has a set base flood elevation. VE is a coastal high-risk area that also faces storm-surge wave action. Federally backed mortgages require flood insurance in these zones."),
     ("Is private flood insurance cheaper than NFIP?",
      "Sometimes. Private flood can cost less or offer higher limits, especially for elevated or newer homes, while the NFIP can be better for some older or higher-risk homes. We quote both side by side."),
+    ("What is flood zone A in Florida?",
+     "Zone A is a high-risk flood area with about a 1% chance of flooding in any year, mapped with approximate methods, so FEMA has not set a base flood elevation there. Lenders with federally backed loans require flood insurance in zone A. An elevation certificate can help price the policy because there is no published elevation to compare against."),
+    ("Can I get my home removed from a flood zone?",
+     "Sometimes. If a surveyor shows your home sits at or above the base flood elevation, you can apply to FEMA for a Letter of Map Amendment (LOMA). If FEMA approves it, the building is removed from the high-risk area and the lender may drop the flood requirement. Many owners keep flood coverage anyway because it costs less outside high-risk zones."),
+    ("What is the difference between shaded and unshaded zone X?",
+     "Shaded zone X is a moderate-risk area, roughly a 0.2% annual chance flood area or a 1% area with shallow depths. Unshaded zone X is minimal risk. Neither is required by federally backed lenders, and both usually get the lowest flood prices."),
+    ("How much can NFIP flood rates go up each year?",
+     "For most policies, federal law limits annual NFIP premium increases to 18% for the same property, so homes moving toward a higher Risk Rating 2.0 price get there gradually. Private flood carriers are not on that schedule, which is one reason we compare both each renewal."),
 ]
-page("/blog/florida-flood-zones", "Florida Flood Zones Explained: X, A, AE, VE and Your Price",
-     "How to look up your Florida flood zone, what X, A, AE and VE mean, when flood is required and how zones affect price. Call 561-777-0777.",
+page("/blog/florida-flood-zones", "Florida Flood Zones Explained: What Zone A, AE, X Mean",
+     "What flood zone A, AE, VE and X mean in Florida, when flood is required, how to look up your zone and how a LOMA works. Call 561-777-0777.",
      "Florida Flood Zones Explained",
      "What your FEMA zone means, when lenders and Citizens require flood, and how to pay less.",
      f"""
@@ -1554,16 +1609,51 @@ page("/blog/florida-flood-zones", "Florida Flood Zones Explained: X, A, AE, VE a
 <li><strong>Zone A and AE:</strong> high risk, about a 1% chance of flooding each year. AE includes a base flood elevation that affects price.</li>
 <li><strong>Zone VE:</strong> coastal high risk with storm-surge waves. Usually the highest flood prices.</li>
 </ul>
+<h2>Florida flood zones at a glance</h2>
+<table class="facts">
+<thead><tr><th>Zone</th><th>Risk</th><th>Base flood elevation</th><th>Flood required by federally backed lenders?</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>High, about 1% per year</td><td>Not set (approximate study)</td><td>Yes</td></tr>
+<tr><td>AE</td><td>High, about 1% per year</td><td>Set on the map</td><td>Yes</td></tr>
+<tr><td>AH</td><td>High, shallow ponding (1 to 3 feet)</td><td>Set on the map</td><td>Yes</td></tr>
+<tr><td>AO</td><td>High, shallow sheet flow (1 to 3 feet)</td><td>Flood depth given instead</td><td>Yes</td></tr>
+<tr><td>VE</td><td>High, coastal storm-surge waves</td><td>Set on the map</td><td>Yes</td></tr>
+<tr><td>X (shaded)</td><td>Moderate</td><td>None</td><td>No</td></tr>
+<tr><td>X (unshaded)</td><td>Minimal</td><td>None</td><td>No</td></tr>
+<tr><td>D</td><td>Not studied</td><td>None</td><td>Lender decides</td></tr>
+</tbody>
+</table>
+<h2>What is flood zone A in Florida?</h2>
+<p>Zone A is a special flood hazard area: land with about a 1% chance of flooding in any year, which works out to roughly a 1 in 4 chance over a 30-year mortgage. FEMA mapped it with approximate methods, so there is no base flood elevation on the map. That matters for price, because the insurer cannot compare your floor height to a published number. An elevation certificate from a licensed surveyor fills that gap and can lower the NFIP or private flood price for a home that sits high on its lot.</p>
+<h2>What is flood zone AE?</h2>
+<p>Zone AE is the most common high-risk zone in South Florida. It has the same 1% annual risk as zone A, but FEMA has set a base flood elevation (BFE), the height floodwater is expected to reach in that 1% flood. The higher your lowest floor sits above the BFE, the lower the risk and usually the price. Homes built below the BFE before the community's first flood map, often called pre-FIRM homes, tend to see the biggest prices.</p>
+<h2>What are zones AH, AO and VE?</h2>
+<ul class="checks">
+<li><strong>AH:</strong> shallow flooding where water ponds 1 to 3 feet deep, common in flat inland areas. A BFE is set.</li>
+<li><strong>AO:</strong> shallow sheet flow on sloping ground, with a flood depth shown instead of an elevation.</li>
+<li><strong>VE:</strong> coastal areas where storm-surge waves of 3 feet or more are expected. Building rules are stricter and flood is usually priced highest. Most VE property in Palm Beach County is on or near the barrier islands and the Intracoastal.</li>
+</ul>
+<h2>Shaded vs. unshaded zone X</h2>
+<p>Zone X is outside the high-risk area. Shaded X (older maps called it zone B) is moderate risk, about a 0.2% annual chance flood area. Unshaded X (older zone C) is minimal risk. Federally backed lenders do not require flood in either, but heavy rain, clogged drainage and storm surge do not follow map lines, and a zone X policy is often one of the cheapest coverages you can buy. Citizens policyholders need flood here too.</p>
 <h2>How to look up your zone</h2>
 <ol>
-<li>Go to FEMA's Flood Map Service Center at msc.fema.gov and search your address.</li>
-<li>Or use your county's flood map viewer, which may show newer preliminary maps.</li>
+<li>Go to FEMA's Flood Map Service Center at msc.fema.gov and search your address. The flood map panel shows your zone and, where set, the BFE.</li>
+<li>Or use your county's flood map viewer, which may show newer preliminary maps. In Palm Beach County, also check the county's Know Your Zone page for your hurricane evacuation zone, which is a different map.</li>
 <li>Or send us your address and we will look it up and quote at the same time.</li>
 </ol>
+<h2>Can you get out of a flood zone?</h2>
+<p>If your home is mapped in a high-risk zone but actually sits at or above the base flood elevation, a surveyor's elevation data can support a Letter of Map Amendment (LOMA) from FEMA. If approved, the building is officially removed from the special flood hazard area, and your lender may drop the mandatory flood requirement. FEMA does not charge to review a LOMA request for a single home, but you pay for the survey. Fill-based changes go through a separate process (LOMR-F). Either way, keeping a lower-cost flood policy is usually still smart.</p>
 <h2>Zone is not the whole price</h2>
-<p>Since FEMA's Risk Rating 2.0, NFIP prices use property-specific factors like distance to water, elevation and rebuilding cost, not just the zone. An elevation certificate can still help, especially for older homes in AE zones, and private flood carriers price elevation their own way. That is why we quote both.</p>
-<p>Related: <a href="/flood-insurance">Florida flood insurance quotes</a>, <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood requirement</a> and the <a href="/blog/flood-insurance-west-palm-beach-guide">West Palm Beach flood guide</a>.</p>
-<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: FEMA Flood Map Service Center and National Flood Insurance Program guidance; Florida Statutes section 627.351(6) for Citizens. This is general information; zones and prices vary by property.</p>
+<p>Since FEMA's Risk Rating 2.0, NFIP prices use property-specific factors like distance to water, elevation, flood frequency and rebuilding cost, not just the zone. That is why two homes on the same street can pay different amounts. For most policies, annual NFIP increases are capped at 18% for the same property, so a home headed to a higher price gets there over several years. Communities in FEMA's Community Rating System earn NFIP discounts for local floodplain work, and many Palm Beach County communities take part. An elevation certificate can still help, especially for older homes in A and AE zones, and private flood carriers price elevation their own way. That is why we quote both.</p>
+<h2>What to send for a flood quote</h2>
+<ul class="checks">
+<li>The property address and year built.</li>
+<li>An elevation certificate if you have one (the seller, the builder or the county may have it on file).</li>
+<li>Your current flood declarations page, if any, so we can compare price and check if the policy can be transferred.</li>
+<li>Whether the home is your primary residence and how much contents coverage you want.</li>
+</ul>
+<p>Related: <a href="/flood-insurance">Florida flood insurance quotes</a>, <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood requirement</a>, the <a href="/blog/flood-insurance-west-palm-beach-guide">West Palm Beach flood guide</a>, <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">buying a home in Palm Beach County</a> and <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">the Palm Beach County hurricane and flood guide</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: FEMA Flood Map Service Center, FEMA flood zone definitions, Letter of Map Amendment guidance and National Flood Insurance Program guidance; Florida Statutes section 627.351(6) for Citizens. This is general information; zones and prices vary by property.</p>
 """, faqs=FZ_FAQ, form="guide-flood-zones", form_default="Flood", kicker="Insurance guide", article="2026-12-05",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/florida-flood-zones", "Florida flood zones")], sitemap_priority="0.8")
 
