@@ -10,7 +10,7 @@
 
 const COUNTIES = ["Palm Beach County", "Martin County", "St. Lucie County", "Broward County", "Miami-Dade County"];
 // Exact wording shown next to the required checkbox. Keep in sync with release-alerts.html.
-const CONSENT_TEXT = "I consent to automated text and email alerts about my release status, including court and jail updates, sent by Bail Bond Release Center.";
+const CONSENT_TEXT = "I consent to automated text and email alerts about my release status, including jail updates, sent by Bail Bond Release Center.";
 
 export async function onRequestPost(context) {
   const { request, env } = context;
