@@ -1,0 +1,1 @@
+{"name":"bbrc-release-alerts","type":"module","scripts":{"test":"node --test test/verify.test.js"}}
