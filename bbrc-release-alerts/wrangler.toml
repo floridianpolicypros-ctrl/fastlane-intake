@@ -1,0 +1,18 @@
+name = "bbrc-release-alerts"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bbrc-release-alerts"
+database_id = "REPLACE_WITH_D1_ID"
+
+# Secrets (set with: wrangler secret put NAME)
+# INGEST_TOKEN          shared secret on every webhook URL
+# ALLO_API_KEY          Allo API key with SMS_SEND scope
+# GBP_CLIENT_ID / GBP_CLIENT_SECRET / GBP_REFRESH_TOKEN   Business Profile API OAuth
+# GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET / GMAIL_REFRESH_TOKEN   bailbondreleasecenter@gmail.com send
+# CLOVER_TOKEN / CLOVER_MERCHANT_ID   read-only customers
