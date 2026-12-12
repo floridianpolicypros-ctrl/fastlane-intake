@@ -820,11 +820,21 @@ for ind in INDUSTRIES:
          sitemap_priority="0.8")
 
 # ---------------------------------------------------------------- Services hub (old WordPress URL)
+SVC_FAQ = [
+    ("What types of insurance does Floridian Policy Pros offer?",
+     "Homeowners, condo, renters, landlord, flood, auto, motorcycle, boat, RV, umbrella, business and life insurance. We are an independent agency, so we compare 30+ A-rated carriers instead of selling one company's policies."),
+    ("Do you only insure people in West Palm Beach?",
+     "No. Our office is in West Palm Beach and most clients are in Palm Beach County, but we are licensed in Florida and quote clients statewide by phone and online."),
+    ("Can you quote in Spanish?",
+     "Yes. Hablamos espa\u00f1ol. We explain coverage and quotes in English or Spanish."),
+    ("Does it cost anything to get a quote?",
+     "No. Quotes and policy reviews are free. You only pay the premium for a policy you choose to buy."),
+]
 page("/our-services", "Insurance Services | Floridian Policy Pros, West Palm Beach",
      "Home, flood, auto, condo, renters, business, boat, motorcycle, RV and life insurance in Palm Beach County. Call 561-777-0777 for a free quote.",
      "Our Insurance Services",
      "One local agency for the coverage Palm Beach County families and businesses need, compared across 30+ A-rated carriers.",
-     """
+     f"""
 <div class="grid">
 <a class="card" href="/homeowners-insurance"><h3>Homeowners</h3><p>Hurricane-ready coverage and wind mitigation discounts.</p></a>
 <a class="card" href="/flood-insurance"><h3>Flood</h3><p>NFIP and private flood, same-day binding available.</p></a>
@@ -834,8 +844,33 @@ page("/our-services", "Insurance Services | Floridian Policy Pros, West Palm Bea
 <a class="card" href="/business-insurance/restaurants"><h3>Restaurants and retail</h3><p>Property, liability, liquor and spoilage.</p></a>
 <a class="card" href="/homeowners-insurance"><h3>Condo and renters</h3><p>HO-6 and HO-4 policies.</p></a>
 <a class="card" href="/contact-us"><h3>Life</h3><p>Ask us about life insurance options.</p></a>
+<a class="card" href="/blog/leaving-citizens-insurance-florida"><h3>Citizens review</h3><p>Compare Citizens against private carriers.</p></a>
+<a class="card" href="/blog/wind-mitigation-inspection-florida"><h3>Wind mitigation review</h3><p>Make sure every credit you earned is applied.</p></a>
+<a class="card" href="/business-insurance/offices"><h3>Offices and professionals</h3><p>BOP, cyber, E&amp;O and EPLI.</p></a>
+<a class="card" href="/business-insurance/warehouses"><h3>Warehouses</h3><p>Property, stock, liability and cargo.</p></a>
 </div>
-""", kicker="Coverage", crumbs=[("/", "Home"), ("/our-services", "Services")], sitemap_priority="0.6")
+<p class="answer"><strong>In short:</strong> Floridian Policy Pros is an independent insurance agency at {ADDRESS}. We quote homeowners, condo, renters, landlord, flood, auto, motorcycle, boat, RV, umbrella, business and life insurance, comparing 30+ A-rated carriers in one conversation. We serve Palm Beach County and clients across Florida, in English and Spanish. Call {PHONE}.</p>
+<h2>Personal insurance</h2>
+<table class="facts">
+<tr><th><a href="/homeowners-insurance">Homeowners (HO-3, HO-5)</a></th><td>Dwelling, contents, liability and loss of use, with wind mitigation and roof credits applied.</td></tr>
+<tr><th><a href="/blog/condo-insurance-florida">Condo (HO-6)</a></th><td>Walls-in coverage, loss assessment and the gaps the master policy leaves.</td></tr>
+<tr><th>Renters (HO-4)</th><td>Belongings and liability for tenants, often under the cost of a dinner out each month.</td></tr>
+<tr><th>Landlord (DP-3)</th><td>Rental homes and condos you own, including loss of rent.</td></tr>
+<tr><th><a href="/flood-insurance">Flood</a></th><td>NFIP and private flood, including policies that meet the Citizens requirement.</td></tr>
+<tr><th><a href="/auto-insurance">Auto</a></th><td>Cars, trucks, motorcycles, boats and RVs, with SR-22 and FR-44 filings where needed.</td></tr>
+<tr><th>Umbrella</th><td>Extra liability above home and auto for families with savings or a home to protect.</td></tr>
+</table>
+<h2>Business insurance</h2>
+<p>General liability, business owners policies (BOP), commercial property, commercial auto, workers' compensation, professional liability, cyber and flood for Palm Beach County businesses. See coverage by industry: <a href="/business-insurance/contractors">contractors</a>, <a href="/business-insurance/restaurants">restaurants</a>, <a href="/business-insurance/retail-stores">retail stores</a>, <a href="/business-insurance/warehouses">warehouses</a> and <a href="/business-insurance/offices">offices</a>. Existing clients can request certificates of insurance by calling {PHONE}.</p>
+<h2>How we work</h2>
+<ol>
+<li><strong>Tell us what you have.</strong> Send your current declarations page or answer a few questions online.</li>
+<li><strong>We shop the market.</strong> We compare 30+ A-rated carriers at matching coverage so the prices line up.</li>
+<li><strong>We explain the options</strong> in plain English or Spanish, including what each policy does not cover.</li>
+<li><strong>You choose, we bind,</strong> and we re-shop at renewal if your price jumps.</li>
+</ol>
+<p>Free guides: <a href="/blog/hurricane-insurance-west-palm-beach">hurricane insurance</a>, <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood requirement</a>, <a href="/blog/florida-flood-zones">Florida flood zones</a>, <a href="/blog/roof-age-home-insurance-florida">roof age</a> and <a href="/blog/4-point-inspection-florida">4-point inspections</a>. Serving <a href="/areas-we-serve">Palm Beach County</a> and <a href="/florida-insurance">all of Florida</a>.</p>
+""", faqs=SVC_FAQ, kicker="Coverage", crumbs=[("/", "Home"), ("/our-services", "Services")], sitemap_priority="0.7")
 
 # ---------------------------------------------------------------- Carriers (old URL, no carrier names)
 page("/insurance-providers", "We Shop 30+ A-Rated Carriers | Floridian Policy Pros",
@@ -1193,9 +1228,17 @@ CIT_FAQ = [
      "Citizens may not renew a policy that is required to have flood coverage and doesn't. Add flood before your renewal date, and remember NFIP policies usually have a 30-day waiting period."),
     ("Is it cheaper to leave Citizens?",
      "Sometimes. Private carriers may offer comparable coverage at a competitive price. We compare your Citizens renewal plus a flood policy against private options so you can see the full cost."),
+    ("My Citizens policy renews in early 2027. When should I buy flood?",
+     "Now. NFIP flood policies usually start 30 days after purchase, so a policy bought in December will not be in force for an early January renewal. Buy flood at least 30 to 45 days before your Citizens renewal date, then send the flood declarations page to your agent so it is on file before the renewal."),
+    ("How much flood coverage does Citizens require?",
+     "Generally, the flood policy's building coverage must at least match your Citizens dwelling coverage or the NFIP maximum of $250,000 for a home, whichever is less. Your renewal notice and agent can confirm the exact amount for your policy. Contents coverage is optional but recommended."),
+    ("I am in flood zone X. Do I still need flood for Citizens?",
+     "Yes. By January 1, 2027, the requirement applies to every Citizens personal residential policy no matter the flood zone. The good news is that flood in zone X is often one of the least expensive coverages you can buy."),
+    ("What does flood insurance cost to meet the Citizens rule?",
+     "It depends on the home's elevation, distance to water, rebuilding cost and zone. In our experience many zone X homes in Palm Beach County price in the hundreds of dollars a year, while high-risk zone homes can cost much more. That is an estimate, not a quote; send us the address and we will price NFIP and private flood side by side."),
 ]
-page("/blog/citizens-flood-insurance-requirement", "Citizens Flood Insurance Requirement 2027: Deadlines",
-     "Citizens now requires flood coverage. Deadlines by home value, the January 1, 2027 final phase and your options. Call 561-777-0777.",
+page("/blog/citizens-flood-insurance-requirement", "Citizens Flood Insurance Requirement: Jan 1, 2027 Deadline",
+     "Every Citizens home policy needs flood by January 1, 2027. Deadlines, how much coverage, the 30-day wait and what to do now. Call 561-777-0777.",
      "The Citizens Flood Insurance Requirement, Explained",
      "Every Citizens personal residential policy must carry flood coverage by January 1, 2027. Here's what that means for you.",
      f"""
@@ -1208,14 +1251,35 @@ page("/blog/citizens-flood-insurance-requirement", "Citizens Flood Insurance Req
 <tr><th>Replacement cost $400,000+</th><td>January 1, 2026</td></tr>
 <tr><th>All personal residential policies</th><td>January 1, 2027</td></tr>
 </table>
+<h2>The final phase: January 1, 2027</h2>
+<p>This is the phase that reaches most Citizens customers. Starting with policies that renew on or after January 1, 2027, every Citizens personal residential policy needs flood coverage, whatever the home's value and whatever its flood zone. That includes homes in zone X that no lender ever asked to carry flood. The requirement is checked at renewal, so your deadline is your first renewal date on or after January 1, 2027, not January 1 itself.</p>
 <h2>What to do now</h2>
+<ol>
+<li><strong>Find your renewal date</strong> on your Citizens declarations page or renewal notice.</li>
+<li><strong>Count back at least 30 days.</strong> NFIP flood policies usually take 30 days to start. Private flood waiting periods vary and are sometimes shorter.</li>
+<li><strong>Get NFIP and private flood quotes side by side.</strong> Private flood can be cheaper or offer higher limits, especially for elevated or newer homes.</li>
+<li><strong>Send the flood declarations page to your agent</strong> so proof of flood is on file before the Citizens renewal.</li>
+<li><strong>Check whether leaving Citizens is cheaper.</strong> A private homeowners policy plus flood can beat Citizens plus flood. See <a href="/blog/leaving-citizens-insurance-florida">leaving Citizens insurance</a>.</li>
+</ol>
+<h2>Timeline for a renewal in early 2027</h2>
+<table class="facts">
+<tr><th>Citizens renews January 15, 2027</th><td>Buy NFIP flood by about December 16, 2026 (or ask about a private policy with a shorter wait)</td></tr>
+<tr><th>Citizens renews February 1, 2027</th><td>Buy flood by about January 1, 2027</td></tr>
+<tr><th>Citizens renews March 1, 2027</th><td>Buy flood by about January 29, 2027</td></tr>
+</table>
+<p class="note">Dates are 30 days before renewal, the usual NFIP waiting period. Leave extra time for the quote and payment.</p>
+<h2>Who the requirement covers</h2>
 <ul class="checks">
-<li>Check your renewal date. The requirement applies at your first renewal after the deadline.</li>
-<li>Get a flood quote early. NFIP policies usually take 30 days to start.</li>
-<li>Compare NFIP and private flood. Private flood can be cheaper or offer higher limits.</li>
-<li>Ask us to compare Citizens plus flood against private homeowners carriers.</li>
+<li><strong>Covered:</strong> Citizens personal residential policies, for example homeowners and dwelling (rental home) policies, on the phase-in schedule above. Condo unit owners should check their renewal notice, which states whether flood is required.</li>
+<li><strong>Not this rule:</strong> commercial residential policies, such as a condo association's master policy, have their own rules.</li>
+<li><strong>Proof:</strong> NFIP or a private flood policy both count, as long as it meets Citizens' standards. We confirm a private flood policy qualifies before you buy it.</li>
 </ul>
-<p>Related: <a href="/flood-insurance">flood insurance in West Palm Beach</a> and the <a href="/blog/flood-insurance-west-palm-beach-guide">2026 flood insurance guide</a>.</p>
+<p>Your renewal notice from Citizens states whether flood is required on your policy. If you are not sure, send it to us and we will read it for you.</p>
+<h2>What happens if you skip it</h2>
+<p>Citizens can decline to renew a policy that is required to carry flood and does not. That can leave you scrambling for homeowners coverage in a hard market, and a lender that requires continuous insurance can force-place a far more expensive policy. Buying flood early is cheaper than any of those outcomes.</p>
+<h2>Flood coverage for Citizens customers across Palm Beach County</h2>
+<p>We quote NFIP and private flood for Citizens customers in West Palm Beach, <a href="/insurance-agency/boynton-beach">Boynton Beach</a>, <a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a>, <a href="/insurance-agency/palm-springs">Palm Springs</a>, <a href="/insurance-agency/greenacres">Greenacres</a>, <a href="/insurance-agency/riviera-beach">Riviera Beach</a>, <a href="/insurance-agency/boca-raton">Boca Raton</a> and <a href="/insurance-agency/delray-beach">Delray Beach</a>, and across <a href="/florida-insurance">Florida</a>. Floridian Policy Pros, {ADDRESS}. Call {PHONE}. Hablamos espa&ntilde;ol: <a href="/es/salir-de-citizens">salir de Citizens</a>.</p>
+<p>Related: <a href="/flood-insurance">flood insurance in West Palm Beach</a>, <a href="/blog/florida-flood-zones">Florida flood zones explained</a> and the <a href="/blog/flood-insurance-west-palm-beach-guide">2026 flood insurance guide</a>.</p>
 <p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Source: Florida Statutes section 627.351(6) and Citizens Property Insurance Corporation flood requirement notices. Confirm your own deadline with your agent.</p>
 """, faqs=CIT_FAQ, form="guide-citizens-flood", form_default="Citizens review", kicker="Insurance guide", article="2026-11-25",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/citizens-flood-insurance-requirement", "Citizens flood requirement")], sitemap_priority="0.8")
