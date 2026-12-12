@@ -9,7 +9,7 @@
 
    Environment (Cloudflare Pages > floridianpolicypros > Settings > Variables):
      RESEND_API_KEY  secret, Resend API key for a verified floridianpolicypros.com sender
-     ALERT_TO        optional, defaults to carlos@floridianpolicypros.com
+     ALERT_TO        optional, defaults to floridianpolicypros@gmail.com
      ALERT_SMS_TO    optional, email address that forwards to a phone as a text
      FROM_ADDRESS    optional, defaults to "Floridian Policy Pros <leads@floridianpolicypros.com>"
 
@@ -63,7 +63,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     `Received: ${lead.at}`;
 
   const results = await Promise.allSettled([
-    sendEmail(env, env.ALERT_TO || "carlos@floridianpolicypros.com", subject, text, lead.email || undefined),
+    sendEmail(env, env.ALERT_TO || "floridianpolicypros@gmail.com", subject, text, lead.email || undefined),
     env.ALERT_SMS_TO ? sendEmail(env, String(env.ALERT_SMS_TO).trim(), subject.slice(0, 150), text.slice(0, 900)) : Promise.resolve(false),
     env.LEADS ? env.LEADS.put(`lead:${Date.now()}:${digits}`, JSON.stringify(lead), { expirationTtl: 60 * 60 * 24 * 365 }).then(() => true) : Promise.resolve(false),
   ]);
