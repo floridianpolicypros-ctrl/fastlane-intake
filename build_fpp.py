@@ -2300,8 +2300,23 @@ page("/florida-insurance", "Florida Home, Flood & Auto Insurance Agency | Statew
 <li>We compare 30+ A-rated carriers and send you the options side by side.</li>
 <li>You choose. We bind the policy and send your documents by email.</li>
 </ol>
+<h2>Florida insurance rules every homeowner should know</h2>
+<table class="facts">
+<tr><th>Roof age (s. 627.7011)</th><td>Insurers cannot refuse to write or renew a home only because its roof is under 15 years old, and must accept an inspection showing 5+ years of useful life on older roofs. <a href="/blog/roof-age-home-insurance-florida">Roof age guide</a></td></tr>
+<tr><th>Hurricane deductible (s. 627.701)</th><td>Usually 2%, 5% or 10% of dwelling coverage, applied once per calendar year. <a href="/blog/hurricane-deductible-florida">Examples</a></td></tr>
+<tr><th>Claim deadlines (s. 627.70132)</th><td>New or reopened property claims must generally be reported within 1 year of the loss, supplemental claims within 18 months.</td></tr>
+<tr><th>Wind mitigation credits (s. 627.0629)</th><td>Insurers must offer discounts for proven wind-resistant features such as roof straps and opening protection. <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation guide</a></td></tr>
+<tr><th>Citizens 20% rule</th><td>A home is not eligible for Citizens if a private carrier offers comparable coverage within 20% of the Citizens price. <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a></td></tr>
+<tr><th>Citizens flood requirement</th><td>Every Citizens personal residential policy needs flood coverage at renewals from January 1, 2027. <a href="/blog/citizens-flood-insurance-requirement">Deadlines</a></td></tr>
+<tr><th>Auto minimums</th><td>$10,000 PIP and $10,000 property damage liability. <a href="/auto-insurance">What we recommend instead</a></td></tr>
+</table>
+<p class="note">Summaries only; statutes and carrier rules have details and exceptions.</p>
+<h2>Why the same home gets different prices across Florida</h2>
+<p>Florida carriers price homes by distance to the coast, wind zone, roof age and shape, building code era and local claim history. A newer concrete-block home built under the 2002 Florida Building Code inland in Orange County can cost a fraction of an older shingle-roof home near the coast in Miami-Dade or Broward. Carriers also open and close to new business by county, so the right carrier in Tampa may not be writing in Palm Beach this month. Shopping 30+ carriers is how we find who is competitive for your exact address.</p>
+<h2>Business insurance anywhere in Florida</h2>
+<p>We quote commercial coverage statewide, with industry guides for <a href="/business-insurance/contractors">contractors</a>, <a href="/business-insurance/restaurants">restaurants</a>, <a href="/business-insurance/retail-stores">retail stores</a>, <a href="/business-insurance/warehouses">warehouses</a> and <a href="/business-insurance/offices">offices</a>. Florida construction businesses with even one employee generally need workers' compensation, and most commercial property policies exclude flood.</p>
 <h2>Our office</h2>
-<p>Our office is at {ADDRESS}. {HOURS}. Clients outside Palm Beach County are served by phone, text, email and online. Se habla español.</p>
+<p>Our office is at {ADDRESS}. {HOURS}. Clients outside Palm Beach County are served by phone, text, email and online. Se habla español: <a href="/seguro-en-espanol">seguros en español</a>. For storm season planning, see our <a href="/blog/hurricane-insurance-west-palm-beach">hurricane insurance guide</a>.</p>
 """,
      faqs=[
         ("Can a West Palm Beach agency insure my home in another Florida city?",
