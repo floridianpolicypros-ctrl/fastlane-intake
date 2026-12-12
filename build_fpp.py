@@ -14,9 +14,11 @@ PHONE = "561-777-0777"
 TEL = "tel:+15617770777"
 QUOTE_URL = "https://quote.floridianpolicypros.com/"
 LOGIN_URL = "https://customerservice.agentinsure.com/EzlynxCustomerService/floridianpolicypros/Account/LogIn"
-EMAIL = "carlos@floridianpolicypros.com"
+EMAIL = "floridianpolicypros@gmail.com"
 ADDRESS = "800 S Congress Ave, Suite B, West Palm Beach, FL 33406"
-LEGAL_NAME = "Sevilla Insurance Agency DBA Floridian Policy Pros"
+LEGAL_NAME = "Floridian Policy Pros"
+NAP_PHONE = "(561) 777-0777"
+OFFICE_STEM = "west-palm-beach-insurance-agency-consultation-room-floridian-policy-pros"
 LICENSE = "Florida agency license L110695"
 HOURS = "Open 7 days, 9 AM to 5 PM"
 
@@ -25,13 +27,23 @@ ORG = {
     "@type": ["InsuranceAgency", "LocalBusiness"],
     "@id": ORG_ID,
     "name": "Floridian Policy Pros",
-    "legalName": "Sevilla Insurance Agency",
+    "legalName": "Floridian Policy Pros",
     "alternateName": LEGAL_NAME,
     "slogan": "Shining light on all your insurance needs.",
     "description": "Independent insurance agency in West Palm Beach, Florida. We shop 30+ A-rated carriers for homeowners, flood, auto and business insurance across Palm Beach County. Se habla español.",
     "url": SITE + "/",
     "logo": SITE + "/img/logo.png",
-    "image": SITE + "/img/og.jpg",
+    "image": [SITE + "/img/og.jpg",
+              SITE + "/img/" + OFFICE_STEM + "-1600w.jpg"],
+    "photo": {"@type": "ImageObject", "@id": SITE + "/#office-photo",
+              "contentUrl": SITE + "/img/" + OFFICE_STEM + "-1600w.jpg",
+              "url": SITE + "/img/" + OFFICE_STEM + "-1600w.webp",
+              "encodingFormat": "image/jpeg", "width": 1600, "height": 1066,
+              "name": "Floridian Policy Pros consultation room, West Palm Beach, FL",
+              "caption": "Client consultation room at Floridian Policy Pros, 800 S Congress Ave, Suite B, West Palm Beach, FL 33406",
+              "description": "Independent insurance agency office in West Palm Beach serving Palm Beach County with homeowners, flood, auto and business insurance.",
+              "representativeOfPage": False, "creditText": "Floridian Policy Pros",
+              "creator": {"@id": ORG_ID}, "license": SITE + "/privacy"},
     "telephone": "+1-561-777-0777",
     "email": EMAIL,
     "foundingDate": "2020",
@@ -119,6 +131,7 @@ a.card:hover{border-color:var(--sky);box-shadow:0 4px 14px rgba(13,36,88,.08)}
 .cta{background:var(--navy);color:#fff;border-radius:16px;padding:26px;margin:36px 0 10px}
 .cta h2{color:#fff;margin-top:0}.cta p{color:#d9e5f7}
 .note{font-size:13.5px;color:var(--muted)}
+main figure{margin:18px 0 6px;max-width:800px}main figure img{width:100%;height:auto;border-radius:14px;display:block}main figcaption{margin-top:8px;font-size:15px;color:var(--muted)}
 ul.checks{padding-left:20px}ul.checks li{margin:5px 0}
 footer.site{background:#0a1b44;color:#c9d6ee;font-size:14.5px;margin-top:30px}
 footer.site .in{max-width:1080px;margin:0 auto;padding:30px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
@@ -134,8 +147,18 @@ section.lead{border:1px solid var(--line);border-radius:16px;padding:22px;backgr
 .lead .consent input{width:auto;margin-top:3px}.lead button{font:inherit;font-weight:800;background:var(--gold);color:#1a1400;border:0;border-radius:10px;padding:14px 20px;cursor:pointer;font-size:16px}
 .lead .hp{position:absolute;left:-9999px}.lead .msg{grid-column:1/-1;font-weight:700;margin:0}
 @media(min-width:900px){.callfab{display:none}}
-@media(max-width:700px){nav.main{width:100%;overflow-x:auto;flex-wrap:nowrap}nav.main a{white-space:nowrap}.brand img{height:48px}.bar,nav.main a,.kicker,.trust,.card p,.facts,.note,footer.site,footer.site h4,.legal,.lead .consent{font-size:16px}}
+@media(max-width:700px){nav.main{width:100%;overflow-x:auto;flex-wrap:nowrap}nav.main a{white-space:nowrap}.brand img{height:48px}.bar,nav.main a,.kicker,.trust,.card p,.facts,.note,main figcaption,footer.site,footer.site h4,.legal,.lead .consent{font-size:16px}}
 """
+
+# Consultation room at 800 S Congress Ave, Suite B. Alt and caption use the official NAP.
+OFFICE_FIGURE = f"""<figure>
+<picture>
+<source type="image/webp" srcset="/img/{OFFICE_STEM}-800w.webp 800w, /img/{OFFICE_STEM}-1200w.webp 1200w, /img/{OFFICE_STEM}-1600w.webp 1600w" sizes="(max-width:800px) 100vw, 800px">
+<source type="image/jpeg" srcset="/img/{OFFICE_STEM}-800w.jpg 800w, /img/{OFFICE_STEM}-1200w.jpg 1200w, /img/{OFFICE_STEM}-1600w.jpg 1600w" sizes="(max-width:800px) 100vw, 800px">
+<img src="/img/{OFFICE_STEM}-1200w.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="Client consultation room at Floridian Policy Pros insurance agency, {ADDRESS}, {NAP_PHONE}, where agents review home, flood, auto and business insurance quotes for Palm Beach County residents">
+</picture>
+<figcaption>Meet with a Floridian Policy Pros agent in person at {ADDRESS} or call {NAP_PHONE}.</figcaption>
+</figure>"""
 
 
 def esc(s):
@@ -190,13 +213,16 @@ def lead_form(source, lang="en", default="Homeowners"):
 
 def page(path, title, desc, h1, lead, body, faqs=None, kicker="Floridian Policy Pros", crumbs=None,
          lang="en", extra_schema=None, article=None, hero_buttons=True, sitemap_priority="0.8",
-         form=None, form_default="Homeowners"):
+         form=None, form_default="Homeowners", primary_image=False):
     url = SITE + (path if path != "/" else "/")
+    webpage = {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+               "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID},
+               "inLanguage": "es-US" if lang == "es" else "en-US", "dateModified": TODAY}
+    if primary_image:
+        webpage["primaryImageOfPage"] = {"@id": SITE + "/#office-photo"}
     graph = [ORG, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Floridian Policy Pros",
                    "publisher": {"@id": ORG_ID}, "inLanguage": ["en-US", "es-US"]},
-             {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
-              "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": ORG_ID},
-              "inLanguage": "es-US" if lang == "es" else "en-US", "dateModified": TODAY}]
+             webpage]
     if crumbs:
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (p, n) in enumerate(crumbs)]})
@@ -894,6 +920,7 @@ page("/about", "About Floridian Policy Pros | West Palm Beach Agency",
 <p class="answer"><strong>In short:</strong> Floridian Policy Pros is an independent insurance agency founded in 2020 and owned by licensed Florida agent Carlos Sevilla. The office is at {ADDRESS}. We shop 30+ A-rated carriers for home, flood, auto and business insurance and serve clients in English and Spanish.</p>
 <h2>Our story</h2>
 <p>Floridian Policy Pros was built for Florida homeowners and drivers who were tired of 800 numbers and surprise renewals. Our motto is simple: shining light on all your insurance needs. That means plain-English explanations, side-by-side quotes and a local agent who picks up the phone.</p>
+{OFFICE_FIGURE}
 <h2>Licensing</h2>
 <table class="facts">
 <tr><th>Agency license</th><td>Florida Department of Financial Services agency license L110695</td></tr>
@@ -903,7 +930,7 @@ page("/about", "About Floridian Policy Pros | West Palm Beach Agency",
 <tr><th>Languages</th><td>English and Spanish</td></tr>
 </table>
 <p class="note">You can verify any Florida insurance license on the Florida Department of Financial Services licensee search.</p>
-""", kicker="About us", crumbs=[("/", "Home"), ("/about", "About")], sitemap_priority="0.7")
+""", kicker="About us", crumbs=[("/", "Home"), ("/about", "About")], sitemap_priority="0.7", primary_image=True)
 
 # ---------------------------------------------------------------- Contact (old WordPress URL)
 page("/contact-us", "Contact Us | Floridian Policy Pros, West Palm Beach",
@@ -921,7 +948,9 @@ page("/contact-us", "Contact Us | Floridian Policy Pros, West Palm Beach",
 <tr><th>Online quote</th><td><a href="{QUOTE_URL}" rel="noopener">Instant online quote</a></td></tr>
 <tr><th>Current clients</th><td><a href="{LOGIN_URL}" rel="noopener">Client login</a>: policies, ID cards, changes, certificates and payments</td></tr>
 </table>
-""", form="contact", form_default="Homeowners", kicker="Contact", crumbs=[("/", "Home"), ("/contact-us", "Contact")], sitemap_priority="0.7")
+<h2>Visit our office</h2>
+{OFFICE_FIGURE}
+""", form="contact", form_default="Homeowners", kicker="Contact", crumbs=[("/", "Home"), ("/contact-us", "Contact")], sitemap_priority="0.7", primary_image=True)
 
 # ---------------------------------------------------------------- FAQ hub
 ALL_FAQ = HOME_FAQ[1:] + HO_FAQ[:4] + FLOOD_FAQ[:4] + AUTO_FAQ[:2] + BIZ_FAQ[:1]
