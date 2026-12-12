@@ -11,6 +11,7 @@
 const TYPES = ["Active Warrant Check", "Jail Booking Alert", "No-Bond Watch"];
 const COUNTIES = ["Palm Beach County", "Martin County", "St. Lucie County", "Broward County", "Miami-Dade County", "Other Florida County"];
 const RELS = ["Self", "Family", "Friend"];
+const CHARGES = ["Traffic / Minor Non-Violent", "DUI", "Domestic Violence / Violent", "Felony / VOP", "Unsure"];
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -20,31 +21,51 @@ export async function onRequestPost(context) {
     watchType: clean(b.watchType, 40), firstName: clean(b.firstName, 60), middleName: clean(b.middleName, 60),
     lastName: clean(b.lastName, 60), dob: clean(b.dob, 12), county: clean(b.county, 40),
     caseNumber: clean(b.caseNumber, 60), requesterName: clean(b.requesterName, 120),
-    relationship: clean(b.relationship, 20), phone: clean(b.phone, 30), email: clean(b.email, 160).toLowerCase()
+    relationship: clean(b.relationship, 20), warrantDate: clean(b.warrantDate, 12),
+    chargeCategory: clean(b.chargeCategory, 40), phone: clean(b.phone, 30), email: clean(b.email, 160).toLowerCase()
   };
   const missing = ["firstName","lastName","dob","requesterName","phone","email"].filter(k => !f[k]);
   if (!TYPES.includes(f.watchType)) missing.push("watchType");
   if (!COUNTIES.includes(f.county)) missing.push("county");
   if (!RELS.includes(f.relationship)) missing.push("relationship");
+  // Older pages sent no charge category; treat a blank one as Unsure.
+  if (!f.chargeCategory) f.chargeCategory = "Unsure";
+  if (!CHARGES.includes(f.chargeCategory)) missing.push("chargeCategory");
+  if (f.warrantDate && !/^\d{4}-\d{2}-\d{2}$/.test(f.warrantDate)) missing.push("warrantDate");
   if (missing.length) return j({ ok: false, error: "Missing: " + missing.join(", ") }, 400);
   if (b.consent !== true) return j({ ok: false, error: "Consent is required." }, 400);
 
   const full = [f.firstName, f.middleName, f.lastName].filter(Boolean).join(" ");
   const subject = "[BBRC Watch] " + f.watchType + " - " + full + " - " + f.county;
+  const ts = stamp(Date.now()) + " ET";
+  const phone = tel(f.phone) || f.phone;
+  /* One "Key: Value" per line. The first block uses the key names the
+     office Gmail listener parses; the second keeps the original keys so
+     anything built on them keeps working. */
   const text = [
     "Watch Type: " + f.watchType,
+    "Subject Name: " + full,
+    "DOB: " + f.dob,
+    "County: " + f.county,
+    "Approx Warrant Date: " + (f.warrantDate || ""),
+    "Charge Category: " + f.chargeCategory,
+    "Case Number: " + (f.caseNumber || ""),
+    "Requester Name: " + f.requesterName,
+    "Requester Phone: " + phone,
+    "Requester Email: " + f.email,
+    "Disclaimer Accepted: Yes",
+    "Submitted Timestamp ET: " + ts,
+    "",
     "Subject First Name: " + f.firstName,
     "Subject Middle Name: " + (f.middleName || ""),
     "Subject Last Name: " + f.lastName,
     "Date of Birth: " + f.dob,
-    "County: " + f.county,
     "Case or Booking Number: " + (f.caseNumber || ""),
-    "Requester Name: " + f.requesterName,
     "Relationship: " + f.relationship,
     "Mobile Phone: " + (tel(f.phone) || f.phone),
     "Email: " + f.email,
     "Required Opt-In: Yes",
-    "Submitted Timestamp: " + stamp(Date.now()) + " ET"
+    "Submitted Timestamp: " + ts
   ].join("\n");
 
   const sent = await email(env, subject, text, f.email);
