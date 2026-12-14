@@ -1,6 +1,7 @@
 import { BBRC } from "../../../bbrc-release-alerts/src/config.js";
 import { formatUsd } from "./money.js";
 import { RATE_COPY } from "./money.js";
+import { zelleConfig } from "./zelle.js";
 
 /** Human search page only. Nothing in this flow fetches the Clerk. */
 export const ECASEVIEW_SEARCH_URL = "https://appsgp.mypalmbeachclerk.com/eCaseView/Search";
@@ -58,21 +59,20 @@ export function paymentApprovedText() {
 }
 
 export function zelleInstructions(env, app) {
-  const recipient = (env && env.ZELLE_RECIPIENT) || "";
-  const recipientName = (env && env.ZELLE_NAME) || "";
+  const cfg = zelleConfig(env);
   const memo = `${app.full_name} ${app.zelle_code}`.trim();
   return {
-    configured: !!(recipient && recipientName),
-    recipient: recipient || null,
-    recipientName: recipientName || null,
+    configured: !!(cfg.recipient && cfg.name),
+    recipient: cfg.recipient,
+    recipientDisplay: cfg.recipientDisplay,
+    recipientName: cfg.name,
+    bank: cfg.bank,
     amountCents: app.premium_cents,
     amountLabel: formatUsd(app.premium_cents),
     memo,
     code: app.zelle_code,
     rateCopy: RATE_COPY,
-    note: recipient && recipientName
-      ? `Send exactly ${formatUsd(app.premium_cents)} with Zelle to ${recipientName} (${recipient}). Put this in the memo: ${memo}`
-      : `The Zelle account is not on file yet. Your reference is ${app.zelle_code}. Call (561) 833-4388 before you send money. Do not send a payment to a number that is not on this screen.`,
+    note: `Send exactly ${formatUsd(app.premium_cents)} with Zelle to ${cfg.name} at ${cfg.recipientDisplay} (${cfg.bank}). Put this in the memo: ${memo}`,
   };
 }
 

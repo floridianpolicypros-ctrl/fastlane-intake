@@ -9,6 +9,7 @@ import {
   saveVehicle, setBond, startApplication, warrantView,
 } from "./service.js";
 import { verifyFileToken } from "./tokens.js";
+import { zelleConfig } from "./zelle.js";
 
 const SECURITY = {
   "cache-control": "no-store",
@@ -78,7 +79,7 @@ export async function handleSelfPost(request, env, repo, fetchFn = fetch) {
       enabled: flowEnabled(env),
       live: liveApproved(env),
       testMode: flowEnabled(env) && !liveApproved(env),
-      zelleConfigured: !!(env.ZELLE_RECIPIENT && env.ZELLE_NAME),
+      zelleConfigured: !!(zelleConfig(env).recipient && zelleConfig(env).name),
       mapsConfigured: !!env.JAIL_MAPS_URL,
       photoConfigured: !!env.JAIL_PHOTO_URL,
     });

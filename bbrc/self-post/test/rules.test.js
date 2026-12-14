@@ -8,7 +8,9 @@ import { quotePremium, RATE_COPY, SAMPLE_BOND_CENTS, SAMPLE_PREMIUM_CENTS, dolla
 import { checkoutPayload, findReceipt } from "../lib/clover.js";
 import { assertAllowedOutbound } from "../lib/safe-http.js";
 import { flowEnabled, liveApproved, canSendSms, canChargeClover } from "../lib/flags.js";
-import { parsePncZelleAlert, matchZellePayment } from "../lib/zelle.js";
+import { parsePncZelleAlert, parseChaseZelleAlert, parseZelleAlert, matchZellePayment, zelleConfig, ZELLE_DEFAULTS } from "../lib/zelle.js";
+import { displayPhone, agentPhone, agentById } from "../lib/roster.js";
+import { zelleInstructions } from "../lib/messages.js";
 import { parseSmsReply, assertSingleRecipient } from "../lib/sms.js";
 import { LOUIS_STARTS, LOUIS_WINDOW, upcomingSlots, bookFromOffer, isDayBefore, formatStart } from "../lib/booking.js";
 import { confirmationText, DIRECTIONS } from "../lib/messages.js";
@@ -116,6 +118,96 @@ test("PNC Zelle alert matches amount plus name or reference code", () => {
   assert.equal(matchZellePayment(ambiguous, twins).result, "AMBIGUOUS");
 });
 
+test("Chase Zelle alert matches amount plus sender name or reference code", () => {
+  const waiting = [
+    { id: "a", full_name: "Jane Defendant", premium_cents: 20000, payment_status: "zelle_waiting", zelle_code: "BBRC-AAAAAAAA" },
+    { id: "b", full_name: "John Other", premium_cents: 20000, payment_status: "zelle_waiting", zelle_code: "BBRC-BBBBBBBB" },
+  ];
+  const received = {
+    from: "Chase <no.reply.alerts@chase.com>",
+    subject: "You received money with Zelle",
+    text: "Jane Defendant sent you $200.00\nMemo: BBRC-AAAAAAAA\nThe money was deposited to your Chase account.",
+  };
+  const alert = parseChaseZelleAlert(received);
+  assert.equal(alert.ok, true);
+  assert.equal(alert.bank, "chase");
+  assert.equal(alert.amountCents, 20000);
+  assert.equal(alert.senderName, "Jane Defendant");
+  assert.equal(matchZellePayment(alert, waiting).applicationId, "a");
+
+  const subjectOnly = parseChaseZelleAlert({
+    from: "no.reply.alerts@chase.com",
+    subject: "Jane Defendant sent you $200.00",
+    text: "You received money with Zelle.\nMessage: BBRC-AAAAAAAA",
+  });
+  assert.equal(subjectOnly.ok, true);
+  assert.equal(matchZellePayment(subjectOnly, waiting).applicationId, "a");
+
+  const byName = parseChaseZelleAlert({
+    from: "Chase <no.reply.alerts@chase.com>",
+    subject: "You received money with Zelle",
+    text: "Jane Defendant sent you $200.00",
+  });
+  assert.equal(matchZellePayment(byName, waiting).applicationId, "a");
+
+  assert.equal(parseChaseZelleAlert({
+    from: "alerts@pnc.com",
+    subject: "You received money with Zelle",
+    text: "Jane Defendant sent you $200.00",
+  }).reason, "not_chase");
+
+  assert.equal(parseZelleAlert(received, {}).bank, "chase");
+  assert.equal(parseZelleAlert({
+    from: "PNC Bank <alerts@pnc.com>",
+    subject: "You received money with Zelle",
+    text: "Jane Defendant sent you $200.00",
+  }, { ZELLE_BANK: "PNC" }).bank, "pnc");
+  assert.equal(parseZelleAlert(received, { ZELLE_BANK: "PNC" }).ok, false);
+});
+
+test("Zelle instructions show the Chase account, and the live switches stay off", () => {
+  const cfg = zelleConfig({});
+  assert.equal(cfg.recipient, ZELLE_DEFAULTS.recipient);
+  assert.equal(cfg.recipientDisplay, "561-531-8622");
+  assert.equal(cfg.name, "BBRC (Bail Bond Release Center)");
+  assert.equal(cfg.bank, "Chase");
+  const note = zelleInstructions({}, { full_name: "Jane Defendant", zelle_code: "BBRC-AAAAAAAA", premium_cents: 20000 });
+  assert.match(note.note, /561-531-8622/);
+  assert.match(note.note, /BBRC \(Bail Bond Release Center\)/);
+  assert.match(note.note, /\(Chase\)/);
+  assert.match(note.note, /\$200\.00/);
+  assert.match(note.note, /Jane Defendant BBRC-AAAAAAAA/);
+  const toml = readFileSync(join(root, "wrangler.toml"), "utf8");
+  assert.match(toml, /SELF_POST_ENABLED = "0"/);
+  assert.match(toml, /SELF_POST_LIVE = "0"/);
+  assert.match(toml, /SELF_POST_CARLOS_APPROVED = "0"/);
+  assert.match(toml, /ZELLE_RECIPIENT = "5615318622"/);
+  assert.match(toml, /ZELLE_BANK = "Chase"/);
+  assert.match(toml, /LOUIS_PHONE = "\+17864126047"/);
+  assert.match(toml, /MARISA_PHONE = "\+15614461272"/);
+  assert.match(toml, /SILVIA_PHONE = "\+15613072578"/);
+  assert.equal(displayPhone("+17864126047"), "786-412-6047");
+  assert.equal(displayPhone(agentPhone(agentById("marisa"), {})), "561-446-1272");
+  assert.equal(displayPhone(agentPhone(agentById("silvia"), {})), "561-307-2578");
+  assert.equal(agentById("maurice").name, "Maurice");
+  assert.equal(agentById("silvia").name, "Silvia");
+  const badName = /Morris|Maurise|Moris|Mauricio|Morrice|Sylvia/i;
+  const names = [];
+  const walkNames = (dir) => {
+    for (const name of readdirSync(dir)) {
+      if (name === "node_modules" || name === "test") continue;
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) walkNames(p);
+      else if (/\.(js|html|toml|sql|md)$/.test(name)) names.push(p);
+    }
+  };
+  walkNames(root);
+  for (const page of ["../self-post.html", "../self-post-agent.html", "../self-surrender-palm-beach-county.html"]) {
+    names.push(join(root, page));
+  }
+  for (const file of names) assert.doesNotMatch(readFileSync(file, "utf8"), badName, file);
+});
+
 test("SMS replies: slot number, arrival, STOP, HELP", () => {
   assert.deepEqual(parseSmsReply("2"), { type: "slot", number: 2 });
   assert.deepEqual(parseSmsReply("option 3"), { type: "slot", number: 3 });
@@ -139,13 +231,34 @@ test("Louis window and booking numbers", () => {
   assert.ok(sunday.every((s) => s.agentId === "louis"));
   const withMaurice = upcomingSlots({
     now: new Date("2026-12-16T15:00:00Z"),
+    env: { MAURICE_PHONE: "+15555550199" },
     extraSlots: [
       { agentId: "maurice", agentName: "Maurice", weekday: 3, startMinute: 600, confirmed: false },
       { agentId: "maurice", agentName: "Maurice", weekday: 3, startMinute: 15 * 60, confirmed: true },
     ],
   });
-  assert.ok(withMaurice.some((s) => s.agentId === "maurice" && s.startMinute === 900));
+  assert.ok(withMaurice.some((s) => s.agentId === "maurice" && s.agentName === "Maurice" && s.startMinute === 900));
   assert.equal(withMaurice.some((s) => s.startMinute === 600), false);
+  const mauriceNoPhone = upcomingSlots({
+    now: new Date("2026-12-16T15:00:00Z"),
+    env: { MAURICE_TIMES: "3@15:00" },
+    extraSlots: [{ agentId: "maurice", weekday: 3, startMinute: 900, confirmed: true }],
+  });
+  assert.equal(mauriceNoPhone.some((s) => s.agentId === "maurice"), false);
+  const defaults = upcomingSlots({ now: new Date("2026-12-16T15:00:00Z") });
+  assert.equal(defaults.some((s) => s.agentId === "silvia"), false);
+  assert.equal(defaults.some((s) => s.agentId === "marisa"), false);
+  assert.ok(defaults.some((s) => s.agentId === "louis"));
+  const silvia = upcomingSlots({
+    now: new Date("2026-12-16T15:00:00Z"),
+    env: { SILVIA_TIMES: "3@15:00" },
+  });
+  assert.ok(silvia.some((s) => s.agentId === "silvia" && s.agentName === "Silvia" && s.startMinute === 900));
+  const marisaNoTime = upcomingSlots({
+    now: new Date("2026-12-16T15:00:00Z"),
+    env: { MARISA_PHONE: "+15614461272" },
+  });
+  assert.equal(marisaNoTime.some((s) => s.agentId === "marisa"), false);
   const picked = bookFromOffer(withMaurice, "2");
   assert.equal(picked.ok, true);
   assert.equal(picked.slot.number, 2);

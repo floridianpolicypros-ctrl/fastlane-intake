@@ -31,8 +31,6 @@ const env = {
   INGEST_TOKEN: "preview-ingest-token",
   PUBLIC_ORIGIN: "http://127.0.0.1:8787",
   WARRANT_WAIT_MINUTES: "10",
-  ZELLE_NAME: "Bail Bond Release Center",
-  ZELLE_RECIPIENT: "not-a-real-account",
   JAIL_MAPS_URL: "https://maps.example/pin",
   JAIL_PHOTO_URL: "https://photos.example/door",
   CARLOS_CELL: "+15555550100",

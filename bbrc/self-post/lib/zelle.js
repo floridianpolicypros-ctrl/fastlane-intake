@@ -11,9 +11,52 @@ export function nameHits(defendant, blob) {
   return hay.includes(` ${t[0]} `) && hay.includes(` ${t[t.length - 1]} `);
 }
 
+/** Confirmed Chase Zelle account. Not a secret. Env vars override these. */
+export const ZELLE_DEFAULTS = {
+  recipient: "5615318622",
+  name: "BBRC (Bail Bond Release Center)",
+  bank: "Chase",
+};
+
+export function formatZelleRecipient(raw) {
+  const digits = String(raw || "").replace(/\D/g, "");
+  const ten = digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
+  if (ten.length === 10) return `${ten.slice(0, 3)}-${ten.slice(3, 6)}-${ten.slice(6)}`;
+  return String(raw || "");
+}
+
+export function zelleConfig(env = {}) {
+  const recipient = (env && env.ZELLE_RECIPIENT) || ZELLE_DEFAULTS.recipient;
+  const bank = (env && env.ZELLE_BANK) || ZELLE_DEFAULTS.bank;
+  return {
+    recipient,
+    recipientDisplay: formatZelleRecipient(recipient),
+    name: (env && env.ZELLE_NAME) || ZELLE_DEFAULTS.name,
+    bank,
+  };
+}
+
+function moneyFrom(blob) {
+  const money = String(blob).match(/\$\s*([0-9]{1,3}(?:,[0-9]{3})*|\d+)\.(\d{2})/);
+  if (!money) return null;
+  return Number(money[1].replace(/,/g, "")) * 100 + Number(money[2]);
+}
+
+function senderAndMemo(blob) {
+  const line = String(blob).split(/\r?\n/).map((row) => row.trim()).find((row) =>
+    /^[A-Za-z][A-Za-z.'’-]+(?:\s+[A-Za-z][A-Za-z.'’-]+)+\s+sent you\b/i.test(row)
+  ) || "";
+  const sender = line.match(/^([A-Za-z][A-Za-z.'’-]+(?:\s+[A-Za-z][A-Za-z.'’-]+)+)\s+sent you\b/i);
+  const memoMatch = String(blob).match(/(?:memo|message|note)\s*[:\-]\s*(.+)/i);
+  return {
+    senderName: sender ? sender[1].trim() : "",
+    memo: memoMatch ? memoMatch[1].trim().split(/\r?\n/)[0].slice(0, 240) : "",
+  };
+}
+
 /**
  * PNC Zelle "sent you money" alert. Amount is required. Name and memo are matched later.
- * Returns { ok:false, reason } or { ok:true, amountCents, senderName, memo, fromPnc }.
+ * Returns { ok:false, reason } or { ok:true, amountCents, senderName, memo, bank, fromPnc }.
  */
 export function parsePncZelleAlert({ from = "", subject = "", text = "" }) {
   const blob = `${subject}\n${text}`;
@@ -24,18 +67,37 @@ export function parsePncZelleAlert({ from = "", subject = "", text = "" }) {
   const sentYou = /sent you/.test(lower);
   if (!isZelle || !sentYou) return { ok: false, reason: "not_zelle_alert" };
   if (!fromPnc) return { ok: false, reason: "not_pnc" };
-  const money = blob.match(/\$\s*([0-9]{1,3}(?:,[0-9]{3})*|\d+)\.(\d{2})/);
-  if (!money) return { ok: false, reason: "no_amount" };
-  const amountCents = Number(money[1].replace(/,/g, "")) * 100 + Number(money[2]);
-  const sender = blob.match(/([A-Z][A-Za-z.'’-]+(?:\s+[A-Z][A-Za-z.'’-]+)+)\s+sent you/i);
-  const memoMatch = blob.match(/(?:memo|message|note)\s*[:\-]\s*(.+)/i);
-  return {
-    ok: true,
-    amountCents,
-    senderName: sender ? sender[1].trim() : "",
-    memo: memoMatch ? memoMatch[1].trim().split(/\r?\n/)[0].slice(0, 240) : "",
-    fromPnc: true,
-  };
+  const amountCents = moneyFrom(blob);
+  if (amountCents == null) return { ok: false, reason: "no_amount" };
+  return { ok: true, amountCents, ...senderAndMemo(blob), bank: "pnc", fromPnc: true };
+}
+
+/**
+ * Chase Zelle incoming alert. Typical sender no.reply.alerts@chase.com.
+ * Subjects: "You received money with Zelle" or "<Name> sent you $X".
+ */
+export function parseChaseZelleAlert({ from = "", subject = "", text = "" }) {
+  const blob = `${subject}\n${text}`;
+  const lower = blob.toLowerCase();
+  const fromL = String(from).toLowerCase();
+  const fromChase = fromL.includes("chase.com") || /\bchase\b/.test(fromL);
+  if (!fromChase) return { ok: false, reason: "not_chase" };
+  const isZelle = lower.includes("zelle");
+  const sentYouMoney = /sent you\s+\$/.test(lower) || (/sent you/.test(lower) && /\$\s*\d/.test(blob));
+  const youReceived = /you received/.test(lower) && isZelle;
+  if (!isZelle && !sentYouMoney && !youReceived) return { ok: false, reason: "not_zelle_alert" };
+  if (!sentYouMoney && !youReceived && !/sent you/.test(lower)) return { ok: false, reason: "not_zelle_alert" };
+  const amountCents = moneyFrom(blob);
+  if (amountCents == null) return { ok: false, reason: "no_amount" };
+  return { ok: true, amountCents, ...senderAndMemo(blob), bank: "chase" };
+}
+
+/** Uses ZELLE_BANK (default Chase). The other bank's parser stays available. */
+export function parseZelleAlert(mail, env) {
+  const bank = String(zelleConfig(env).bank).toLowerCase();
+  if (bank === "pnc") return parsePncZelleAlert(mail);
+  if (bank === "chase") return parseChaseZelleAlert(mail);
+  return { ok: false, reason: "unknown_bank" };
 }
 
 export function zelleCodeFor(applicationId) {

@@ -11,14 +11,14 @@ import {
   zelleInstructions, zelleReceivedText,
 } from "./messages.js";
 import { dollarsToCents, quotePremium, RATE_COPY } from "./money.js";
-import { phoneForAgent } from "./phones.js";
+import { emailForAgent, phoneForAgent } from "./phones.js";
 import { SlotTaken } from "./memory-repo.js";
 import { signFileToken } from "./tokens.js";
 import {
   CONSENT_TEXT, missingPieces, validateEmployment, validateIdentity, validateReferences,
   validateSocial, validateUpload, validateVehicle,
 } from "./validate.js";
-import { matchZellePayment, parsePncZelleAlert, zelleCodeFor } from "./zelle.js";
+import { matchZellePayment, parseZelleAlert, zelleCodeFor } from "./zelle.js";
 
 function fail(status, error, code) {
   return { ok: false, status, error, code };
@@ -74,7 +74,7 @@ async function fileLinks(env, uploads, now) {
 async function offerAndText(repo, env, id, now, fetchFn) {
   const taken = (await repo.listBookings()).map((b) => b.slot_key);
   const extra = await repo.listSlots();
-  const offer = upcomingSlots({ now, extraSlots: extra, takenKeys: taken });
+  const offer = upcomingSlots({ now, extraSlots: extra, takenKeys: taken, env });
   await repo.updateApplication(id, {
     offer_json: JSON.stringify(offer),
     status: "booking",
@@ -90,7 +90,7 @@ async function offerAndText(repo, env, id, now, fetchFn) {
     items.push({
       channel: "sms",
       to: carlos,
-      body: `No walkthrough times are open for ${app.full_name}. Add Maurice's confirmed times or call them.`,
+      body: `No walkthrough times are open for ${app.full_name}. An agent needs a phone and a confirmed time before a slot can be offered.`,
       applicationId: id,
       role: "carlos",
     });
@@ -105,7 +105,7 @@ async function sendPacket(repo, env, app, now, fetchFn) {
   const text = packetText(full, full.references, links);
   const subject = `Self-post packet — ${full.full_name} — ${full.receipt_no || "no receipt"}`;
   const emails = [{ role: "carlos", to: env.CARLOS_EMAIL || "bailbondreleasecenter@gmail.com" }];
-  const agentEmail = full.booked_agent_id === "louis" ? env.LOUIS_EMAIL : full.booked_agent_id === "maurice" ? env.MAURICE_EMAIL : "";
+  const agentEmail = emailForAgent(full.booked_agent_id, env);
   if (agentEmail) emails.push({ role: full.booked_agent_id, to: agentEmail });
   const seen = new Set();
   const items = [];
@@ -471,7 +471,7 @@ export async function beginZelle(repo, env, id, now = new Date()) {
 
 export async function ingestZelleMail(repo, env, mail, now = new Date(), fetchFn = fetch) {
   if (mail.gmailId && await repo.hasZelleGmailId(mail.gmailId)) return { ok: true, result: "DUPLICATE" };
-  const alert = parsePncZelleAlert(mail);
+  const alert = parseZelleAlert(mail, env);
   const waiting = await repo.listByPaymentStatus("zelle_waiting");
   const match = alert.ok ? matchZellePayment(alert, waiting) : { result: alert.reason, applicationId: null };
   const eventId = newId();
@@ -695,8 +695,10 @@ export async function purgeExpired(repo, env, bucket, now = new Date()) {
 }
 
 export async function addExtraSlot(repo, body) {
+  const { agentById } = await import("./roster.js");
   const agentId = String(body.agentId || "");
-  if (agentId !== "maurice") return fail(400, "Only Maurice's times are configured here. Louis's window is fixed.");
+  const agent = agentById(agentId);
+  if (!agent || agent.builtinTimes) return fail(400, "That agent's window is not edited here. Louis's window is fixed.");
   const weekday = Number(body.weekday);
   const startMinute = Number(body.startMinute);
   if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) return fail(400, "Weekday must be 0-6.");
@@ -705,7 +707,7 @@ export async function addExtraSlot(repo, body) {
   await repo.insertSlot({
     id: newId(),
     agentId,
-    agentName: "Maurice",
+    agentName: agent.name,
     weekday,
     startMinute,
     confirmed,

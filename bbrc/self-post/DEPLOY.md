@@ -59,8 +59,6 @@ npx wrangler secret put SELF_POST_SIGNING_SECRET
 npx wrangler secret put CLOVER_API_TOKEN
 npx wrangler secret put CLOVER_MERCHANT_ID
 npx wrangler secret put CLOVER_WEBHOOK_SECRET
-npx wrangler secret put ZELLE_RECIPIENT
-npx wrangler secret put ZELLE_NAME
 npx wrangler secret put LOUIS_PHONE
 npx wrangler secret put LOUIS_EMAIL
 npx wrangler secret put MAURICE_PHONE
@@ -93,7 +91,9 @@ POST https://www.24hourbailbondsnearme.com/api/self-post/ingest/zelle?token=INGE
 { "from": "...", "subject": "...", "text": "...", "gmailId": "optional" }
 ```
 
-Point the existing Gmail forwarder for `bailbondreleasecenter@gmail.com` at that URL for PNC Zelle mail. The hourly cron also polls Gmail for `newer_than:2d zelle "sent you"` once the Gmail secrets exist and the feature flag is on. A match texts the defendant "payment received" and emails/texts Carlos an approve link. Booking stays locked until he approves.
+The receiving account is Chase, not PNC: `ZELLE_RECIPIENT` `5615318622` (shown as 561-531-8622), `ZELLE_NAME` `BBRC (Bail Bond Release Center)`, `ZELLE_BANK` `Chase`. Those are plain vars, already in `wrangler.toml`, and the form shows them on the Zelle instructions. `ZELLE_BANK=PNC` switches the watcher back to the PNC parser. The default watcher reads Chase alerts, for example from `no.reply.alerts@chase.com`, with subjects like "You received money with Zelle" or "Jane Defendant sent you $200.00".
+
+Chase Zelle email alerts must be turned on and delivered to, or forwarded to, bailbondreleasecenter@gmail.com. Until that mail reaches the inbox, a real payment will not match. Point that forwarder at the ingest URL above. The hourly cron also polls Gmail for `newer_than:2d zelle "sent you"` once the Gmail secrets exist and the feature flag is on. A match texts the defendant "payment received" and emails/texts Carlos an approve link. Booking stays locked until he approves.
 
 Allo inbound (one message, one sender):
 
@@ -104,11 +104,13 @@ POST https://www.24hourbailbondsnearme.com/api/self-post/allo/inbound?token=INGE
 
 Allo cannot group-text. The code sends Carlos and the assigned agent as two separate messages.
 
-## 4. Maurice's hours
+## 4. Agent roster
 
-Louis is fixed: Monday–Saturday, 1:30, 2:00, and 2:30 PM Eastern, inside a window that ends at 2:45. Do not insert Louis rows.
+The roster is Louis, Maurice, Silvia, and Marisa. Those spellings are exact. An agent is offered for booking only when they have a phone and at least one confirmed time. Louis is the only one who qualifies today.
 
-Maurice is offered only after a confirmed row exists. Example, after you know the real times:
+Louis is fixed: Monday–Saturday, 1:30, 2:00, and 2:30 PM Eastern, inside a window that ends at 2:45. His phone is `+17864126047` (displayed as 786-412-6047). His email is not on file. Do not insert Louis rows.
+
+Maurice, Silvia, and Marisa have phones or not as listed below, and no times yet. Set `MAURICE_TIMES`, `SILVIA_TIMES`, or `MARISA_TIMES` like `1-6@13:30,14:00` (weekday 1–6, Monday–Saturday, then clock times). A confirmed D1 row does the same job. Example, after Maurice's real times are known:
 
 ```bash
 curl -X POST "https://www.24hourbailbondsnearme.com/api/self-post/roster?token=INGEST_TOKEN" \
@@ -137,6 +139,25 @@ Open `http://127.0.0.1:8787/self-post`. The preview ingest token is `preview-ing
 
 `SELF_POST_RETENTION_DAYS` defaults to 365 and will not go below 30. The cron deletes the D1 row and the R2 objects together. A booking dated today or later is kept. This is the control for Florida statute 501.171 personal information. There is no public bucket.
 
+## Provided
+
+| Name | Value |
+| --- | --- |
+| Zelle account | PROVIDED. Chase, `5615318622`, displayed as 561-531-8622, name `BBRC (Bail Bond Release Center)`. Not a secret. |
+| Louis's phone | PROVIDED. `+17864126047`, displayed as 786-412-6047. Email is still pending. |
+| Silvia's phone | PROVIDED. `+15613072578`, displayed as 561-307-2578. Email and `SILVIA_TIMES` are still pending. |
+| Marisa's phone | PROVIDED. `+15614461272`, displayed as 561-446-1272. Email and `MARISA_TIMES` are still pending. |
+
+## Still outstanding
+
+- Chase Zelle email alerts routed to the BBRC Gmail (`bailbondreleasecenter@gmail.com`). Turn the alerts on in Chase and deliver or forward them to that inbox.
+- `ALLO_API_KEY`, Clover token and webhook secret, Gmail OAuth, `INGEST_TOKEN`, `SELF_POST_SIGNING_SECRET`
+- `LOUIS_EMAIL`, `SILVIA_EMAIL`, `MARISA_EMAIL`
+- `MAURICE_PHONE`, `MAURICE_EMAIL`, and confirmed times: `MAURICE_TIMES`, `SILVIA_TIMES`, `MARISA_TIMES`
+- `JAIL_MAPS_URL` and `JAIL_PHOTO_URL`
+- D1 database id and the private R2 bucket
+- Leave `SELF_POST_ENABLED`, `SELF_POST_LIVE`, and `SELF_POST_CARLOS_APPROVED` at `0` until Carlos approves a test
+
 ## Secrets and config Carlos must supply
 
 | Name | Required for | Value |
@@ -154,13 +175,20 @@ Open `http://127.0.0.1:8787/self-post`. The preview ingest token is `preview-ing
 | `GMAIL_REFRESH_TOKEN` | Packet email and Zelle poll | `bailbondreleasecenter@gmail.com` |
 | `INGEST_TOKEN` | Zelle ingest, Allo inbound, roster | Long random string |
 | `SELF_POST_SIGNING_SECRET` | Private file links | Long random string |
-| `ZELLE_RECIPIENT` | Where the defendant sends Zelle | Not confirmed. Do not invent one |
-| `ZELLE_NAME` | Name shown next to that Zelle account | Not confirmed |
-| `LOUIS_PHONE` | Texts to Louis | E.164 |
-| `LOUIS_EMAIL` | Packet email to Louis | His inbox |
-| `MAURICE_PHONE` | Texts to Maurice | E.164 |
-| `MAURICE_EMAIL` | Packet email to Maurice | His inbox |
-| Maurice slot rows | Offering Maurice | Confirmed times only. None are seeded |
+| `ZELLE_RECIPIENT` | Where the defendant sends Zelle | PROVIDED. `5615318622` (display 561-531-8622). Plain var, not a secret |
+| `ZELLE_NAME` | Name on the Zelle instructions | PROVIDED. `BBRC (Bail Bond Release Center)` |
+| `ZELLE_BANK` | Which alert parser runs | PROVIDED. `Chase`. Set `PNC` only if the account moves |
+| `LOUIS_PHONE` | Texts to Louis | PROVIDED. `+17864126047` (display 786-412-6047) |
+| `LOUIS_EMAIL` | Packet email to Louis | Not provided |
+| `MAURICE_PHONE` | Texts to Maurice | Not provided. Spelling is Maurice |
+| `MAURICE_EMAIL` | Packet email to Maurice | Not provided |
+| `MAURICE_TIMES` | When Maurice can be booked | Not provided. No phone and no times, so he is not offered |
+| `SILVIA_PHONE` | Texts to Silvia | PROVIDED. `+15613072578` (display 561-307-2578). Spelling is Silvia |
+| `SILVIA_EMAIL` | Packet email to Silvia | Not provided |
+| `SILVIA_TIMES` | When Silvia can be booked | Not provided. She has a phone and no times, so she is not offered |
+| `MARISA_PHONE` | Texts to Marisa | PROVIDED. `+15614461272` (display 561-446-1272) |
+| `MARISA_EMAIL` | Packet email to Marisa | Not provided |
+| `MARISA_TIMES` | When Marisa can be booked | Not provided. She has a phone and no times, so she is not offered |
 | `CARLOS_CELL` | Texts to Carlos | Defaults to the cell already in release-alerts, `+15615318622`, if unset |
 | `CARLOS_EMAIL` | Packet and Zelle approval | Defaults to `bailbondreleasecenter@gmail.com` |
 | `JAIL_MAPS_URL` | Map pin in the confirmation text | Google Maps URL of the release door |

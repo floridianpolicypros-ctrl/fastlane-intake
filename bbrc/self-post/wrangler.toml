@@ -19,6 +19,18 @@ SELF_POST_RETENTION_DAYS = "365"
 WARRANT_WAIT_MINUTES = "10"
 PUBLIC_ORIGIN = "https://www.24hourbailbondsnearme.com"
 CLOVER_ENV = "sandbox"
+# Confirmed Chase Zelle account. Not secrets. Display 5615318622 as 561-531-8622.
+ZELLE_RECIPIENT = "5615318622"
+ZELLE_NAME = "BBRC (Bail Bond Release Center)"
+ZELLE_BANK = "Chase"
+# Phones Carlos has confirmed. Display Louis as 786-412-6047, Silvia as 561-307-2578, Marisa as 561-446-1272.
+LOUIS_PHONE = "+17864126047"
+SILVIA_PHONE = "+15613072578"
+MARISA_PHONE = "+15614461272"
+# No confirmed times yet. Format: 1-6@13:30,14:00
+MAURICE_TIMES = ""
+SILVIA_TIMES = ""
+MARISA_TIMES = ""
 
 [[d1_databases]]
 binding = "SELF_POST_DB"
@@ -39,12 +51,11 @@ bucket_name = "bbrc-self-post-files"
 # GMAIL_REFRESH_TOKEN
 # INGEST_TOKEN
 # SELF_POST_SIGNING_SECRET
-# ZELLE_RECIPIENT
-# ZELLE_NAME
-# LOUIS_PHONE
 # LOUIS_EMAIL
 # MAURICE_PHONE
 # MAURICE_EMAIL
+# SILVIA_EMAIL
+# MARISA_EMAIL
 # CARLOS_CELL
 # CARLOS_EMAIL
 # JAIL_MAPS_URL

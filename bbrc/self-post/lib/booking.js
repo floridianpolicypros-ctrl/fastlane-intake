@@ -1,4 +1,5 @@
 import { addCivilDays, etParts, longDate, weekdayOf } from "./et.js";
+import { bookableSlotRows } from "./roster.js";
 
 /** Louis: Monday–Saturday, 1:30–2:45 PM ET. Starts offered every 30 minutes through 2:30. */
 export const LOUIS_WINDOW = { startMinute: 13 * 60 + 30, endMinute: 14 * 60 + 45, step: 30 };
@@ -23,29 +24,18 @@ export function louisSlotRows() {
   return rows;
 }
 
-export function usableExtraSlots(rows) {
-  return (rows || [])
-    .filter((r) => r && r.agentId !== "louis" && (r.confirmed === true || r.confirmed === 1))
-    .map((r) => ({
-      agentId: r.agentId,
-      agentName: r.agentName || (r.agentId === "maurice" ? "Maurice" : r.agentId),
-      weekday: Number(r.weekday),
-      startMinute: Number(r.startMinute),
-      confirmed: true,
-    }));
-}
-
 export function slotKey(agentId, date, startMinute) {
   return `${agentId}|${date}|${startMinute}`;
 }
 
 /**
- * Next bookable times. Louis comes from code. Maurice (and anyone else) only
- * when a confirmed D1/config row exists. Unconfirmed rows are ignored.
+ * Next bookable times. The roster drops an agent who has no phone or no
+ * confirmed time. Louis's window is built in. Other agents come from a TIMES
+ * var or a confirmed slot row.
  */
-export function upcomingSlots({ now, extraSlots = [], takenKeys = [], limit = 6, leadMinutes = 30 }) {
+export function upcomingSlots({ now, extraSlots = [], takenKeys = [], limit = 6, leadMinutes = 30, env = {} }) {
   const et = etParts(now);
-  const roster = [...louisSlotRows(), ...usableExtraSlots(extraSlots)];
+  const roster = bookableSlotRows(env, extraSlots);
   const taken = new Set(takenKeys);
   const offered = [];
   for (let day = 0; day < 21 && offered.length < limit; day++) {

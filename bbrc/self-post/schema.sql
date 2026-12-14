@@ -79,10 +79,13 @@ CREATE TABLE IF NOT EXISTS agents (
 );
 
 -- Louis's window is fixed in code (Mon–Sat, 1:30 / 2:00 / 2:30 PM ET, window ends 2:45).
--- Maurice has no hours until a confirmed row is inserted. Phones stay in env, not in this table.
+-- Maurice, Silvia, and Marisa have no hours until a TIMES var or a confirmed row exists.
+-- Names are exactly Louis, Maurice, Silvia, Marisa. Phones stay in env, not in this table.
 INSERT OR IGNORE INTO agents (id, name, role, active) VALUES
   ('louis', 'Louis', 'bookable', 1),
   ('maurice', 'Maurice', 'bookable', 1),
+  ('silvia', 'Silvia', 'bookable', 1),
+  ('marisa', 'Marisa', 'bookable', 1),
   ('carlos', 'Carlos', 'notify', 1);
 
 CREATE TABLE IF NOT EXISTS agent_slots (

@@ -90,7 +90,7 @@ test("Zelle match does not unlock booking until Carlos approves", async () => {
   assert.match(begun.instructions.memo, /BBRC-/);
   const ingested = await ingestZelleMail(repo, env, {
     gmailId: "g1",
-    from: "PNC Bank <alerts@pnc.com>",
+    from: "Chase <no.reply.alerts@chase.com>",
     subject: "You received money with Zelle",
     text: `Jane Defendant sent you $200.00\nMemo: ${begun.application.zelle_code}`,
   }, now, quietFetch);
