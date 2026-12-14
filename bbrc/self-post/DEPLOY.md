@@ -135,6 +135,14 @@ npm run preview --prefix bbrc/self-post
 
 Open `http://127.0.0.1:8787/self-post`. The preview ingest token is `preview-ingest-token`.
 
+## Co-signer when the warrant is six months old
+
+The warrant issue date can be entered by the agent or the defendant. It is a real date and cannot be in the future. Age is calendar months in America/New_York: a warrant is six months or older when its date is on or before today minus six calendar months. August 31 rolls back to February 28, or February 29 in a leap year.
+
+Under six months, nothing extra is required. At six months or older, payment and booking stay locked until a co-signer gives their name, mobile, email, relationship, typed signature, and attestation. The record stores that signature with a timestamp. Carlos and the assigned agent see `CO-SIGNER REQUIRED (warrant 6+ months)` on their texts, and the email packet includes the co-signer. The full paperwork is still `/indemnitor`.
+
+If nobody knows the warrant date, the file is not blocked. The record is flagged `warrant date unknown, check co-signer rule`.
+
 ## 6. Retention
 
 `SELF_POST_RETENTION_DAYS` defaults to 365 and will not go below 30. The cron deletes the D1 row and the R2 objects together. A booking dated today or later is kept. This is the control for Florida statute 501.171 personal information. There is no public bucket.

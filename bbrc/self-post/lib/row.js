@@ -2,7 +2,9 @@ const JSON_FIELDS = ["vehicle_json", "employment_json", "social_json", "offer_js
 
 export const APP_COLUMNS = [
   "updated_at", "status", "full_name", "dob", "mobile", "sms_consent", "consent_text", "consent_at",
-  "sms_opt_out", "warrant_opt_in", "warrant_status", "warrant_deadline_at", "case_number", "charge",
+  "sms_opt_out", "warrant_opt_in", "warrant_status", "warrant_deadline_at", "warrant_issue_date", "case_number", "charge",
+  "cosigner_name", "cosigner_mobile", "cosigner_email", "cosigner_relationship", "cosigner_signature_name",
+  "cosigner_attested", "cosigner_signed_at", "cosigner_flag",
   "bond_amount_cents", "bond_source", "agent_flagged", "agent_flag_reason", "timeout_notified",
   "vehicle_json", "employment_json", "social_json", "no_social", "pay_method", "premium_cents",
   "receipt_no", "payment_status", "clover_checkout_id", "clover_checkout_url", "zelle_code",
@@ -37,7 +39,7 @@ export function hydrate(row) {
   app.offer = parseJson(row.offer_json);
   app.booked_slot = parseJson(row.booked_slot_json);
   for (const f of JSON_FIELDS) delete app[f];
-  for (const flag of ["sms_consent", "sms_opt_out", "agent_flagged", "timeout_notified", "no_social", "booking_unlocked"]) {
+  for (const flag of ["sms_consent", "sms_opt_out", "agent_flagged", "timeout_notified", "no_social", "booking_unlocked", "cosigner_attested"]) {
     app[flag] = app[flag] === 1 || app[flag] === true;
   }
   return app;

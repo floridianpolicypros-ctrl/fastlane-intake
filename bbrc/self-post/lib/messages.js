@@ -2,6 +2,7 @@ import { BBRC } from "../../../bbrc-release-alerts/src/config.js";
 import { formatUsd } from "./money.js";
 import { RATE_COPY } from "./money.js";
 import { zelleConfig } from "./zelle.js";
+import { warrantAgeRule, COSIGNER_MESSAGE } from "./warrant-age.js";
 
 /** Human search page only. Nothing in this flow fetches the Clerk. */
 export const ECASEVIEW_SEARCH_URL = "https://appsgp.mypalmbeachclerk.com/eCaseView/Search";
@@ -76,14 +77,22 @@ export function zelleInstructions(env, app) {
   };
 }
 
-export function arrivalText(app) {
-  const when = app.booked_slot ? app.booked_slot.label : "the booked time";
-  return `${app.full_name} says they are at the release door for ${when}. DOB ${app.dob}. Mobile ${app.mobile}. No phones inside the jail.`;
+export function coSignerStaffFlag(app, now = new Date()) {
+  return warrantAgeRule(app && app.warrant_issue_date, now).flag || "";
 }
 
-export function bookedStaffText(app) {
+export function arrivalText(app, now = new Date()) {
+  const when = app.booked_slot ? app.booked_slot.label : "the booked time";
+  const flag = coSignerStaffFlag(app, now);
+  const base = `${app.full_name} says they are at the release door for ${when}. DOB ${app.dob}. Mobile ${app.mobile}. No phones inside the jail.`;
+  return flag ? `${base}\n${flag}` : base;
+}
+
+export function bookedStaffText(app, now = new Date()) {
   const when = app.booked_slot ? app.booked_slot.label : "a walkthrough";
-  return `Walkthrough booked: ${app.full_name}, DOB ${app.dob}, ${when}. Mobile ${app.mobile}.`;
+  const flag = coSignerStaffFlag(app, now);
+  const base = `Walkthrough booked: ${app.full_name}, DOB ${app.dob}, ${when}. Mobile ${app.mobile}.`;
+  return flag ? `${base}\n${flag}` : base;
 }
 
 export function packetText(app, refs, links) {
@@ -96,6 +105,10 @@ export function packetText(app, refs, links) {
     `Mobile: ${app.mobile}`,
     `Case: ${app.case_number || "(none)"}`,
     `Charge: ${app.charge || "(none)"}`,
+    `Warrant issue date: ${app.warrant_issue_date || "(unknown)"}`,
+    `Co-signer rule: ${coSignerStaffFlag(app) || "not required"}`,
+    app.cosigner_name ? `Co-signer: ${app.cosigner_name}, ${app.cosigner_relationship}, ${app.cosigner_mobile}, ${app.cosigner_email}` : "Co-signer: (none)",
+    app.cosigner_signed_at ? `Co-signer signature: ${app.cosigner_signature_name} at ${app.cosigner_signed_at}` : "",
     `Bond cents: ${app.bond_amount_cents ?? "(blank)"}`,
     `Premium cents: ${app.premium_cents ?? "(none)"}`,
     `Receipt: ${app.receipt_no || "(none)"}`,
@@ -106,7 +119,9 @@ export function packetText(app, refs, links) {
     ...(refs || []).map((r) => `${r.slot}. ${r.name} (${r.relationship}) ${r.mobile} ${r.address}`),
     "Private file links (expire in 24 hours; the bucket is not public):",
     ...(links.length ? links : ["(no files)"]),
+    "Full co-signer paperwork: https://www.24hourbailbondsnearme.com/indemnitor",
+    warrantAgeRule(app.warrant_issue_date).status === "required" ? COSIGNER_MESSAGE : "",
     "Florida 501.171: this packet is sensitive personal information. Do not forward it to a public inbox.",
   ];
-  return lines.join("\n");
+  return lines.filter(Boolean).join("\n");
 }

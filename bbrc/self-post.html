@@ -73,6 +73,10 @@
         <button type="button" id="wNo">No</button>
       </div>
       <div id="wMsg" class="ok hidden"></div>
+      <label for="warrantDate">Warrant issue date, if you know it</label>
+      <input id="warrantDate" type="date">
+      <p class="hint">Leave this blank if you do not know it. A licensed agent can fill it in.</p>
+      <div id="cosignNote" class="err hidden"></div>
     </section>
 
     <section class="card hidden" data-step="3">
@@ -157,6 +161,17 @@
         <button type="button" class="btn2" id="saveBond">Use this amount</button>
       </div>
       <p id="premium" class="ok hidden"></p>
+      <div id="cosignerBox" class="hidden">
+        <p id="cosignerMsg" class="err"></p>
+        <p class="hint">The full paperwork is the <a href="/indemnitor">co-signer application</a>.</p>
+        <label>Co-signer full name</label><input id="csName">
+        <label>Mobile</label><input id="csMobile" type="tel">
+        <label>Email</label><input id="csEmail" type="email">
+        <label>Relationship</label><input id="csRel">
+        <label>Type their full name as their signature</label><input id="csSign">
+        <label class="check"><input id="csAttest" type="checkbox"> <span id="csAttestText">I agree to sign for this defendant. The full co-signer paperwork is the indemnitor application.</span></label>
+        <button type="button" class="btn2" id="saveCosigner">Save co-signer</button>
+      </div>
       <div class="choice" style="margin-top:12px">
         <button type="button" id="payCard">Card</button>
         <button type="button" id="payZelle">Zelle</button>
@@ -215,6 +230,12 @@ function paint() {
     $("#wMsg").textContent = "The agent confirmed the bond. Keep going.";
     $("#wMsg").classList.remove("hidden");
   }
+  const rule = w.coSigner || {};
+  const note = $("#cosignNote");
+  if (rule.required) { note.textContent = rule.message; note.classList.remove("hidden"); }
+  else if (rule.unknown) { note.textContent = "Warrant date unknown. The office will check whether a co-signer is needed."; note.classList.remove("hidden"); }
+  else note.classList.add("hidden");
+  if (w.issueDate && !$("#warrantDate").value) $("#warrantDate").value = w.issueDate;
 }
 function paintPay() {
   const bond = app && app.bond || {};
@@ -226,6 +247,12 @@ function paintPay() {
     $("#premium").classList.remove("hidden");
   }
   if (bond.amountCents && !$("#bondAmount").value) $("#bondAmount").value = (bond.amountCents / 100).toFixed(2);
+  const rule = (app.warrant && app.warrant.coSigner) || {};
+  const box = $("#cosignerBox");
+  if (rule.required && !rule.complete) {
+    box.classList.remove("hidden");
+    $("#cosignerMsg").textContent = rule.message;
+  } else box.classList.add("hidden");
 }
 function paintBook() {
   const box = $("#bookBox");
@@ -315,6 +342,10 @@ async function saveStep() {
       else if (warrantChoice) { $("#wMsg").textContent = "This takes a minute. Keep filling out the form."; }
       $("#wMsg").classList.remove("hidden");
     }
+    if ($("#warrantDate").value) {
+      app = (await api("/applications/" + id + "/warrant-date", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ warrantIssueDate: $("#warrantDate").value }) })).application;
+      paint();
+    }
     return;
   }
   if (step === 3) {
@@ -400,6 +431,15 @@ $("#next").addEventListener("click", async () => {
   $("#next").disabled = false;
 });
 $("#back").addEventListener("click", () => { err(""); if (step > 1) show(step - 1); });
+$("#saveCosigner").addEventListener("click", async () => {
+  try {
+    app = (await api("/applications/" + id + "/cosigner", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      name: $("#csName").value, mobile: $("#csMobile").value, email: $("#csEmail").value,
+      relationship: $("#csRel").value, signatureName: $("#csSign").value, attested: $("#csAttest").checked
+    }) })).application;
+    err(""); paint(); paintPay();
+  } catch (e) { err(e.message); }
+});
 $("#saveBond").addEventListener("click", async () => {
   try {
     const data = await api("/applications/" + id + "/bond", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bondAmount: $("#bondAmount").value }) });

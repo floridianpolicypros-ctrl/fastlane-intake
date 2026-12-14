@@ -114,6 +114,8 @@ test("Zelle match does not unlock booking until Carlos approves", async () => {
   const staff = log.filter((row) => row.channel === "sms" && row.body.startsWith("Walkthrough booked"));
   assert.equal(staff.length, 2);
   assert.deepEqual(staff.map((row) => row.to_addr).sort(), ["+15555550100", "+15555550101"]);
+  assert.match(staff[0].body, /warrant date unknown, check co-signer rule/);
+  assert.match(staff[1].body, /warrant date unknown, check co-signer rule/);
   assert.equal(staff.some((row) => row.to_addr.includes(",")), false);
   const arrived = await markArrived(repo, env, id, now, quietFetch);
   assert.equal(arrived.ok, true);

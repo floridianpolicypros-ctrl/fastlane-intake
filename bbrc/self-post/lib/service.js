@@ -11,7 +11,8 @@ import {
   zelleInstructions, zelleReceivedText,
 } from "./messages.js";
 import { dollarsToCents, quotePremium, RATE_COPY } from "./money.js";
-import { emailForAgent, phoneForAgent } from "./phones.js";
+import { coSignerGate, cosignerComplete, parseWarrantDate, warrantAgeRule, COSIGNER_ATTESTATION } from "./warrant-age.js";
+import { emailForAgent, phoneForAgent, toE164 } from "./phones.js";
 import { SlotTaken } from "./memory-repo.js";
 import { signFileToken } from "./tokens.js";
 import {
@@ -264,10 +265,18 @@ export async function resolveWarrant(repo, taskId, body, now = new Date()) {
   const app = await repo.getApplication(task.application_id);
   if (!app || app.warrant_status !== "pending") return fail(409, "That check is no longer waiting.");
   if (body.noMatch === true || body.noMatch === "1") {
+    let issueDate = app.warrant_issue_date || null;
+    if (body.warrantIssueDate) {
+      const dated = parseWarrantDate(body.warrantIssueDate, now);
+      if (!dated.ok) return fail(400, dated.error, "bad_warrant_date");
+      issueDate = dated.value;
+    }
     await repo.updateApplication(app.id, {
       warrant_status: "no_match",
       agent_flagged: 1,
       agent_flag_reason: "no_match",
+      warrant_issue_date: issueDate,
+      cosigner_flag: warrantAgeRule(issueDate, now).flag || null,
       updated_at: now.toISOString(),
     });
     await repo.updateWarrantTask(taskId, { status: "no_match", resolved_at: now.toISOString() });
@@ -281,10 +290,18 @@ export async function resolveWarrant(repo, taskId, body, now = new Date()) {
   }
   const quote = quotePremium(cents);
   if (!quote.ok) return fail(400, quote.error, quote.code);
+  let issueDate = app.warrant_issue_date || null;
+  if (body.warrantIssueDate) {
+    const dated = parseWarrantDate(body.warrantIssueDate, now);
+    if (!dated.ok) return fail(400, dated.error, "bad_warrant_date");
+    issueDate = dated.value;
+  }
   await repo.updateApplication(app.id, {
     warrant_status: "matched",
     case_number: caseNumber,
     charge,
+    warrant_issue_date: issueDate,
+    cosigner_flag: warrantAgeRule(issueDate, now).flag || null,
     bond_amount_cents: quote.bondCents,
     premium_cents: quote.premiumCents,
     bond_source: "agent",
@@ -358,11 +375,68 @@ function notReady(app) {
   return fail(400, "Finish the form before payment.", "incomplete");
 }
 
+function blockedByCosigner(app, now) {
+  const gate = coSignerGate(app, now);
+  if (!gate) return null;
+  return fail(gate.status, gate.error, gate.code);
+}
+
+async function storeWarrantDate(repo, id, warrantIssueDate, now) {
+  const parsed = parseWarrantDate(warrantIssueDate, now);
+  if (!parsed.ok) return fail(400, parsed.error, "bad_warrant_date");
+  const flag = warrantAgeRule(parsed.value, now).flag || null;
+  await repo.updateApplication(id, {
+    warrant_issue_date: parsed.value,
+    cosigner_flag: flag,
+    updated_at: now.toISOString(),
+  });
+  return { ok: true, application: await loaded(repo, id) };
+}
+
+export async function setWarrantDate(repo, id, warrantIssueDate, now = new Date()) {
+  const app = await repo.getApplication(id);
+  if (!app) return fail(404, "Not found");
+  return storeWarrantDate(repo, id, warrantIssueDate, now);
+}
+
+export async function saveCosigner(repo, id, body, now = new Date()) {
+  const app = await repo.getApplication(id);
+  if (!app) return fail(404, "Not found");
+  const name = String(body.name || "").trim().replace(/\s+/g, " ");
+  const signatureName = String(body.signatureName || "").trim().replace(/\s+/g, " ");
+  const relationship = String(body.relationship || "").trim();
+  const email = String(body.email || "").trim().toLowerCase();
+  const mobile = toE164(body.mobile);
+  const attested = body.attested === true || body.attested === "1" || body.attested === 1 || body.attested === "yes";
+  if (name.split(" ").length < 2) return fail(400, "Enter the co-signer's first and last name.");
+  if (!mobile) return fail(400, "Enter the co-signer's mobile number.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return fail(400, "Enter the co-signer's email.");
+  if (relationship.length < 2) return fail(400, "Enter how the co-signer knows the defendant.");
+  if (signatureName.split(" ").length < 2) return fail(400, "The co-signer needs to type their full name.");
+  if (!attested) return fail(400, "The co-signer needs to confirm the attestation.");
+  await repo.updateApplication(id, {
+    cosigner_name: name,
+    cosigner_mobile: mobile,
+    cosigner_email: email,
+    cosigner_relationship: relationship.slice(0, 40),
+    cosigner_signature_name: signatureName,
+    cosigner_attested: 1,
+    cosigner_signed_at: now.toISOString(),
+    cosigner_flag: warrantAgeRule(app.warrant_issue_date, now).flag || null,
+    updated_at: now.toISOString(),
+  });
+  const saved = await loaded(repo, id);
+  if (!cosignerComplete(saved)) return fail(500, "The co-signer record did not save.");
+  return { ok: true, application: saved, attestation: COSIGNER_ATTESTATION };
+}
+
 export async function beginClover(repo, env, id, now = new Date(), fetchFn = fetch) {
   const app = await loaded(repo, id);
   if (!app) return fail(404, "Not found");
   const gap = notReady(app);
   if (gap) return { ...gap, missing: missingPieces(app, app.uploads) };
+  const cosigner = blockedByCosigner(app, now);
+  if (cosigner) return cosigner;
   const receipt = await ensureReceipt(repo, app);
   if (app.clover_checkout_url && app.payment_status === "clover_pending") {
     return { ok: true, testMode: !canChargeClover(env), url: app.clover_checkout_url, receiptNo: receipt, amountCents: app.premium_cents, surchargeCents: 0 };
@@ -455,6 +529,8 @@ export async function beginZelle(repo, env, id, now = new Date()) {
   if (!app) return fail(404, "Not found");
   const gap = notReady(app);
   if (gap) return { ...gap, missing: missingPieces(app, app.uploads) };
+  const cosigner = blockedByCosigner(app, now);
+  if (cosigner) return cosigner;
   const receipt = await ensureReceipt(repo, app);
   const code = app.zelle_code || zelleCodeFor(app.id);
   await repo.updateApplication(id, {
@@ -556,6 +632,8 @@ export async function bookFromText(repo, env, id, text, now = new Date(), fetchF
   if (!app) return fail(404, "Not found");
   if (app.sms_opt_out) return fail(403, "Texts are stopped for this number.");
   if (!app.booking_unlocked) return fail(409, "Booking opens after the payment is confirmed.");
+  const cosigner = blockedByCosigner(app, now);
+  if (cosigner) return cosigner;
   if (app.booked_slot) return fail(409, "A time is already booked.");
   const picked = bookFromOffer(app.offer || [], text);
   if (!picked.ok) return fail(400, "Reply with one of the numbers we offered.");
@@ -593,7 +671,7 @@ export async function bookFromText(repo, env, id, text, now = new Date(), fetchF
   const items = [];
   if (!fresh.sms_opt_out) items.push({ channel: "sms", to: fresh.mobile, body, applicationId: id, role: "defendant" });
   for (const person of staffTargets(env, picked.slot.agentId)) {
-    items.push({ channel: "sms", to: person.to, body: bookedStaffText(fresh), applicationId: id, role: person.role });
+    items.push({ channel: "sms", to: person.to, body: bookedStaffText(fresh, now), applicationId: id, role: person.role });
   }
   await deliver(repo, env, items, fetchFn, now);
   await sendPacket(repo, env, fresh, now, fetchFn);
@@ -610,7 +688,7 @@ export async function markArrived(repo, env, id, now = new Date(), fetchFn = fet
     const items = staffTargets(env, fresh.booked_agent_id).map((person) => ({
       channel: "sms",
       to: person.to,
-      body: arrivalText(fresh),
+      body: arrivalText(fresh, now),
       applicationId: id,
       role: person.role,
     }));
@@ -742,12 +820,33 @@ export function present(app, env) {
     warrant: {
       status: app.warrant_status,
       deadline: app.warrant_deadline_at,
+      issueDate: app.warrant_issue_date || null,
       agentFlagged: !!app.agent_flagged,
       flagReason: app.agent_flag_reason || null,
       caseNumber: app.case_number || null,
       charge: app.charge || null,
       message: app.warrant_status === "pending" ? KEEP_FILLING : "",
+      coSigner: (() => {
+        const rule = warrantAgeRule(app.warrant_issue_date);
+        return {
+          status: rule.status,
+          required: rule.status === "required",
+          unknown: rule.status === "unknown",
+          complete: cosignerComplete(app),
+          message: rule.status === "required" ? rule.message : "",
+          flag: rule.flag || "",
+          indemnitorUrl: "/indemnitor",
+        };
+      })(),
     },
+    cosigner: app.cosigner_name ? {
+      name: app.cosigner_name,
+      mobile: app.cosigner_mobile,
+      email: app.cosigner_email,
+      relationship: app.cosigner_relationship,
+      signatureName: app.cosigner_signature_name,
+      signedAt: app.cosigner_signed_at,
+    } : null,
     bond: {
       amountCents: app.bond_amount_cents,
       premiumCents: app.premium_cents,

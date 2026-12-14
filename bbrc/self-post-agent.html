@@ -28,6 +28,7 @@
   <label>Case number</label><input id="caseNumber">
   <label>Charge</label><input id="charge">
   <label>Bond amount in dollars</label><input id="bondAmount" inputmode="decimal" placeholder="2000">
+  <label>Warrant issue date</label><input id="warrantIssueDate" type="date">
   <button type="button" id="save">Save on the defendant's screen</button>
   <button type="button" class="alt" id="none">No match</button>
   <p id="msg"></p>
@@ -52,7 +53,8 @@ else fetch("/api/self-post/agent/" + encodeURIComponent(task)).then((r) => r.jso
 document.querySelector("#save").addEventListener("click", () => post({
   caseNumber: document.querySelector("#caseNumber").value,
   charge: document.querySelector("#charge").value,
-  bondAmount: document.querySelector("#bondAmount").value
+  bondAmount: document.querySelector("#bondAmount").value,
+  warrantIssueDate: document.querySelector("#warrantIssueDate").value
 }).catch((e) => { msg.textContent = e.message; msg.className = "err"; }));
 document.querySelector("#none").addEventListener("click", () => post({ noMatch: true }).catch((e) => { msg.textContent = e.message; }));
 </script>

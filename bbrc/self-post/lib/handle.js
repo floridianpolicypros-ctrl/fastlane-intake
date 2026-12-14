@@ -5,8 +5,8 @@ import { ECASEVIEW_SEARCH_URL } from "./messages.js";
 import {
   addExtraSlot, addUpload, applyCloverPayment, beginClover, beginZelle, bookFromText,
   chooseWarrant, decideApproval, handleInboundSms, ingestZelleMail, markArrived,
-  markCloverPaid, present, resolveWarrant, saveEmployment, saveReferences, saveSocial,
-  saveVehicle, setBond, startApplication, warrantView,
+  markCloverPaid, present, resolveWarrant, saveCosigner, saveEmployment, saveReferences, saveSocial,
+  saveVehicle, setBond, setWarrantDate, startApplication, warrantView,
 } from "./service.js";
 import { verifyFileToken } from "./tokens.js";
 import { zelleConfig } from "./zelle.js";
@@ -137,6 +137,16 @@ export async function handleSelfPost(request, env, repo, fetchFn = fetch) {
       const body = await readJson(request);
       if (!body) return json({ ok: false, error: "Bad JSON" }, 400);
       return respond(await setBond(repo, id, body.bondAmount, now), env);
+    }
+    if (request.method === "POST" && action === "warrant-date") {
+      const body = await readJson(request);
+      if (!body) return json({ ok: false, error: "Bad JSON" }, 400);
+      return respond(await setWarrantDate(repo, id, body.warrantIssueDate, now), env);
+    }
+    if (request.method === "POST" && action === "cosigner") {
+      const body = await readJson(request);
+      if (!body) return json({ ok: false, error: "Bad JSON" }, 400);
+      return respond(await saveCosigner(repo, id, body, now), env);
     }
     if (request.method === "POST" && action === "vehicle") return respond(await saveVehicle(repo, id, await readJson(request) || {}, now), env);
     if (request.method === "POST" && action === "employment") return respond(await saveEmployment(repo, id, await readJson(request) || {}, now), env);
