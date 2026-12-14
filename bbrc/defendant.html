@@ -84,9 +84,11 @@
     <div class="full"><label>Your full name — first, middle, last *</label><input name="defName" required autocomplete="name"></div>
     <div><label>Nickname or alias</label><input name="nickname"></div>
     <div><label>Total bond amount</label><input name="bond" inputmode="decimal" placeholder="15000"></div>
-    <div><label>Court</label><input name="courtName" placeholder="Palm Beach County Court"></div>
-    <div><label>County</label><input name="county" placeholder="Palm Beach"></div>
+    <div><label>Court * <span class="opt">(type "unknown" if you don't know)</span></label><input name="courtName" required placeholder="Palm Beach County Court"></div>
+    <div><label>County *</label><input name="county" required placeholder="Palm Beach"></div>
     <div class="full"><label>Charges</label><input name="charges"></div>
+    <div><label>Case or booking number <span class="opt">(if known)</span></label><input name="caseNo" placeholder="50-2026-CF-009048"></div>
+    <div><label>Next court date <span class="opt">(if known)</span></label><input name="nextCourt" placeholder="1/7/2027 8:30 AM"></div>
     <div class="full"><label>Power of attorney number(s) <span class="opt">(if known)</span></label><input name="powerNo"></div>
   </div>
 </section>
@@ -98,7 +100,7 @@
     <div><label>Mobile phone *</label><input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></div>
     <div><label>Home phone</label><input name="phoneHome" type="tel" inputmode="tel"></div>
     <div><label>Work phone</label><input name="phoneWork" type="tel" inputmode="tel"></div>
-    <div><label>Email *</label><input name="email" type="email" inputmode="email" required autocomplete="email"></div>
+    <div><label>Email * <span class="opt">(we send you a code to confirm it)</span></label><input name="email" type="email" inputmode="email" required autocomplete="email"></div>
     <div class="full" id="emVerify">
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <button type="button" class="btn2" id="emSend">Send me a code</button>
@@ -121,13 +123,20 @@
       <p class="hint" style="margin:10px 0 0 28px">Carrier is not liable for delayed or undelivered messages. <a href="/sms-terms" target="_blank" rel="noopener">SMS Terms</a> &middot; <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>
     </div>
 
-    <div class="full"><label>Current home address *</label><input name="address" required autocomplete="street-address"></div>
+    <!-- Split into parts: one box let a phone's autofill drop the unit into
+         Former Address and lose city and ZIP. "address" is rebuilt from these. -->
+    <div class="full"><label>Street address *</label><input name="addrStreet" required autocomplete="address-line1"></div>
+    <div><label>Apt / unit <span class="opt">(if any)</span></label><input name="addrUnit" autocomplete="address-line2"></div>
+    <div><label>City *</label><input name="addrCity" required autocomplete="address-level2"></div>
+    <div><label>State *</label><input name="addrState" required maxlength="2" value="FL" autocomplete="address-level1" style="text-transform:uppercase"></div>
+    <div><label>ZIP *</label><input name="addrZip" required inputmode="numeric" maxlength="10" autocomplete="postal-code"></div>
+    <input type="hidden" name="address">
     <div><label>How long there?</label><input name="addrHowLong" placeholder="e.g. 3 years"></div>
     <div><label>Rent or own?</label>
       <div class="chips" data-chip="rentOwn"><div class="chip" data-v="Rent">Rent</div><div class="chip" data-v="Own">Own</div></div>
       <input type="hidden" name="rentOwn"></div>
     <div class="full"><label>Landlord / mortgage holder</label><input name="landlord"></div>
-    <div class="full"><label>Former home address</label><input name="formerAddress"></div>
+    <div class="full"><label>Former home address</label><input name="formerAddress" autocomplete="off"></div>
     <div><label>How long there?</label><input name="formerHowLong"></div>
     <div><label>Rent or own?</label>
       <div class="chips" data-chip="formerRentOwn"><div class="chip" data-v="Rent">Rent</div><div class="chip" data-v="Own">Own</div></div>
@@ -152,16 +161,16 @@
   <button type="button" class="btn2" id="addArrest">+ Add another prior arrest</button>
   <div class="grid" style="margin-top:13px">
     <div class="full"><label>Pending charges in other counties</label><input name="pendingOther"></div>
-    <div><label>On parole or probation?</label>
+    <div><label>On parole or probation? *</label>
       <div class="chips" data-chip="parole"><div class="chip" data-v="Yes">Yes</div><div class="chip" data-v="No">No</div></div>
       <input type="hidden" name="parole"></div>
     <div><label>Officer name</label><input name="paroleOfficer"></div>
     <div><label>Officer phone</label><input name="parolephone" type="tel" inputmode="tel"></div>
-    <div><label>Currently out on any other bond?</label>
+    <div><label>Currently out on any other bond? *</label>
       <div class="chips" data-chip="otherBond"><div class="chip" data-v="Yes">Yes</div><div class="chip" data-v="No">No</div></div>
       <input type="hidden" name="otherBond"></div>
     <div class="full"><label>If yes — by who and when</label><input name="otherBondWho"></div>
-    <div class="full"><label>Have you ever failed to appear in court?</label>
+    <div class="full"><label>Have you ever failed to appear in court? *</label>
       <div class="chips" data-chip="fta"><div class="chip" data-v="Yes">Yes</div><div class="chip" data-v="No">No</div></div>
       <input type="hidden" name="fta">
       <div id="ftaFlag" class="flag hidden">A prior failure to appear does not automatically stop us writing the bond, but the agent must approve it. Please be accurate.</div>
@@ -177,11 +186,14 @@
   <!-- Both tiles stay visible with their thumbnails so you can see what we
        actually received and retake either one. -->
   <div id="idBanner" class="hidden" style="background:#eaf3ff;border:1px solid #cfe0f5;border-radius:11px;padding:11px 13px;margin-bottom:12px;font-weight:700;color:var(--brand)"></div>
-  <div class="capttl">Photo 1 of 2 &middot; Licence FRONT</div>
+  <div style="margin-bottom:12px"><label>What ID do you have? *</label>
+    <div class="chips" data-chip="idType"><div class="chip" data-v="Driver license">Driver license</div><div class="chip" data-v="State ID card">State ID card</div><div class="chip" data-v="Passport">Passport</div></div>
+    <input type="hidden" name="idType"></div>
+  <div class="capttl">Photo 1 of 2 &middot; ID FRONT</div>
   <label class="drop"><div class="t">Tap to photograph the FRONT</div>
     <div class="status" data-status></div>
     <input type="file" accept="image/*" capture="environment" data-doc="id_front"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
-  <div class="capttl">Photo 2 of 2 &middot; Licence BACK</div>
+  <div class="capttl">Photo 2 of 2 &middot; ID BACK</div>
   <label class="drop"><div class="t">Tap to photograph the BACK</div>
     <div class="status" data-status></div>
     <input type="file" accept="image/*" capture="environment" data-doc="id_back"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
@@ -194,9 +206,9 @@
       <input type="hidden" name="sex"></div>
     <div><label>Race</label><input name="race"></div>
     <div><label>Where born — city and state</label><input name="bornWhere"></div>
-    <div><label>Social Security number (last 4 only)</label><input name="ssn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234"></div>
-    <div><label>Driver licence #</label><input name="dlNumber"></div>
-    <div><label>Issuing state</label><input name="dlState" maxlength="2" style="text-transform:uppercase"></div>
+    <div><label>Social Security number (last 4 only) *</label><input name="ssn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234"></div>
+    <div><label>ID number *</label><input name="dlNumber" required></div>
+    <div><label>Issuing state (or country) *</label><input name="dlState" required maxlength="20" style="text-transform:uppercase"></div>
     <div><label>Height</label><input name="height" placeholder="5'10&quot;"></div>
     <div><label>Weight</label><input name="weight" placeholder="180"></div>
     <div><label>Eye colour</label><input name="eyes"></div>
@@ -217,7 +229,9 @@
 <section class="card step hidden" data-step="5">
   <h2><span class="num">5</span> Employment</h2>
   <div class="grid">
-    <div class="full"><label>Current employer</label><input name="employer"></div>
+    <div class="full"><label>Current employer *</label><input name="employer" required>
+      <label style="font-weight:600;margin-top:6px"><input type="checkbox" id="unemployed" style="width:auto;margin-right:8px;transform:scale(1.2)"> I am not working right now</label></div>
+    <div><label>Employer phone</label><input name="employerTel" type="tel" inputmode="tel"></div>
     <div class="full"><label>Employer address</label><input name="employerAddr"></div>
     <div><label>How long</label><input name="empHowLong"></div>
     <div><label>Position</label><input name="empPosition"></div>
@@ -283,7 +297,7 @@
 <!-- 8-9 REFERENCES + ATTORNEY -->
 <section class="card step hidden" data-step="8">
   <h2><span class="num">8</span> References and attorney</h2>
-  <p class="sub">People who will know how to reach you. This is the section that matters most if we ever need to find you.</p>
+  <p class="sub">At least <strong>two</strong> people who will know how to reach you, each with a name, how you know them and a phone number. Use people who do not live with you.</p>
   <div id="refRows"></div>
   <button type="button" class="btn2" id="addRef">+ Add a reference</button>
   <div class="grid" style="margin-top:16px">
@@ -472,8 +486,26 @@ const nAuto = rowMaker($('#autoRows'), $('#addAuto'), 'Vehicle',
    ['Plate #','auPlate'],['State','auState'],['Financed by','auFin','full'],
    ['Amount owed $','auOwed'],['Insurance agent','auIns'],['Agent phone','auInsTel']], 3);
 const nRef = rowMaker($('#refRows'), $('#addRef'), 'Reference',
-  [['Name','refName'],['Relation','refRel'],['Address','refAddr','full'],
-   ['Employer','refEmp'],['Home phone','refHome'],['Cell','refCell']], 4);
+  [['Name *','refName'],['How you know them *','refRel'],['Address','refAddr','full'],
+   ['Employer','refEmp'],['Home phone','refHome'],['Cell phone *','refCell']], 4);
+$('#addRef').click();   /* two references are required, so show two rows from the start */
+
+/* ---- current address, rebuilt from its parts ---- */
+function composeAddress(){
+  let unit=val('addrUnit'); if(unit && /^\d+[a-z]?$/i.test(unit)) unit='Unit '+unit;
+  const line=[val('addrStreet'),unit,val('addrCity'),[val('addrState').toUpperCase(),val('addrZip')].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  f.elements['address'].value=line; return line;
+}
+['addrStreet','addrUnit','addrCity','addrState','addrZip'].forEach(n=>{const e=f.elements[n];
+  e.addEventListener('input',composeAddress); e.addEventListener('change',composeAddress);});
+
+/* ---- not working ---- */
+$('#unemployed').addEventListener('change',e=>{ const em=f.elements['employer'];
+  if(e.target.checked){ em.value='Unemployed'; em.readOnly=true; } else { if(em.value==='Unemployed') em.value=''; em.readOnly=false; } });
+
+/* Complete references: name, relationship and a phone. */
+function goodRefs(){ let c=0; for(let i=1;i<=nRef();i++){
+  if(val('refName'+i) && val('refRel'+i) && (val('refCell'+i)||val('refHome'+i))) c++; } return c; }
 
 /* ---- prefill from the co-signer's case ---- */
 (function(){ const q=new URLSearchParams(location.search);
@@ -539,7 +571,16 @@ const ACK='I am applying to Sun Surety Insurance Company, through Bail Bond Rele
 $('#ack').textContent=ACK;
 
 /* ---- navigation ---- */
-const REQ={1:['defName'],2:['phone','email','address'],9:['signName']};
+/* Required answers, per step. A defendant application that arrives with no
+   SSN, no city, no references and no answers to the risk questions cannot be
+   underwritten or used to find anyone, and that is what was arriving. */
+const REQ={1:['defName','courtName','county'],2:['phone','email','addrStreet','addrCity','addrState','addrZip'],
+           3:['parole','otherBond','fta'],4:['idType','ssn','dlNumber','dlState'],5:['employer'],9:['signName']};
+const LBL={defName:'your full name',courtName:'the court (or "unknown")',county:'the county (or "unknown")',
+  phone:'your mobile phone',email:'your email',addrStreet:'your street address',addrCity:'your city',addrState:'your state',
+  addrZip:'your ZIP code',parole:'whether you are on parole or probation',otherBond:'whether you are out on another bond',
+  fta:'whether you have ever missed court',idType:'which ID you have',ssn:'the last 4 of your Social Security number',
+  dlNumber:'your ID number',dlState:'where your ID was issued',employer:'your employer, or tick "not working"',signName:'your typed name'};
 function show(n){
   $$('.step').forEach(s=>s.classList.toggle('hidden', Number(s.dataset.step)!==n));
   $('#progBar').style.width=Math.round((n-1)/(STEPS-1)*100)+'%';
@@ -548,12 +589,21 @@ function show(n){
   window.scrollTo(0,0);
   if(n===STEPS){ fit(); setTimeout(fit,400); buildSummary(); }
 }
-function missing(n){ for(const k of (REQ[n]||[])) if(!val(k)) return k; return null; }
+function missing(n){
+  for(const k of (REQ[n]||[])) if(!val(k)) return {k};
+  if(n===2 && !/^\d{5}(-\d{4})?$/.test(val('addrZip'))) return {k:'addrZip',m:'Enter a 5-digit ZIP code'};
+  if(n===2 && !emailVerified) return {k:'email',m:'Please confirm your email: tap "Send me a code" and enter it'};
+  if(n===4 && !/^\d{4}$/.test(val('ssn'))) return {k:'ssn',m:'Enter the last 4 digits of your Social Security number'};
+  if(n===8 && goodRefs()<2) return {k:'refName'+(goodRefs()+1),m:'Please add at least 2 references, each with a name, how you know them and a phone number'};
+  return null; }
 $('#bBack').addEventListener('click',()=>{ if(step>1){step--;show(step);} });
 $('#bNext').addEventListener('click',()=>{
   const m=missing(step);
-  if(m){ toast('Please fill in the highlighted field'); const el=f.elements[m]; el.focus(); el.style.borderColor='var(--warn)';
-         setTimeout(()=>el.style.borderColor='',2200); return; }
+  if(m){ toast(m.m||('Please add '+(LBL[m.k]||'the highlighted field'))); const el=f.elements[m.k];
+         const vis=(el&&el.type==='hidden')?(document.querySelector('[data-chip="'+m.k+'"]')):el;
+         if(vis){ if(vis.focus) vis.focus(); vis.style.borderColor='var(--warn)'; if(vis.scrollIntoView) vis.scrollIntoView({block:'center'});
+                  setTimeout(()=>vis.style.borderColor='',2200); }
+         return; }
   if(step<STEPS){ step++; show(step); } else submit();
 });
 
@@ -582,7 +632,8 @@ function pdf(){
 
   H('1. CASE');
   R('Defendant',val('defName')); R('Nickname',val('nickname')); R('Bond amount',val('bond'));
-  R('Court',val('courtName')); R('County',val('county')); R('Charges',val('charges')); R('Power no.',val('powerNo'));
+  R('Court',val('courtName')); R('County',val('county')); R('Charges',val('charges')); R('Case / booking no.',val('caseNo'));
+  R('Next court date',val('nextCourt')); R('Power no.',val('powerNo'));
   H('2. CONTACT');
   R('Mobile',val('phone')); R('Home',val('phoneHome')); R('Work',val('phoneWork'));
   R('Email',val('email')+(emailVerified?'  (VERIFIED)':'  (not verified)'));
@@ -597,12 +648,12 @@ function pdf(){
   R('Ever failed to appear',val('fta'));
   H('4. PERSONAL DESCRIPTION');
   R('Date of birth',val('dob')); R('Sex',val('sex')); R('Race',val('race')); R('Born',val('bornWhere'));
-  R('SSN (last 4)',ssnLast4()); R('DL #',val('dlNumber')+' '+val('dlState'));
+  R('SSN (last 4)',ssnLast4()); R('ID',(val('idType')||'ID')+'  '+val('dlNumber')+' '+val('dlState'));
   R('Height / weight',val('height')+'  '+val('weight')); R('Eyes / hair',val('eyes')+'  '+val('hair'));
   R('Marks',val('marks')); R('U.S. citizen',val('citizen')); R('How long in U.S.',val('howLongUS'));
   R('Nationality',val('nationality')); R('Alien #',val('alienNo')); R('Medical',val('medical'));
   H('5. EMPLOYMENT');
-  R('Employer',val('employer')); R('Address',val('employerAddr'));
+  R('Employer',val('employer')); R('Employer phone',val('employerTel')); R('Address',val('employerAddr'));
   R('How long / position',val('empHowLong')+'  '+val('empPosition'));
   R('Supervisor',val('empSuper')+'  '+val('empSuperTel'));
   R('Prior employer',val('empPrior')); R('Address',val('empPriorAddr'));
@@ -672,6 +723,7 @@ async function submit(){
   if(!val('signName')){toast('Type your name to sign');return;}
   /* No drawn signature required. The application is executed in BoldSign. */
   if(!$('#agree').checked){toast('Please check the agreement box');return;}
+  composeAddress();
   const b=$('#bNext'); b.disabled=true; b.textContent='Sending…';
   const sc=smsConsent();
   let doc=null; try{ doc=pdf(); }catch(e){ toast('PDF error: '+e.message); }
@@ -681,11 +733,11 @@ async function submit(){
     +'This is the data sheet. The EXECUTED application arrives separately from BoldSign\n'
     +'once the defendant signs it. Do not treat this attachment as a signed document.\n'
     +'Submitted: '+new Date().toLocaleString()+'\n\n'
-    +'DEFENDANT: '+val('defName')+'\nDOB: '+val('dob')+'\nSSN (last 4): '+ssnLast4()+'\nDL: '+val('dlNumber')+' '+val('dlState')+'\n'
-    +'Bond: '+val('bond')+'\nCourt: '+val('courtName')+'  County: '+val('county')+'\nCharges: '+val('charges')+'\n\n'
+    +'DEFENDANT: '+val('defName')+'\nDOB: '+val('dob')+'\nSSN (last 4): '+ssnLast4()+'\nID: '+(val('idType')||'ID')+' '+val('dlNumber')+' '+val('dlState')+'\n'
+    +'Bond: '+val('bond')+'\nCourt: '+val('courtName')+'  County: '+val('county')+'\nCharges: '+val('charges')+'\nCase/booking: '+val('caseNo')+'\nNext court: '+val('nextCourt')+'\n\n'
     +'Mobile: '+val('phone')+'\nEmail: '+val('email')+(emailVerified?' (VERIFIED)':' (NOT verified)')+'\n'
     +'Address: '+val('address')+'\n\n'
-    +'Employer: '+val('employer')+'\nReferences given: '+(function(){let c=0;for(let i=1;i<=nRef();i++)if(val('refName'+i))c++;return c;})()+'\n\n'
+    +'Employer: '+val('employer')+(val('employerTel')?(' · '+val('employerTel')):'')+'\nReferences given: '+(function(){let c=0;for(let i=1;i<=nRef();i++)if(val('refName'+i))c++;return c;})()+'\n\n'
     +'*** RISK FLAGS ***\n'
     +'Ever failed to appear: '+(val('fta')||'not answered')+(val('fta')==='Yes'?'   <<< AGENT APPROVAL REQUIRED':'')+'\n'
     +'On parole/probation: '+(val('parole')||'not answered')+'\n'
@@ -719,6 +771,12 @@ async function submit(){
      application and can paper it by hand rather than losing the submission. */
   const es = await sendForSignature(doc);
 
+  /* One bond record for both forms, the defendant's Sun Surety pages, and the
+     "what is still missing" email and text. All of it runs on the server
+     (/api/bond), so it finishes even if the phone leaves this page. keepalive
+     lets the request itself survive the page closing. */
+  const bi = await bondIntake(es);
+
   $('#wrap').classList.add('hidden'); $('#nav').classList.add('hidden'); $('#ok').classList.remove('hidden');
   if(sent){
     $('#okB').textContent = (es.ok && es.signLink)
@@ -733,6 +791,11 @@ async function submit(){
       a.textContent='Sign your application now';
       ($('#ok').querySelector('.card')||$('#ok')).appendChild(a);
     } else if(!es.ok && es.error){ $('#okRef').textContent='Signing reference: '+es.error; }
+    if(bi && bi.ok){
+      const p=document.createElement('p'); p.style.cssText='font-size:14px;margin-top:14px';
+      p.textContent='We are also sending you your bond agreement pages to sign, and an email and text listing anything still needed. Questions: (561) 623-7777.';
+      ($('#ok').querySelector('.card')||$('#ok')).appendChild(p);
+    }
   } else {
     /* Do NOT hand the applicant a PDF to email on. That is the
        paperwork-by-email path we removed. */
@@ -740,6 +803,28 @@ async function submit(){
     $('#okRef').textContent='Reference: '+err;
   }
   window.scrollTo(0,0);
+}
+
+/* ---- bond record + defendant Sun Surety pages + next steps ---- */
+function refList(){ const out=[]; for(let i=1;i<=nRef();i++){ if(!val('refName'+i)) continue;
+  out.push({name:val('refName'+i),relation:val('refRel'+i),address:val('refAddr'+i),employer:val('refEmp'+i),
+            home:val('refHome'+i),cell:val('refCell'+i)}); } return out; }
+async function bondIntake(es){
+  try{
+    const sc=smsConsent();
+    const r=await fetch('/api/bond',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+      body:JSON.stringify({action:'intake',party:'defendant',storeId:window.__storeId||'',
+        applicationDocId:(es&&es.documentId)||'',
+        person:{name:val('defName'),email:val('email'),emailVerified:emailVerified,phone:val('phone'),
+          phoneHome:val('phoneHome'),phoneWork:val('phoneWork'),smsCase:sc.case,
+          address:composeAddress(),dob:val('dob'),idType:val('idType'),idNumber:val('dlNumber'),idState:val('dlState'),
+          ssnLast4:String(val('ssn')).replace(/\D/g,'').slice(-4),employer:val('employer'),employerTel:val('employerTel')||val('empSuperTel'),
+          references:refList()},
+        bond:{defName:val('defName'),dob:val('dob'),bond:val('bond'),court:val('courtName'),county:val('county'),
+          charges:val('charges'),caseNo:val('caseNo'),nextCourt:val('nextCourt'),powerNo:val('powerNo'),
+          risk:{fta:val('fta'),parole:val('parole'),otherBond:val('otherBond')}}})});
+    return await r.json().catch(()=>({ok:false}));
+  }catch(e){ return {ok:false,error:String(e&&e.message||e)}; }
 }
 
 /* ---- e-signature ----

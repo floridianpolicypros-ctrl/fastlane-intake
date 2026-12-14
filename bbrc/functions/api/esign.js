@@ -69,7 +69,16 @@ const PACKETS = {
      (sigPage / sigTop) instead of us guessing. That is strictly more
      reliable than a hand-measured map and it cannot drift when the form
      changes: whoever moves the line moves the field with it. */
-  defendant:       { clientDoc: true, label: "Defendant Application" }
+  defendant:       { clientDoc: true, label: "Defendant Application" },
+
+  /* THE DEFENDANT'S SUN SURETY PAGES. Until Dec 2026 the defendant was only
+     ever sent the application above, so no defendant signed anything on the
+     Sun Surety paper. This envelope is page 1 a defendant acknowledgment
+     (court appearance and bond conditions) and pages 2-5 the Sun Surety Bail
+     Bond Agreement, whose page 1 has the "Defendant Sign / Print" block.
+     Built by bbrc-tools/build_defendant_pages.py; positions in DEF_FIELDS.
+     Sent by /api/bond after /defendant is submitted. */
+  defendant_pages: { file: "BBRC-Defendant-Pages.pdf", label: "Defendant Bond Agreement Pages", defPages: true }
 
   /* Real-property collateral is deliberately absent. A recordable
      Florida mortgage needs two witnesses and a notary (Fla. Stat.
@@ -121,6 +130,12 @@ const SIG_FIELDS = {
     { id: "indem_date_1",  x: 312, ruleTop: 601, w: 150, type: "DateSigned", required: true }
   ],
   9: [
+    /* The agreement's own header was never filled: Defendant, Indemnitor(s)
+       and Total Bond Amount went out blank on every packet. Same rules as the
+       defendant's copy (DEF_FIELDS page 2); "key" names the data value. */
+    { id: "agr9_defendant",  key: "def_name",      x: 222, ruleTop: 202, w: 340 },
+    { id: "agr9_indemnitor", key: "indem_print_3", x: 88,  ruleTop: 224, w: 470 },
+    { id: "agr9_bond",       key: "bond_amount",   x: 114, ruleTop: 271, w: 180 },
     { id: "indem_sig_2",   x: 385, ruleTop: 372, w: 190, type: "Signature",  required: true },
     { id: "indem_print_2", x: 385, ruleTop: 393, w: 190, fillName: true },
     { id: "indem_date_2",  x: 341, ruleTop: 332, w: 150, type: "DateSigned", required: true }
@@ -162,6 +177,45 @@ const SIG_FIELDS = {
     { id: "note_date_sig",  x: 547, ruleTop: 654, w:  42, type: "DateSigned", required: true }
   ]
 };
+
+/* Defendant pages geometry, in points from the page top, like SIG_FIELDS.
+   Page 1 is our own acknowledgment (rows every 22pt from 196); page 2 is the
+   Sun Surety agreement, measured off its printed rules (the scan is 609x783pt
+   and very slightly skewed, so each box sits a point above the rule). */
+const DEF_ROWS = ["dp_def_name", "dp_dob", "dp_case", "dp_court", "dp_charges", "dp_next_court",
+                  "dp_bond", "dp_power", "dp_indem", "dp_receipt"];
+const DEF_FIELDS = {
+  1: DEF_ROWS.map((id, i) => ({ id, x: 198, ruleTop: 196 + i * 22, w: 356 })).concat([
+    { id: "dp_sig",   x: 54,  ruleTop: 640, w: 276, type: "Signature",  required: true },
+    { id: "dp_date",  x: 372, ruleTop: 640, w: 186, type: "DateSigned", required: true },
+    { id: "dp_print", x: 54,  ruleTop: 672, w: 276, fillName: true }
+  ]),
+  2: [
+    { id: "agr_date",       x: 58,  ruleTop: 202, w: 110 },
+    { id: "agr_defendant",  x: 222, ruleTop: 202, w: 340 },
+    { id: "agr_indemnitor", x: 88,  ruleTop: 224, w: 470 },
+    { id: "agr_power",      x: 103, ruleTop: 246, w: 455 },
+    { id: "agr_bond",       x: 114, ruleTop: 271, w: 180 },
+    { id: "agr_def_sig",    x: 100, ruleTop: 373, w: 190, type: "Signature",  required: true },
+    { id: "agr_def_print",  x: 100, ruleTop: 394, w: 180, fillName: true },
+    { id: "agr_def_date",   x: 341, ruleTop: 332, w: 150, type: "DateSigned", required: true }
+  ]
+};
+function buildDefFields(data, signerName) {
+  const out = [];
+  for (const pg of Object.keys(DEF_FIELDS)) {
+    for (const f of DEF_FIELDS[pg]) {
+      const isSig = f.type === "Signature";
+      const fld = { id: f.id, name: f.id, fieldType: f.type || "TextBox", pageNumber: Number(pg),
+        bounds: { x: px(f.x), y: px(f.ruleTop - (isSig ? SIG_UP : TEXT_UP)), width: px(f.w), height: px(isSig ? SIG_H : TEXT_H) },
+        isRequired: !!f.required };
+      const v = f.fillName ? signerName : (data && data[f.key || f.id]);
+      if (!f.type && v !== undefined && v !== null && String(v).trim() !== "") { fld.value = String(v).slice(0, 120); fld.isReadOnly = true; }
+      out.push(fld);
+    }
+  }
+  return out;
+}
 
 /* Source page -> 1-based position inside this packet variant. The offset is
    real: the Florida Addendum is source page 8 but page 5 of the no-collateral
@@ -238,7 +292,7 @@ function buildFields(packet, data, signerName, map) {
         bounds: { x: px(f.x), y: px(f.ruleTop - up), width: px(f.w), height: px(h) },
         isRequired: !!f.required
       };
-      const v = f.fillName ? signerName : (data && data[f.id]);
+      const v = f.fillName ? signerName : (data && data[f.key || f.id]);
       if (!f.type && v !== undefined && v !== null && String(v).trim() !== "") { fld.value = String(v); fld.isReadOnly = true; }
       out.push(fld);
     }
@@ -392,6 +446,10 @@ if (action === "signlink") {
       const f = buildClientDocFields(b.sig || { page: 1, top: 600 }, "Preview Name") || [];
       return j({ ok: true, packet, clientDoc: true, pages: null, fieldCount: f.length, fields: f });
     }
+    if (PACKETS[packet].defPages) {
+      const f = buildDefFields(b.data || {}, "Preview Name");
+      return j({ ok: true, packet, file: PACKETS[packet].file, pages: 5, fieldCount: f.length, fields: f });
+    }
     /* Preview has to load the map too, or it reports the signature fields
        only and looks exactly like the bug it is meant to catch. */
     const f = buildFields(packet, b.data || {}, "Preview Name", await loadFieldMap(request));
@@ -439,7 +497,7 @@ if (action === "signlink") {
 
     /* Receipt first so the executed PDF opens on the statement of charges,
        the way the paper packet does. */
-    if (b.receiptPdf) {
+    if (b.receiptPdf && !PACKETS[packet].defPages) {
       const rb = String(b.receiptPdf).replace(/^data:[^,]*,/, "");
       if (rb.length > 40) files.push("data:application/pdf;base64," + rb);
     }
@@ -460,7 +518,7 @@ if (action === "signlink") {
 
        A failure to build them must never cost the bond, so a missing or
        malformed images file is simply absent rather than fatal. */
-    if (b.imagesPdf) {
+    if (b.imagesPdf && !PACKETS[packet].defPages) {
       const ip = String(b.imagesPdf).replace(/^data:[^,]*,/, "");
       if (ip.length > 40) files.push("data:application/pdf;base64," + ip);
     }
@@ -476,7 +534,7 @@ if (action === "signlink") {
      bond agreement, and keeping it out of the middle leaves the Sun
      Surety packet contiguous. Optional by design - a missing consent
      page must never block a bond going out. */
-  if (b.consentPdf) {
+  if (b.consentPdf && !PACKETS[packet].defPages) {
     const cb = String(b.consentPdf).replace(/^data:[^,]*,/, "");
     if (cb.length > 40) files.push("data:application/pdf;base64," + cb);
   }
@@ -489,7 +547,8 @@ if (action === "signlink") {
   }
 
   const signer = { name, signerType: "Signer", locale: "EN",
-                   formFields: shiftPages(clientDocFields || buildFields(packet, b.data || {}, name, await loadFieldMap(request)), leadPages(packet, b)) };
+                   formFields: PACKETS[packet].defPages ? buildDefFields(b.data || {}, name)
+                             : shiftPages(clientDocFields || buildFields(packet, b.data || {}, name, await loadFieldMap(request)), leadPages(packet, b)) };
   if (mode === "sms") {
     /* BoldSign sends the text itself — no Twilio account and no A2P 10DLC
        carrier registration, which would otherwise be a multi-week wait. */

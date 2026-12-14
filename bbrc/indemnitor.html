@@ -109,7 +109,9 @@
   <h2 class="step" data-i="s1t">Who are you bailing out?</h2>
   <p class="sub" data-i="s1s">Just the basics to start. We'll figure out your cost automatically.</p>
   <div class="grid">
-    <div class="full"><label data-i="defName">Full name of person in jail *</label><input name="defName" required autocomplete="off"></div>
+    <div class="full"><label data-i="defName">Full name of person in jail *</label><input name="defName" required autocomplete="off">
+      <p class="hint" data-i="defNameH">First, middle and last name, exactly as on the jail booking (include any hyphenated last name).</p></div>
+    <div class="field"><label data-i="defDob">Their date of birth <span class="opt">(if known)</span></label><input name="defDob" type="date" autocomplete="off"></div>
     <div class="full"><label data-i="jail">Which jail?</label>
       <select name="jail" id="jail"></select>
       <div class="hint" id="jailInfo" style="margin-top:6px"></div></div>
@@ -251,13 +253,25 @@
         <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>
       </p>
     </div>
-    <div class="full"><label data-i="addr">Current home address *</label><input name="address" required autocomplete="street-address"></div>
+    <!-- Current address is split into its parts. It used to be ONE box with
+         autocomplete="street-address", and a phone's autofill then put address
+         line 1 in it and dropped line 2 (the unit) into the NEXT box down,
+         which was Former Address. That is how Piascik's packet came out as
+         current "16 Royal Palm Way" / former "Unit 101", with city and ZIP
+         lost. The hidden "address" field is rebuilt from the parts, so every
+         PDF, email and packet that reads val('address') gets the full line. -->
+    <div class="full"><label data-i="addrSt">Street address *</label><input name="addrStreet" required autocomplete="address-line1"></div>
+    <div class="field"><label data-i="addrUnit">Apt / unit <span class="opt">(if any)</span></label><input name="addrUnit" autocomplete="address-line2"></div>
+    <div class="field"><label data-i="addrCity">City *</label><input name="addrCity" required autocomplete="address-level2"></div>
+    <div class="field"><label data-i="addrState">State *</label><input name="addrState" required maxlength="2" value="FL" autocomplete="address-level1" style="text-transform:uppercase"></div>
+    <div class="field"><label data-i="addrZip">ZIP *</label><input name="addrZip" required inputmode="numeric" maxlength="10" autocomplete="postal-code"></div>
+    <input type="hidden" name="address">
     <div class="field"><label data-i="howlong">How long there?</label><input name="addrHowLong" placeholder="e.g. 3 years"></div>
     <div class="field"><label data-i="rentown">Rent or own?</label>
       <div class="chips" data-chip="rentOwn"><div class="chip" data-v="Rent" data-i="rent">Rent</div><div class="chip" data-v="Own" data-i="own">Own</div></div>
       <input type="hidden" name="rentOwn"></div>
     <div class="full"><label data-i="ll">Landlord / mortgage holder</label><input name="landlord"></div>
-    <div class="full"><label data-i="fmr">Former home address</label><input name="formerAddress"></div>
+    <div class="full"><label data-i="fmr">Former home address</label><input name="formerAddress" autocomplete="off"></div>
     <div class="field"><label><span data-i="fmrHl">How long at former address?</span> <span class="opt" data-i="optL">(optional)</span></label><input name="formerHowLong"></div>
     <div class="field"><label><span data-i="fmrRo">Rented or owned?</span> <span class="opt" data-i="optL">(optional)</span></label><select name="formerRentOwn"><option value=""></option><option>Rent</option><option>Own</option></select></div>
     <div class="full"><label><span data-i="fmrLl">Former landlord / mortgage holder</span> <span class="opt" data-i="optL">(optional)</span></label><input name="formerLandlord"></div>
@@ -547,19 +561,28 @@ const CONFIG={
 const TOTAL=7;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const f=document.getElementById('f');
+['addrStreet','addrUnit','addrCity','addrState','addrZip'].forEach(n=>{const e=f.elements[n]; if(e){e.addEventListener('input',composeAddress);e.addEventListener('change',composeAddress);}});
 let step=1, LANG='en', ip='', geo='', reading=0;
 /* Kept only so the generated PDF keeps its blank signature rule; nothing
    sets it true now that signing moved to BoldSign. */
 const inked=false;
 const imgs={}, files={};
 const val=n=>{const e=f.elements[n];return e?(e.value||'').trim():''};
+/* Rebuild the one-line current address from its parts: "16 Royal Palm Way, Unit 101, Boca Raton, FL 33432".
+   Runs on every edit of any part, so the hidden field is always current. */
+function composeAddress(){
+  const g=n=>{const e=f.elements[n];return e?String(e.value||'').trim():'';};
+  let unit=g('addrUnit'); if(unit && /^\d+[a-z]?$/i.test(unit)) unit='Unit '+unit;
+  const line=[g('addrStreet'),unit,g('addrCity'),[g('addrState').toUpperCase(),g('addrZip')].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  if(f.elements['address']) f.elements['address'].value=line; return line;
+}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);}
 
 /* ===== i18n ===== */
 const ES={
  ttl:"Solicitud de Fianza — Co-firmante", sub2:"Bail Bond Release Center of the Palm Beaches",
  s1t:"¿A quién va a sacar de la cárcel?", s1s:"Solo lo básico. Calculamos su costo automáticamente.",
- defName:"Nombre completo de la persona en la cárcel *", jail:"¿Cuál cárcel?", bond:"Monto total de la fianza *",
+ defName:"Nombre completo de la persona en la cárcel *", defNameH:"Nombre, segundo nombre y apellidos, tal como aparecen en el registro de la cárcel.", defDob:"Su fecha de nacimiento (si la sabe)", jail:"¿Cuál cárcel?", bond:"Monto total de la fianza *",
  blot:"Abrir blotter →", vBtn:"Abrir registros de la cárcel",
  holdQ:"¿Hay una retención (hold) sobre esta persona? *", hNo:"Sin retención", hIce:"Retención de inmigración / ICE",
  hAgency:"Otro condado o agencia", hVop:"Probación / VOP", hUnk:"No estoy seguro",
@@ -582,7 +605,7 @@ const ES={
  s3t:"Su información", s3s:"Usted es el co-firmante (indemnizador) — la persona responsable de la fianza.",
  rel:"Su relación con la persona en la cárcel *", relO:"Describa la relación", fn:"Nombre *", ln:"Apellido *", mid:"Segundo nombre", nick:"Apodo / alias",
  mob:"Teléfono móvil *", home:"Teléfono de casa", workp:"Teléfono del trabajo", em:"Correo electrónico *",
- addr:"Dirección actual *", howlong:"¿Cuánto tiempo ahí?", rentown:"¿Renta o es dueño?", rent:"Renta", own:"Dueño",
+ addr:"Dirección actual *", addrSt:"Calle y número *", addrUnit:"Apto / unidad", addrCity:"Ciudad *", addrState:"Estado *", addrZip:"Código postal *", howlong:"¿Cuánto tiempo ahí?", rentown:"¿Renta o es dueño?", rent:"Renta", own:"Dueño",
  ll:"Arrendador / acreedor hipotecario", fmr:"Dirección anterior", dob:"Su fecha de nacimiento", born:"¿Dónde nació?",
  sex:"Sexo", ssn:"# de Seguro Social (solo últimos 4)", dl:"# de licencia", dls:"Estado de licencia", race:"Raza", nat:"Nacionalidad",
  cit:"¿Ciudadano de EE.UU.?", yes:"Sí", no:"No", hlus:"¿Cuánto tiempo en EE.UU.?", alien:"# de extranjero", soc:"Redes sociales que usa",
@@ -1592,7 +1615,7 @@ function fit(){}
    and two people who can be reached if the defendant stops answering.
    These were optional, so most files arrived without them and the only
    way to find a skip was the co-signer's own phone. */
-const REQ={1:['defName','bond','hold'],4:['collType','payMethod'],3:['relationship','firstName','lastName','phone','email','address'],5:['employer','employerTel'],6:['ref1Name','ref1Relation','ref1Phone','ref2Name','ref2Relation','ref2Phone','ref3Name','ref3Relation','ref3Phone']};
+const REQ={1:['defName','bond','hold'],4:['collType','payMethod'],3:['relationship','firstName','lastName','phone','email','addrStreet','addrCity','addrState','addrZip'],5:['employer','employerTel'],6:['ref1Name','ref1Relation','ref1Phone','ref2Name','ref2Relation','ref2Phone','ref3Name','ref3Relation','ref3Phone']};
 function bar(){const pct=Math.round((step-1)/(TOTAL-1)*100);$('#bf').style.width=pct+'%';
   $('#bl').textContent=(LANG==='es'?'Paso ':'Step ')+step+(LANG==='es'?' de ':' of ')+TOTAL;}
 function show(){$$('.stp').forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==step));
@@ -1694,7 +1717,7 @@ $('#bNext').addEventListener('click',()=>{
   const m=firstMissing();
   if(m){const lbls={defName:LANG==='es'?'nombre del acusado':'name of person in jail',bond:LANG==='es'?'monto total de la fianza':'total bond amount',hold:LANG==='es'?'si hay una retención (hold)':'whether there is a hold',payMethod:LANG==='es'?'forma de pago':'how you are paying',collType:LANG==='es'?'si hay garantía (colateral)':'whether collateral is being put up',
       relationship:LANG==='es'?'su relación':'your relationship',firstName:LANG==='es'?'nombre':'first name',lastName:LANG==='es'?'apellido':'last name',
-      phone:LANG==='es'?'teléfono':'phone',email:LANG==='es'?'correo':'email',address:LANG==='es'?'dirección':'address',
+      phone:LANG==='es'?'teléfono':'phone',email:LANG==='es'?'correo':'email',address:LANG==='es'?'dirección':'address',addrStreet:LANG==='es'?'calle y número':'street address',addrCity:LANG==='es'?'ciudad':'city',addrState:LANG==='es'?'estado':'state',addrZip:LANG==='es'?'código postal':'ZIP code',
       employer:LANG==='es'?'su empleador':'your employer',employerTel:LANG==='es'?'el teléfono del empleador':'your employer phone number',
       ref1Name:LANG==='es'?'el nombre de la primera referencia':'the first reference name',
       ref1Relation:LANG==='es'?'cómo conoce a la primera referencia':'how you know the first reference',
@@ -2339,6 +2362,7 @@ async function submit(){
      second, weaker signature for no benefit. The typed name plus the agree
      box remain as the application attestation. */
   if(!$('#agree').checked){toast(LANG==='es'?'Marque la casilla':'Please check the agreement box');return;}
+  composeAddress();
   const b=$('#bNext');b.disabled=true;b.textContent=LANG==='es'?'Enviando…':'Sending…';
   await reserveNumbers();   // consecutive PR-/CR- numbers, before anything renders
   await makeDocHash();      // fingerprint for the Certificate of Completion
@@ -2421,6 +2445,23 @@ async function submit(){
      agent still gets the full application and can paper it by hand rather
      than losing the submission entirely. */
   window.__esign = await sendForSignature(rcp);
+  /* One bond record shared with the defendant's own application, plus the
+     "what is still missing" email/text and the agency FYI. Server-side, so it
+     completes even if the phone leaves the page. */
+  try{
+    const refs=[1,2,3].map(i=>({name:val('ref'+i+'Name'),relation:val('ref'+i+'Relation'),address:val('ref'+i+'Address'),
+      employer:val('ref'+i+'Employer'),cell:val('ref'+i+'Phone'),home:val('ref'+i+'Home'),work:val('ref'+i+'Work')})).filter(r=>r.name);
+    const sc=smsConsent();
+    fetch('/api/bond',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({
+      action:'intake',party:'indemnitor',storeId:window.__storeId||'',receiptNo:recNo(),
+      applicationDocId:(window.__esign&&window.__esign.id)||'',
+      person:{name:[val('firstName'),val('middleName'),val('lastName')].filter(Boolean).join(' '),email:val('email'),
+        emailVerified:!!(emailVerified&&emailVerifiedFor===val('email')),phone:val('phone'),phoneHome:val('phoneHome'),
+        phoneWork:val('phoneWork'),smsCase:!!sc.case,address:val('address'),employer:val('employer'),employerTel:val('employerTel'),
+        relationship:relText(),references:refs},
+      bond:{defName:val('defName'),dob:val('defDob'),bond:val('bond'),court:courtName(),county:jailCounty(),
+        charges:val('charges'),booking:val('booking'),jail:val('jail')}})}).catch(()=>{});
+  }catch(_){}
   storeCopy({kind:'indemnitor', storeId:window.__storeId||'', ref:recNo(), coll:(collTaken()?collNo():''), tmp:!!(window.__recTmp||window.__collTmp),
     defendant:val('defName'), client:[val('firstName'),val('lastName')].filter(Boolean).join(' '),
     email:val('email'), phone:val('phone'), bond:val('bond'), premium:calc(), payMethod:val('payMethod'),

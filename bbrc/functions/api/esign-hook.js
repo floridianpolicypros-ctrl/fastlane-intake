@@ -75,15 +75,26 @@ export async function onRequestPost(context) {
      Recording it here, rather than at submission, means a row exists for
      exactly the files that are actually waiting on a signature - which is
      what the overdue chaser looks for. */
+  /* "no-receipt-no" is a placeholder, not a file. Every defendant
+     application carried it, so they all piled onto ONE bond_files row and
+     overwrote each other's document and signer. Treat it as no receipt and
+     key the file by its document id instead. */
+  const fileRef = (receiptNo && receiptNo !== "no-receipt-no") ? receiptNo : documentId;
+
   if (eventType === "Sent") {
-    context.waitUntil(markFile(env, receiptNo || documentId,
+    context.waitUntil(markFile(env, fileRef,
       { document_id: documentId, client_email: signer.signerEmail || "", submitted_at: Date.now() }));
   }
 
   if (eventType === "Completed") {
-    context.waitUntil(deliverSigned(env, documentId, signer.signerEmail || "", receiptNo, new URL(request.url).origin));
-    context.waitUntil(onSigned(env, documentId, receiptNo, signer.signerEmail || "",
+    const origin = new URL(request.url).origin;
+    context.waitUntil(deliverSigned(env, documentId, signer.signerEmail || "", receiptNo === "no-receipt-no" ? "" : receiptNo, origin));
+    context.waitUntil(onSigned(env, documentId, fileRef, signer.signerEmail || "",
                                signer.signerName || ""));
+    /* Tell the shared bond record, so the 24h reminder and the next-steps
+       lists stop asking for something that is now signed. */
+    context.waitUntil(fetch(origin + "/api/bond", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "signed", documentId }) }).catch(() => {}));
   }
 
   if (eventType === "SendFailed" || eventType === "Declined") {
@@ -183,17 +194,33 @@ async function deliverSigned(env, documentId, signerEmail, receiptNo, origin) {
        Pulling it back out is cheaper and more reliable than threading it
        through BoldSign's metadata, and if the lookup fails we fall back to
        the signer rather than losing the email. */
-    let defName = "";
+    let defName = "", title = "";
     try {
       const pr = await fetch(API + "/v1/document/properties?documentId=" + encodeURIComponent(documentId),
         { headers: { "X-API-KEY": env.BOLDSIGN_KEY } });
       if (pr.ok) {
         const pd = await pr.json();
-        const title = String((pd && pd.messageTitle) || (pd && pd.documentTitle) || "");
+        title = String((pd && pd.messageTitle) || (pd && pd.documentTitle) || "");
         const parts = title.split("\u2014");
         if (parts.length > 1) defName = parts[parts.length - 1].trim();
       }
     } catch (_) {}
+
+    /* Defendant documents (the application, and the Sun Surety defendant
+       pages) were being announced as "indemnitor paperwork" with receipt
+       "no-receipt-no". Name them for what they are, and report payment from
+       the co-signer's receipt on the linked bond record, which is where the
+       money is actually recorded. */
+    const isDef = /^Defendant/i.test(title);
+    const what = isDef ? (/Pages/i.test(title) ? "defendant Sun Surety pages" : "defendant application") : "indemnitor paperwork";
+    if (isDef) {
+      try {
+        const lk = await env.DB.prepare(
+          "SELECT l.receipt_no FROM bond_parties p JOIN bond_links l ON l.id=p.bond_id WHERE p.pages_doc_id=? OR p.app_doc_id=? LIMIT 1"
+        ).bind(documentId, documentId).first();
+        receiptNo = (lk && lk.receipt_no) || "";
+      } catch (_) { receiptNo = ""; }
+    }
 
     /* The agency copy is a separate email on purpose. Carlos was logging into
        BoldSign to fetch the packet for printing, which is an extra step on
@@ -215,12 +242,12 @@ async function deliverSigned(env, documentId, signerEmail, receiptNo, origin) {
         body: JSON.stringify({
           from: env.FROM_ADDRESS || "Bail Bond Release Center <onboarding@resend.dev>",
           to: [agency],
-          subject: (defName || signerEmail || receiptNo || "Bail bond") + " indemnitor paperwork to print"
+          subject: (defName || signerEmail || receiptNo || "Bail bond") + " " + what + " signed, to print"
                    + (pay.paid ? " \u2014 PAID " + pay.amount : " \u2014 PAYMENT NOT CONFIRMED"),
-          text: "The signed indemnitor packet is attached, ready to print.\n\n"
+          text: "The signed " + what + " " + (isDef ? "are" : "is") + " attached, ready to print.\n\n"
               + "Defendant .. " + (defName || "(not on the document title)") + "\n"
               + "Signer ..... " + (signerEmail || "(unknown)") + "\n"
-              + "Receipt .... " + (receiptNo || "(none)") + "\n"
+              + "Receipt .... " + (receiptNo || "(none)") + (isDef ? "  (co-signer's receipt on the linked bond)" : "") + "\n"
               + "Signed ..... " + stamp(Date.now()) + "\n\n"
               + "PAYMENT\n" + pay.block + "\n\n"
               + (pay.paid
@@ -229,7 +256,7 @@ async function deliverSigned(env, documentId, signerEmail, receiptNo, origin) {
               + "Document ... " + documentId + "\n"
               + "No need to log into BoldSign for this one.",
           attachments: [{ filename: (defName ? defName.replace(/[^A-Za-z0-9]+/g, "-") : "Signed")
-              + "-indemnitor-packet" + (receiptNo ? "-" + receiptNo : "") + ".pdf", content: b64 }]
+              + (isDef ? "-defendant-signed" : "-indemnitor-packet") + (receiptNo ? "-" + receiptNo : "") + ".pdf", content: b64 }]
         })
       });
     } catch (_) { /* the client copy must still go out */ }

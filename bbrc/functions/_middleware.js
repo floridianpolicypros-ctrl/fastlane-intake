@@ -63,5 +63,19 @@ export async function onRequest(context) {
   }
   const response = await context.next();
   if (!isPageView || url.pathname.startsWith("/api/")) return response;
+  maybeRemind(context, url);
   return withAnalytics(response);
+}
+
+// 24-hour "still unsigned" reminders (/api/bond?action=remind). Pages has no
+// cron, so ordinary page views run the sweep in the background, at most once
+// per 15 minutes per isolate. The sweep claims each file with a conditional
+// UPDATE, so overlapping sweeps can never send the same reminder twice, and a
+// failure here never touches the page being served.
+let lastRemindSweep = 0;
+function maybeRemind(context, url) {
+  const now = Date.now();
+  if (now - lastRemindSweep < 15 * 60 * 1000) return;
+  lastRemindSweep = now;
+  context.waitUntil(fetch(url.origin + "/api/bond?action=remind").catch(() => {}));
 }
