@@ -5,5 +5,7 @@ Disallow: /cancelled
 Disallow: /paperwork
 Disallow: /agent
 Disallow: /api/
+Disallow: /self-post
+Disallow: /self-post-agent
 
 Sitemap: https://www.24hourbailbondsnearme.com/sitemap.xml

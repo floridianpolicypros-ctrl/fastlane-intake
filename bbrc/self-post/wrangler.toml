@@ -1,0 +1,52 @@
+# Cron companion for the self-post walkthrough.
+# The form itself is Cloudflare Pages (the bbrc/ site). Do not deploy this
+# until Carlos follows DEPLOY.md. This file is not wired to `npm run deploy`.
+#
+# Feature flag defaults OFF. Live sends default OFF. Clover defaults to sandbox.
+
+name = "bbrc-self-post"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["15 * * * *"]
+
+[vars]
+SELF_POST_ENABLED = "0"
+SELF_POST_LIVE = "0"
+SELF_POST_CARLOS_APPROVED = "0"
+SELF_POST_RETENTION_DAYS = "365"
+WARRANT_WAIT_MINUTES = "10"
+PUBLIC_ORIGIN = "https://www.24hourbailbondsnearme.com"
+CLOVER_ENV = "sandbox"
+
+[[d1_databases]]
+binding = "SELF_POST_DB"
+database_name = "bbrc-self-post"
+database_id = "REPLACE_WITH_D1_ID"
+
+[[r2_buckets]]
+binding = "SELF_POST_FILES"
+bucket_name = "bbrc-self-post-files"
+
+# Secrets (wrangler secret put NAME). Never commit values.
+# ALLO_API_KEY
+# CLOVER_API_TOKEN
+# CLOVER_MERCHANT_ID
+# CLOVER_WEBHOOK_SECRET
+# GMAIL_CLIENT_ID
+# GMAIL_CLIENT_SECRET
+# GMAIL_REFRESH_TOKEN
+# INGEST_TOKEN
+# SELF_POST_SIGNING_SECRET
+# ZELLE_RECIPIENT
+# ZELLE_NAME
+# LOUIS_PHONE
+# LOUIS_EMAIL
+# MAURICE_PHONE
+# MAURICE_EMAIL
+# CARLOS_CELL
+# CARLOS_EMAIL
+# JAIL_MAPS_URL
+# JAIL_PHOTO_URL
+# ON_DUTY_AGENT_ID

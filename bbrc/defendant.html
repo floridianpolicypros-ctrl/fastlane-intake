@@ -71,6 +71,7 @@
 <header class="top"><div class="inner">
   <h1>Bail Bond Application — Defendant</h1>
   <p>Bail Bond Release Center of the Palm Beaches · (561) 833-4388 · Carlos Sevilla, FL Lic. #P204302</p>
+  <p id="selfPostLink" hidden style="margin:8px 0 0;font-size:13px"><a href="/self-post">Self-surrender walkthrough</a></p>
 </div></header>
 
 <div class="wrap" id="wrap">
@@ -338,6 +339,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
+fetch("/api/self-post").then(function (r) { return r.json(); }).then(function (d) {
+  if (d && d.enabled) document.getElementById("selfPostLink").hidden = false;
+}).catch(function () {});
 
 /* ===== server copy (item 5) =====
    Email is no longer the only record. Every submission, with its PDFs and

@@ -1,3 +1,6 @@
+import { handleSelfPost } from "../self-post/lib/handle.js";
+import { D1Repo } from "../self-post/lib/d1-repo.js";
+
 // One public address for search engines: www.24hourbailbondsnearme.com.
 // Page views on the old apply. subdomain get a permanent (301) redirect to the
 // same path on www. API calls and form posts are never redirected, so payments,
@@ -43,6 +46,10 @@ async function withAnalytics(response) {
 export async function onRequest(context) {
   const { request } = context;
   const url = new URL(request.url);
+  if (url.pathname === "/api/self-post" || url.pathname.startsWith("/api/self-post/")) {
+    const repo = context.env && context.env.SELF_POST_DB ? new D1Repo(context.env.SELF_POST_DB) : null;
+    return handleSelfPost(request, context.env || {}, repo);
+  }
   const isPageView = request.method === "GET" || request.method === "HEAD";
   if (isPageView && isOldWordPressUrl(url)) {
     return new Response("Gone", {

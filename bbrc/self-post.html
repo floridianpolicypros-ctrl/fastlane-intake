@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Self-surrender walkthrough | Bail Bond Release Center</title>
+<style>
+  :root{--brand:#243a6b;--gold:#c9a24b;--bg:#eef3f9;--card:#fff;--line:#dbe4ef;--muted:#6b7a90;--ok:#0a6b31;--bad:#8c2f16}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#1c2733;line-height:1.45}
+  header{background:#fff;border-bottom:3px solid var(--gold)}
+  header .in{max-width:640px;margin:0 auto;padding:14px 16px}
+  header h1{margin:0;font-size:18px;color:var(--brand)}
+  header p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .wrap{max-width:640px;margin:0 auto;padding:14px 16px 110px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  h2{margin:0 0 6px;font-size:17px;color:var(--brand)}
+  label{display:block;font-size:13px;font-weight:650;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px}
+  .check input{width:auto;margin-top:3px;transform:scale(1.2)}
+  .hint{color:var(--muted);font-size:13px;margin:6px 0 0}
+  .err{background:#fff6f4;border:1px solid #f0c8bd;color:var(--bad);border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+  .ok{background:#eefaf1;border:1px solid #bfe6cd;color:var(--ok);border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+  .test{background:#fff8e8;border:1px solid #ead7a1;border-radius:10px;padding:10px;font-size:13px;margin-bottom:12px}
+  .choice{display:flex;gap:8px;flex-wrap:wrap}
+  .choice button,.btn,.btn2{border-radius:10px;padding:12px 14px;font-size:15px;font-weight:700;cursor:pointer}
+  .choice button,.btn2{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .choice button.on,.btn{background:var(--brand);color:#fff;border:none}
+  .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px}
+  .nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+  .nav .btn{flex:1}
+  .hidden{display:none!important}
+  a{color:var(--brand)}
+  .slot{display:block;width:100%;text-align:left;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Self-surrender walkthrough</h1>
+  <p>Bail Bond Release Center of the Palm Beaches · (561) 833-4388 · Florida license P204302</p>
+</div></header>
+<div class="wrap">
+  <div id="closed" class="card">
+    <h2>Call the office</h2>
+    <p>This online walkthrough is not open yet. Call <a href="tel:+15618334388">(561) 833-4388</a>. The full defendant application is still at <a href="/defendant">/defendant</a>.</p>
+  </div>
+  <div id="app" class="hidden">
+    <div id="banner" class="test hidden"></div>
+    <p class="hint">This is the self-surrender file. It does not replace the full application at <a href="/defendant">/defendant</a>.</p>
+    <div id="err" class="err hidden"></div>
+
+    <section class="card" data-step="1">
+      <h2>1. Who you are</h2>
+      <label for="fullName">Full name</label>
+      <input id="fullName" autocomplete="name" required>
+      <div class="row">
+        <div><label for="dob">Date of birth</label><input id="dob" type="date" required></div>
+        <div><label for="mobile">Mobile</label><input id="mobile" type="tel" inputmode="tel" autocomplete="tel" required></div>
+      </div>
+      <label class="check"><input id="smsConsent" type="checkbox"> <span>By checking this box I agree that Bail Bond Release Center of the Palm Beaches, Inc. may send text messages about this bail bond to the mobile number I entered, including with an automatic telephone dialing system. Message frequency varies. Message and data rates may apply. Reply STOP to cancel and HELP for help. Consent is not a condition of getting a bail bond. <a href="/sms-terms">SMS Terms</a> · <a href="/privacy">Privacy</a></span></label>
+    </section>
+
+    <section class="card hidden" data-step="2">
+      <h2>2. Warrant check</h2>
+      <p>Would you like us to check the warrant?</p>
+      <div class="choice">
+        <button type="button" id="wYes">Yes</button>
+        <button type="button" id="wNo">No</button>
+      </div>
+      <div id="wMsg" class="ok hidden"></div>
+    </section>
+
+    <section class="card hidden" data-step="3">
+      <h2>3. Identification</h2>
+      <p class="hint">Front and back are both required.</p>
+      <label>Front<input id="idFront" type="file" accept="image/*" capture="environment"></label>
+      <label>Back<input id="idBack" type="file" accept="image/*" capture="environment"></label>
+      <p id="idState" class="hint"></p>
+    </section>
+
+    <section class="card hidden" data-step="4">
+      <h2>4. Selfie</h2>
+      <label>A photo of your face<input id="selfie" type="file" accept="image/*" capture="user"></label>
+      <p id="selfieState" class="hint"></p>
+    </section>
+
+    <section class="card hidden" data-step="5">
+      <h2>5. Social media</h2>
+      <label class="check"><input id="noSocial" type="checkbox"> I do not use social media</label>
+      <div id="profiles"></div>
+      <button type="button" class="btn2" id="addProfile">Add a profile</button>
+    </section>
+
+    <section class="card hidden" data-step="6">
+      <h2>6. Vehicle</h2>
+      <div class="choice">
+        <button type="button" data-vehicle="photo">Plate photo</button>
+        <button type="button" data-vehicle="typed">Type it</button>
+        <button type="button" data-vehicle="none">No vehicle</button>
+      </div>
+      <div id="platePhoto" class="hidden"><label>Plate photo<input id="plateFile" type="file" accept="image/*" capture="environment"></label></div>
+      <div id="plateTyped" class="hidden">
+        <div class="row">
+          <div><label>Plate</label><input id="plate"></div>
+          <div><label>State</label><input id="plateState" maxlength="2"></div>
+        </div>
+        <div class="row">
+          <div><label>Make</label><input id="make"></div>
+          <div><label>Model</label><input id="model"></div>
+        </div>
+        <label>Color</label><input id="color">
+      </div>
+    </section>
+
+    <section class="card hidden" data-step="7">
+      <h2>7. Employment</h2>
+      <div class="choice">
+        <button type="button" data-job="employed">Employed</button>
+        <button type="button" data-job="self_employed">Self-employed</button>
+        <button type="button" data-job="unemployed">Unemployed</button>
+      </div>
+      <div id="jobFields" class="hidden">
+        <label>Employer</label><input id="employer">
+        <label>Address</label><input id="employerAddress">
+        <label>Phone</label><input id="employerPhone" type="tel">
+        <label>Title</label><input id="title">
+        <label>Supervisor</label><input id="supervisor">
+        <label>How long there</label><input id="tenure" placeholder="2 years">
+        <label>Pay schedule</label>
+        <select id="paySchedule">
+          <option value="">Choose</option>
+          <option value="weekly">Weekly</option>
+          <option value="biweekly">Every two weeks</option>
+          <option value="semimonthly">Twice a month</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card hidden" data-step="8">
+      <h2>8. Three references</h2>
+      <p class="hint">Three different mobile numbers. None of them can be yours.</p>
+      <div id="refs"></div>
+    </section>
+
+    <section class="card hidden" data-step="9">
+      <h2>9. Premium</h2>
+      <p id="rate" class="hint"></p>
+      <div id="bondBox">
+        <label>Bond amount in dollars</label>
+        <input id="bondAmount" inputmode="decimal" placeholder="2000">
+        <button type="button" class="btn2" id="saveBond">Use this amount</button>
+      </div>
+      <p id="premium" class="ok hidden"></p>
+      <div class="choice" style="margin-top:12px">
+        <button type="button" id="payCard">Card</button>
+        <button type="button" id="payZelle">Zelle</button>
+      </div>
+      <div id="payMsg" class="hint"></div>
+    </section>
+
+    <section class="card hidden" data-step="10">
+      <h2>10. Walkthrough time</h2>
+      <div id="bookBox"></div>
+      <button type="button" class="btn2 hidden" id="arrived">I am at the release door</button>
+    </section>
+  </div>
+</div>
+<div class="nav hidden" id="nav"><div class="in">
+  <button type="button" class="btn2" id="back">Back</button>
+  <button type="button" class="btn" id="next">Next</button>
+</div></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const err = (m) => { const e = $("#err"); e.textContent = m || ""; e.classList.toggle("hidden", !m); };
+let step = 1, id = sessionStorage.getItem("bbrcSelfPost") || "", app = null, testMode = false;
+let vehicleMode = "", jobMode = "", warrantChoice = null;
+const STEPS = 10;
+
+function money(cents) {
+  if (cents == null) return "";
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(cents);
+  const d = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return sign + "$" + d + "." + String(abs % 100).padStart(2, "0");
+}
+async function api(path, opt) {
+  const res = await fetch("/api/self-post" + path, opt);
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "Something went wrong");
+  return data;
+}
+function show(n) {
+  step = n;
+  document.querySelectorAll("[data-step]").forEach((el) => el.classList.toggle("hidden", Number(el.dataset.step) !== n));
+  $("#back").disabled = n === 1;
+  $("#next").textContent = n === STEPS ? "Done" : "Next";
+  if (n === 9) paintPay();
+  if (n === 10) paintBook();
+}
+function paint() {
+  if (!app) return;
+  const w = app.warrant || {};
+  if (w.message) { $("#wMsg").textContent = w.message; $("#wMsg").classList.remove("hidden"); }
+  if (w.status === "timed_out" || w.status === "no_match") {
+    $("#wMsg").textContent = "We could not confirm a case in time. You can type the bond amount or leave it blank. The agent is flagged.";
+    $("#wMsg").classList.remove("hidden");
+  }
+  if (w.status === "matched" && app.bond && app.bond.amountCents) {
+    $("#wMsg").textContent = "The agent confirmed the bond. Keep going.";
+    $("#wMsg").classList.remove("hidden");
+  }
+}
+function paintPay() {
+  const bond = app && app.bond || {};
+  $("#rate").textContent = bond.rateCopy || "";
+  const locked = bond.source === "agent" && app.warrant && app.warrant.status === "matched";
+  $("#bondBox").classList.toggle("hidden", locked);
+  if (bond.premiumCents) {
+    $("#premium").textContent = "Premium " + money(bond.premiumCents) + ". Receipt " + ((app.payment && app.payment.receiptNo) || "issued at payment") + ". No card surcharge.";
+    $("#premium").classList.remove("hidden");
+  }
+  if (bond.amountCents && !$("#bondAmount").value) $("#bondAmount").value = (bond.amountCents / 100).toFixed(2);
+}
+function paintBook() {
+  const box = $("#bookBox");
+  const pay = app.payment || {};
+  if (!pay.bookingUnlocked) {
+    box.innerHTML = "<p>Booking opens after the payment is confirmed. A card payment opens it automatically. A Zelle payment opens it after Carlos approves it.</p>";
+    $("#arrived").classList.add("hidden");
+    return;
+  }
+  if (app.booked) {
+    box.innerHTML = "<div class='ok'>" + (app.booked.label || "Booked") + "</div><p>" + (app.directions || "") + "</p>";
+    $("#arrived").classList.remove("hidden");
+    return;
+  }
+  const offer = app.offer || [];
+  box.innerHTML = offer.map((s) => "<button type='button' class='btn2 slot' data-n='" + s.number + "'>" + s.number + ") " + s.label + "</button>").join("")
+    || "<p>No open times. Call (561) 833-4388.</p>";
+  box.querySelectorAll("[data-n]").forEach((btn) => btn.addEventListener("click", () => book(btn.dataset.n)));
+}
+async function refresh() {
+  if (!id) return;
+  const data = await api("/applications/" + id);
+  app = data.application;
+  paint();
+  if (step === 9) paintPay();
+  if (step === 10) paintBook();
+}
+async function upload(kind, file, extra) {
+  const fd = new FormData();
+  fd.set("kind", kind);
+  fd.set("file", file);
+  if (extra) Object.entries(extra).forEach(([k, v]) => fd.set(k, v));
+  const data = await api("/applications/" + id + "/uploads", { method: "POST", body: fd });
+  app = data.application;
+}
+function profileRow() {
+  const div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = "<label>Profile name</label><input class='pname'><label>Profile URL</label><input class='purl' placeholder='https://'><label>Screenshot</label><input class='pfile' type='file' accept='image/*'>";
+  $("#profiles").appendChild(div);
+}
+function refRows() {
+  const host = $("#refs");
+  for (let i = 1; i <= 3; i++) {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = "<strong>Reference " + i + "</strong><label>Name</label><input class='rname'><label>Relationship</label><input class='rrel'><label>Mobile</label><input class='rmob' type='tel'><label>Address</label><input class='raddr'>";
+    host.appendChild(div);
+  }
+}
+$("#addProfile").addEventListener("click", profileRow);
+profileRow();
+refRows();
+document.querySelectorAll("[data-vehicle]").forEach((btn) => btn.addEventListener("click", () => {
+  vehicleMode = btn.dataset.vehicle;
+  document.querySelectorAll("[data-vehicle]").forEach((b) => b.classList.toggle("on", b === btn));
+  $("#platePhoto").classList.toggle("hidden", vehicleMode !== "photo");
+  $("#plateTyped").classList.toggle("hidden", vehicleMode !== "typed");
+}));
+document.querySelectorAll("[data-job]").forEach((btn) => btn.addEventListener("click", () => {
+  jobMode = btn.dataset.job;
+  document.querySelectorAll("[data-job]").forEach((b) => b.classList.toggle("on", b === btn));
+  $("#jobFields").classList.toggle("hidden", jobMode !== "employed");
+}));
+$("#wYes").addEventListener("click", () => { warrantChoice = true; $("#wYes").classList.add("on"); $("#wNo").classList.remove("on"); });
+$("#wNo").addEventListener("click", () => { warrantChoice = false; $("#wNo").classList.add("on"); $("#wYes").classList.remove("on"); });
+
+async function saveStep() {
+  err("");
+  if (step === 1) {
+    const data = await api("/applications", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      fullName: $("#fullName").value, dob: $("#dob").value, mobile: $("#mobile").value, smsConsent: $("#smsConsent").checked
+    })});
+    id = data.application.id;
+    sessionStorage.setItem("bbrcSelfPost", id);
+    app = data.application;
+    if (testMode) { $("#banner").classList.remove("hidden"); $("#banner").textContent = "Test mode. No texts, card charges, or emails are sent. File " + id; }
+    return;
+  }
+  if (!id) throw new Error("Start with your name.");
+  if (step === 2) {
+    if (warrantChoice == null) throw new Error("Choose yes or no.");
+    if (!app.warrant || !app.warrant.status) {
+      const data = await api("/applications/" + id + "/warrant", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ yes: warrantChoice }) });
+      app = data.application;
+      if (data.taskId) $("#wMsg").innerHTML = "This takes a minute. Keep filling out the form. <a href='/self-post-agent?task=" + data.taskId + "'>Test mode: agent page</a>";
+      else if (warrantChoice) { $("#wMsg").textContent = "This takes a minute. Keep filling out the form."; }
+      $("#wMsg").classList.remove("hidden");
+    }
+    return;
+  }
+  if (step === 3) {
+    if ($("#idFront").files[0]) await upload("id_front", $("#idFront").files[0]);
+    if ($("#idBack").files[0]) await upload("id_back", $("#idBack").files[0]);
+    await refresh();
+    const kinds = new Set((app.uploads || []).map((u) => u.kind));
+    if (!kinds.has("id_front") || !kinds.has("id_back")) throw new Error("Front and back photos are required.");
+    $("#idState").textContent = "Both photos are in.";
+    return;
+  }
+  if (step === 4) {
+    if ($("#selfie").files[0]) await upload("selfie", $("#selfie").files[0]);
+    await refresh();
+    if (!(app.uploads || []).some((u) => u.kind === "selfie")) throw new Error("A selfie is required.");
+    $("#selfieState").textContent = "Selfie is in.";
+    return;
+  }
+  if (step === 5) {
+    const profiles = [];
+    const rows = [...$("#profiles").querySelectorAll(".card")];
+    if (!$("#noSocial").checked) {
+      for (const row of rows) {
+        const profileName = row.querySelector(".pname").value.trim();
+        const profileUrl = row.querySelector(".purl").value.trim();
+        if (!profileName && !row.querySelector(".pfile").files[0]) continue;
+        profiles.push({ profileName, profileUrl });
+      }
+    }
+    const data = await api("/applications/" + id + "/social", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ noSocial: $("#noSocial").checked, profiles }) });
+    app = data.application;
+    if (!$("#noSocial").checked) {
+      let n = 0;
+      for (const row of rows) {
+        const file = row.querySelector(".pfile").files[0];
+        const profileName = row.querySelector(".pname").value.trim();
+        if (!file || !profileName) continue;
+        await upload("social", file, { profileName, profileUrl: row.querySelector(".purl").value.trim() });
+        n++;
+      }
+      await refresh();
+      if ((app.uploads || []).filter((u) => u.kind === "social").length < profiles.length) throw new Error("Each profile needs a screenshot.");
+    }
+    return;
+  }
+  if (step === 6) {
+    if (!vehicleMode) throw new Error("Choose a plate photo, type the vehicle, or mark no vehicle.");
+    const body = { mode: vehicleMode };
+    if (vehicleMode === "typed") Object.assign(body, { plate: $("#plate").value, plateState: $("#plateState").value, make: $("#make").value, model: $("#model").value, color: $("#color").value });
+    const data = await api("/applications/" + id + "/vehicle", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    app = data.application;
+    if (vehicleMode === "photo") {
+      if ($("#plateFile").files[0]) await upload("plate", $("#plateFile").files[0]);
+      await refresh();
+      if (!(app.uploads || []).some((u) => u.kind === "plate")) throw new Error("A plate photo is required.");
+    }
+    return;
+  }
+  if (step === 7) {
+    if (!jobMode) throw new Error("Tell us if you are employed, self-employed, or unemployed.");
+    const body = { mode: jobMode };
+    if (jobMode === "employed") Object.assign(body, {
+      employer: $("#employer").value, address: $("#employerAddress").value, phone: $("#employerPhone").value,
+      title: $("#title").value, supervisor: $("#supervisor").value, tenure: $("#tenure").value, paySchedule: $("#paySchedule").value
+    });
+    app = (await api("/applications/" + id + "/employment", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).application;
+    return;
+  }
+  if (step === 8) {
+    const references = [...$("#refs").querySelectorAll(".card")].map((row) => ({
+      name: row.querySelector(".rname").value, relationship: row.querySelector(".rrel").value,
+      mobile: row.querySelector(".rmob").value, address: row.querySelector(".raddr").value
+    }));
+    app = (await api("/applications/" + id + "/references", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ references }) })).application;
+  }
+}
+$("#next").addEventListener("click", async () => {
+  $("#next").disabled = true;
+  try {
+    await saveStep();
+    if (step < STEPS) show(step + 1);
+  } catch (e) { err(e.message); }
+  $("#next").disabled = false;
+});
+$("#back").addEventListener("click", () => { err(""); if (step > 1) show(step - 1); });
+$("#saveBond").addEventListener("click", async () => {
+  try {
+    const data = await api("/applications/" + id + "/bond", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bondAmount: $("#bondAmount").value }) });
+    app = data.application; err(""); paintPay();
+  } catch (e) { err(e.message); }
+});
+$("#payCard").addEventListener("click", async () => {
+  try {
+    const data = await api("/applications/" + id + "/pay/clover", { method: "POST" });
+    app = data.application || app;
+    if (data.url) location.href = data.url;
+    else $("#payMsg").textContent = data.message || "Test mode: no card was charged. Booking stays locked.";
+  } catch (e) { err(e.message); }
+});
+$("#payZelle").addEventListener("click", async () => {
+  try {
+    const data = await api("/applications/" + id + "/pay/zelle", { method: "POST" });
+    app = data.application;
+    const z = data.instructions || {};
+    $("#payMsg").textContent = z.note || "";
+    paintPay();
+  } catch (e) { err(e.message); }
+});
+async function book(n) {
+  try {
+    const data = await api("/applications/" + id + "/book", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ number: n }) });
+    app = data.application; err(""); paintBook();
+  } catch (e) { err(e.message); }
+}
+$("#arrived").addEventListener("click", async () => {
+  try { app = (await api("/applications/" + id + "/arrived", { method: "POST" })).application; $("#arrived").textContent = "The office was notified."; }
+  catch (e) { err(e.message); }
+});
+setInterval(() => { if (id && (step === 2 || step === 9 || step === 10)) refresh().catch(() => {}); }, 3000);
+if (window.EventSource && id) {
+  const es = new EventSource("/api/self-post/applications/" + id + "/events");
+  es.onmessage = () => refresh().catch(() => {});
+}
+fetch("/api/self-post").then((r) => r.json()).then(async (s) => {
+  if (!s.enabled) return;
+  testMode = !!s.testMode;
+  $("#closed").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  $("#nav").classList.remove("hidden");
+  if (testMode) { $("#banner").classList.remove("hidden"); $("#banner").textContent = "Test mode. No texts, card charges, or emails are sent."; }
+  if (id) { try { await refresh(); } catch { id = ""; sessionStorage.removeItem("bbrcSelfPost"); } }
+  show(1);
+}).catch(() => {});
+</script>
+</body>
+</html>
