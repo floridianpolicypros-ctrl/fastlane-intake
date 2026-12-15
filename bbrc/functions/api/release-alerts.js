@@ -6,6 +6,9 @@
      [BBRC Release Alerts] {Defendant Name} - {County}
    The office bot reads these and sends the alerts. This endpoint
    does not send any texts itself.
+   Each sign-up is also saved to D1 (env.DB, table release_signups)
+   as status "active" with created_at and the ?src= value of the
+   page (for example office-qr). Saving never blocks the email.
    ============================================================ */
 
 const COUNTIES = ["Palm Beach County", "Martin County", "St. Lucie County", "Broward County", "Miami-Dade County"];
@@ -19,9 +22,10 @@ export async function onRequestPost(context) {
   const f = {
     defendantName: clean(b.defendantName, 120), dob: clean(b.dob, 12), bookingNumber: clean(b.bookingNumber, 60),
     county: clean(b.county, 40), subscriberName: clean(b.subscriberName, 120), phone: clean(b.phone, 30),
-    email: clean(b.email, 160).toLowerCase()
+    email: clean(b.email, 160).toLowerCase(), clientPhone: clean(b.clientPhone, 30),
+    clientEmail: clean(b.clientEmail, 160).toLowerCase(), src: clean(b.src, 60).replace(/[^\w.\-]/g, "")
   };
-  const missing = ["defendantName", "subscriberName", "phone", "email"].filter(k => !f[k]);
+  const missing = ["defendantName", "clientPhone", "subscriberName", "phone", "email"].filter(k => !f[k]);
   if (!f.dob && !f.bookingNumber) missing.push("dob or bookingNumber");
   if (f.dob && !/^\d{4}-\d{2}-\d{2}$/.test(f.dob)) missing.push("dob");
   if (!COUNTIES.includes(f.county)) missing.push("county");
@@ -30,10 +34,16 @@ export async function onRequestPost(context) {
   const marketing = b.marketing === true;
 
   const phone = tel(f.phone) || f.phone;
+  const clientPhone = tel(f.clientPhone) || f.clientPhone;
+  const now = Date.now();
+  const rowId = await save(env, f, phone, clientPhone, marketing, now, request);
   const subject = "[BBRC Release Alerts] " + f.defendantName + " - " + f.county;
   const text = [
     "Signup Type: Release Alerts",
+    "Status: active",
     "Defendant Name: " + f.defendantName,
+    "Client Phone: " + clientPhone,
+    "Client Email: " + (f.clientEmail || ""),
     "DOB: " + (f.dob || ""),
     "Booking Number: " + (f.bookingNumber || ""),
     "County: " + f.county,
@@ -44,17 +54,46 @@ export async function onRequestPost(context) {
     "Consent Text: " + CONSENT_TEXT,
     "Marketing Opt-In: " + (marketing ? "Yes" : "No"),
     "Source Page: https://www.24hourbailbondsnearme.com/release-alerts",
+    "Src: " + (f.src || "(none)"),
     "Signup IP: " + (request.headers.get("CF-Connecting-IP") || ""),
     "User Agent: " + clean(request.headers.get("User-Agent"), 200),
-    "Submitted Timestamp ET: " + stamp(Date.now()) + " ET"
+    "Submitted Timestamp ET: " + stamp(now) + " ET",
+    "Record ID: " + (rowId || "not saved")
   ].join("\n");
 
   const sent = await email(env, subject, text, f.email);
+  if (rowId) await mark(env, rowId, sent);
   if (!sent) return j({ ok: false, error: "Could not send. Please call 561-833-4388." }, 502);
   return j({ ok: true });
 }
 
 export const onRequestGet = () => j({ ok: true, endpoint: "release-alerts" });
+
+/* D1 copy of the sign-up. A failure here is logged and ignored: the
+   agency email is still the record the office bot works from. */
+async function save(env, f, phone, clientPhone, marketing, now, request) {
+  if (!env.DB) { console.log("release-alerts: no DB binding, not saved"); return null; }
+  try {
+    await env.DB.prepare(`CREATE TABLE IF NOT EXISTS release_signups (
+      id TEXT PRIMARY KEY, status TEXT, created_at INTEGER, src TEXT,
+      defendant_name TEXT, dob TEXT, booking_number TEXT, county TEXT,
+      client_phone TEXT, client_email TEXT, signer_name TEXT, signer_phone TEXT, signer_email TEXT,
+      consent INTEGER, consent_text TEXT, marketing INTEGER, ip TEXT, user_agent TEXT, email_sent INTEGER DEFAULT 0)`).run();
+    const id = "RA-" + now.toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+    await env.DB.prepare(`INSERT INTO release_signups (id,status,created_at,src,defendant_name,dob,booking_number,county,
+      client_phone,client_email,signer_name,signer_phone,signer_email,consent,consent_text,marketing,ip,user_agent)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, "active", now, f.src || null, f.defendantName, f.dob || null,
+      f.bookingNumber || null, f.county, clientPhone, f.clientEmail || null, f.subscriberName, phone, f.email,
+      1, CONSENT_TEXT, marketing ? 1 : 0, request.headers.get("CF-Connecting-IP") || "",
+      clean(request.headers.get("User-Agent"), 200)).run();
+    return id;
+  } catch (e) { console.log("release-alerts: save failed", String(e)); return null; }
+}
+
+async function mark(env, id, sent) {
+  try { await env.DB.prepare("UPDATE release_signups SET email_sent=? WHERE id=?").bind(sent ? 1 : 0, id).run(); }
+  catch (e) { console.log("release-alerts: mark failed", String(e)); }
+}
 
 async function email(env, subject, text, replyTo) {
   if (!env.RESEND_API_KEY) return false;

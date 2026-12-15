@@ -79,7 +79,7 @@
 
 <div class="wrap">
   <h1 class="pt">Florida Jail Release Alerts by Text &amp; Email: Palm Beach, Martin &amp; St. Lucie County Jails</h1>
-  <p style="font-size:12px;color:var(--muted);margin:0 0 12px">Updated 2026-12-12</p>
+  <p style="font-size:12px;color:var(--muted);margin:0 0 12px">Updated 2026-12-15</p>
   <div class="note"><p class="ans" style="margin:0">Bail Bond Release Center sends a text and email alert when the person you name is released from a Palm Beach County, Martin County or St. Lucie County jail, plus jail custody updates. Sign up below with the defendant's name, date of birth or booking number, and the county. Broward and Miami-Dade sign-ups are accepted too.</p></div>
   <div class="row"><a class="btn b-call" href="tel:+15618334388">Call 561-833-4388</a><a class="btn b-text" href="#signup">Sign up for alerts</a></div>
   <section class="card" id="signup">
@@ -87,27 +87,30 @@
     <p class="ans">Tell us who is in jail and where to send the alerts. We text and email you when the release happens and when there is a jail custody update. For anything urgent, call 561-833-4388 now.</p>
     <form id="wf" novalidate>
       <fieldset><legend>Person in jail</legend>
-        <label>Defendant full name<input name="defendantName" required autocomplete="off"></label>
+        <label>Client (defendant) full name<input name="defendantName" required autocomplete="off"></label>
+        <label>Client phone<input name="clientPhone" type="tel" required autocomplete="off"></label>
+        <label>Client email (optional)<input name="clientEmail" type="email" autocomplete="off"></label>
         <label>Date of birth<input name="dob" type="date"><small>Give the date of birth or the booking number below. Either one is enough.</small></label>
         <label>Booking or jacket number<input name="bookingNumber" autocomplete="off"></label>
         <label>County<select name="county" required><option value="">Choose the county</option><option>Palm Beach County</option><option>Martin County</option><option>St. Lucie County</option><option>Broward County</option><option>Miami-Dade County</option></select></label>
       </fieldset>
       <fieldset><legend>Where to send the alerts</legend>
-        <label>Your full name<input name="subscriberName" required autocomplete="name"></label>
-        <label>Mobile phone<input name="phone" type="tel" required autocomplete="tel"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Signer's full name<input name="subscriberName" required autocomplete="name"></label>
+        <label>Signer's mobile phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Signer's email<input name="email" type="email" required autocomplete="email"></label>
       </fieldset>
       <label class="chk"><input type="checkbox" name="consent" required> I consent to automated text and email alerts about my release status, including court and jail updates, sent by Bail Bond Release Center.</label>
       <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px">Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/sms-terms">SMS terms</a> and <a href="/privacy">privacy policy</a>.</p>
       <label class="chk"><input type="checkbox" name="marketing"> Optional: also send me occasional news and offers from Bail Bond Release Center by text or email. This is not required for release alerts.</label>
       <p id="werr" class="err" role="alert"></p>
-      <button type="submit" class="cta" id="wbtn">Turn on release alerts</button>
+      <p style="font-size:14.5px;font-weight:700;color:var(--brand);margin:0 0 8px;text-align:center">Free jail release notification by text and email.</p>
+      <button type="submit" class="cta" id="wbtn">Activate my free release notification</button>
     </form>
     <div id="wdone" hidden>
-      <h3>You are signed up for release alerts</h3>
-      <p>Thank you. We will text and email you when the release happens and when there is a jail custody update. Reply STOP to any text to opt out. For anything urgent, call 561-833-4388.</p>
-      <p style="font-size:13.5px;color:var(--muted)">If we have helped your family before, a Google review helps others find us. It is optional and has no effect on your alerts.</p>
-      <a class="btn b-text" href="https://search.google.com/local/writereview?placeid=ChIJYeY519zX2IgR_AjEudrNCLA" target="_blank" rel="noopener">Leave an optional Google review</a>
+      <h3>You're signed up.</h3>
+      <p>We'll text and email you the moment they're released. While you wait, would you share an honest Google review? It helps other families find help fast.</p>
+      <p style="font-size:13.5px;color:var(--muted)" id="wgo">Opening the review page&hellip; <a href="https://www.giveratings.com/bail-bonds-release-center" id="wrev">Go now</a> &middot; <a href="#" id="wno">No thanks</a></p>
+      <p style="font-size:13.5px;color:var(--muted)">Reply STOP to any text to opt out. For anything urgent, call 561-833-4388.</p>
     </div>
   </section>
   <section class="card" id="how">
@@ -141,14 +144,17 @@
 f.addEventListener('submit',function(ev){ev.preventDefault();e.textContent='';
 var d={};new FormData(f).forEach(function(v,k){d[k]=typeof v==='string'?v.trim():v});
 d.consent=f.consent.checked;d.marketing=f.marketing.checked;
-var miss=[];[['defendantName','defendant name'],['county','county'],['subscriberName','your name'],['phone','mobile phone'],['email','email']].forEach(function(p){if(!d[p[0]])miss.push(p[1])});
+try{d.src=(new URLSearchParams(location.search).get('src')||'').slice(0,60)}catch(_){d.src=''}
+var miss=[];[['defendantName','client name'],['clientPhone','client phone'],['county','county'],['subscriberName','signer name'],['phone','signer mobile phone'],['email','signer email']].forEach(function(p){if(!d[p[0]])miss.push(p[1])});
 if(!d.dob&&!d.bookingNumber)miss.push('date of birth or booking number');
 if(miss.length){e.textContent='Please fill in: '+miss.join(', ')+'.';return}
 if(!d.consent){e.textContent='Please tick the release-alert consent box to sign up.';return}
 b.disabled=true;b.textContent='Sending...';
 fetch('/api/release-alerts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
-if(r&&r.ok){f.hidden=true;document.getElementById('wdone').hidden=false;document.getElementById('signup').scrollIntoView({behavior:'smooth'})}
-else{throw new Error(r&&r.error||'error')}}).catch(function(x){b.disabled=false;b.textContent='Turn on release alerts';e.textContent='We could not send that. Please call 561-833-4388.'})})})();
+if(r&&r.ok){f.hidden=true;document.getElementById('wdone').hidden=false;document.getElementById('signup').scrollIntoView({behavior:'smooth'});
+var REV='https://www.giveratings.com/bail-bonds-release-center',t=setTimeout(function(){location.assign(REV)},2000);
+document.getElementById('wno').addEventListener('click',function(x){x.preventDefault();clearTimeout(t);document.getElementById('wgo').textContent='No problem. Your release notification is active.'})}
+else{throw new Error(r&&r.error||'error')}}).catch(function(x){b.disabled=false;b.textContent='Activate my free release notification';e.textContent='We could not send that. Please call 561-833-4388.'})})})();
 </script>
   <p class="foot">Bail Bond Release Center of the Palm Beaches is a licensed Florida bail bond agency (Florida license P204302). This page is general information about the bail process and is not legal advice. Premium rates are set by Florida law. We are not attorneys and cannot give legal advice about a case.<br><br><strong>Bail Bond Release Center of the Palm Beaches</strong> &middot; 800 S. Congress Ave., West Palm Beach, FL 33406 &middot; <a href="tel:+15618334388">561-833-4388</a> &middot; Florida bail bond license P204302<br><a href="/service-areas">Service areas</a> &middot; <a href="/martin-county-bail-bonds">Martin County bail bonds</a> &middot; <a href="/st-lucie-county-bail-bonds">St. Lucie County bail bonds</a> &middot; <a href="/bail-bond-cost-palm-beach-county">Bail bond cost</a> &middot; <a href="/payment-options">Payment options</a> &middot; <a href="/warrants">Warrant check</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/sms-terms">SMS terms</a></p>
 </div>
