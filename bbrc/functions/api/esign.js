@@ -38,6 +38,8 @@
    BOLDSIGN_KEY is a Cloudflare Secret, never logged or returned.
    ============================================================ */
 
+import { coSignersFor, signDateParts } from "./bond.js";
+
 const API = "https://api.boldsign.com";
 
 /* The Sun Surety promissory note (source page 13) contains NO interest clause
@@ -127,18 +129,32 @@ const SIG_FIELDS = {
   8: [
     { id: "indem_sig_1",   x: 145, ruleTop: 624, w: 250, type: "Signature",  required: true },
     { id: "indem_print_1", x: 163, ruleTop: 647, w: 250, fillName: true },
-    { id: "indem_date_1",  x: 312, ruleTop: 601, w: 150, type: "DateSigned", required: true }
+    /* "Signed, sealed and delivered this ___ day of ______, 20__". One
+       DateSigned box used to sit on the month blank, so it read "day of
+       12/14/2026". BoldSign's date formats cannot print a bare day, month
+       name or 2-digit year, so the three parts are filled when the packet
+       is sent (sign_day / sign_month / sign_yy from the form). */
+    { id: "indem_day_1",   key: "sign_day",   x: 180, ruleTop: 601.5, w: 97 },
+    { id: "indem_month_1", key: "sign_month", x: 312, ruleTop: 601,   w: 162 },
+    { id: "indem_yr_1",    key: "sign_yy",    x: 493, ruleTop: 600.5, w: 27 }
   ],
   9: [
     /* The agreement's own header was never filled: Defendant, Indemnitor(s)
        and Total Bond Amount went out blank on every packet. Same rules as the
        defendant's copy (DEF_FIELDS page 2); "key" names the data value. */
+    { id: "agr9_date",       key: "sign_date",     x: 58,  ruleTop: 202, w: 110 },
     { id: "agr9_defendant",  key: "def_name",      x: 222, ruleTop: 202, w: 340 },
-    { id: "agr9_indemnitor", key: "indem_print_3", x: 88,  ruleTop: 224, w: 470 },
+    { id: "agr9_indemnitor", key: "indemnitors",   x: 88,  ruleTop: 224, w: 470 },
+    { id: "agr9_power",      key: "poa_number",    x: 103, ruleTop: 246, w: 455 },
     { id: "agr9_bond",       key: "bond_amount",   x: 114, ruleTop: 271, w: 180 },
-    { id: "indem_sig_2",   x: 385, ruleTop: 372, w: 190, type: "Signature",  required: true },
-    { id: "indem_print_2", x: 385, ruleTop: 393, w: 190, fillName: true },
-    { id: "indem_date_2",  x: 341, ruleTop: 332, w: 150, type: "DateSigned", required: true }
+    { id: "agr9_day",        key: "sign_day",      x: 188, ruleTop: 332.5, w: 116 },
+    { id: "agr9_month",      key: "sign_month",    x: 342, ruleTop: 331.5, w: 156 },
+    { id: "agr9_yr",         key: "sign_yy",       x: 523, ruleTop: 331, w: 37 },
+    /* The agreement has three indemnitor blocks. Each co-signer signs their
+       own envelope, in the block for their place on the bond (data.indem_slot
+       1, 2 or 3, from /api/bond). Slot 1 is the top right block. */
+    { id: "indem_sig_2",   slot: true, type: "Signature", required: true },
+    { id: "indem_print_2", slot: true, fillName: true }
   ],
 
   /* THE PROMISSORY NOTE — source page 13, the last page of a plan packet.
@@ -178,6 +194,30 @@ const SIG_FIELDS = {
   ]
 };
 
+/* Indemnitor blocks on the Bail Bond Agreement (source page 9), measured
+   off the printed Sign / Print rules. */
+const AGR_SLOTS = {
+  1: { sig: { x: 367, ruleTop: 372,   w: 195 }, print: { x: 367, ruleTop: 392.5, w: 195 } },
+  2: { sig: { x: 92,  ruleTop: 436.5, w: 210 }, print: { x: 92,  ruleTop: 456.5, w: 210 } },
+  3: { sig: { x: 367, ruleTop: 435.5, w: 209 }, print: { x: 367, ruleTop: 455.5, w: 209 } }
+};
+function slotGeom(f, data) {
+  if (!f.slot) return f;
+  const n = [1, 2, 3].indexOf(Number(data && data.indem_slot)) + 1 || 1;
+  const g = AGR_SLOTS[n][f.type === "Signature" ? "sig" : "print"];
+  return Object.assign({}, f, g);
+}
+
+/* Never cut a value off. A long answer is printed smaller so the whole of
+   it fits inside its box (about 0.5em per character in Helvetica), down to
+   a 6pt floor; past that it is still sent whole. */
+function fitFont(value, widthPt) {
+  const n = String(value).length;
+  if (!n || !widthPt) return undefined;
+  const size = Math.floor(widthPt / (n * 0.52));
+  return size >= 11 ? undefined : Math.max(6, size);
+}
+
 /* Defendant pages geometry, in points from the page top, like SIG_FIELDS.
    Page 1 is our own acknowledgment (rows every 22pt from 196); page 2 is the
    Sun Surety agreement, measured off its printed rules (the scan is 609x783pt
@@ -198,7 +238,9 @@ const DEF_FIELDS = {
     { id: "agr_bond",       x: 114, ruleTop: 271, w: 180 },
     { id: "agr_def_sig",    x: 100, ruleTop: 373, w: 190, type: "Signature",  required: true },
     { id: "agr_def_print",  x: 100, ruleTop: 394, w: 180, fillName: true },
-    { id: "agr_def_date",   x: 341, ruleTop: 332, w: 150, type: "DateSigned", required: true }
+    { id: "agr_day",   key: "sign_day",   x: 188, ruleTop: 332.5, w: 116 },
+    { id: "agr_month", key: "sign_month", x: 342, ruleTop: 331.5, w: 156 },
+    { id: "agr_yr",    key: "sign_yy",    x: 523, ruleTop: 331,   w: 37 }
   ]
 };
 function buildDefFields(data, signerName) {
@@ -210,7 +252,10 @@ function buildDefFields(data, signerName) {
         bounds: { x: px(f.x), y: px(f.ruleTop - (isSig ? SIG_UP : TEXT_UP)), width: px(f.w), height: px(isSig ? SIG_H : TEXT_H) },
         isRequired: !!f.required };
       const v = f.fillName ? signerName : (data && data[f.key || f.id]);
-      if (!f.type && v !== undefined && v !== null && String(v).trim() !== "") { fld.value = String(v).slice(0, 120); fld.isReadOnly = true; }
+      if (!f.type && v !== undefined && v !== null && String(v).trim() !== "") {
+        fld.value = String(v); fld.isReadOnly = true;
+        const fs = fitFont(fld.value, f.w); if (fs) fld.fontSize = fs;
+      }
       out.push(fld);
     }
   }
@@ -281,7 +326,8 @@ function buildFields(packet, data, signerName, map) {
   for (const src of Object.keys(SIG_FIELDS)) {
     const pageNumber = pageIn(packet, Number(src));
     if (!pageNumber) continue;
-    for (const f of SIG_FIELDS[src]) {
+    for (const f0 of SIG_FIELDS[src]) {
+      const f = slotGeom(f0, data);
       const isSig = f.type === "Signature";
       const h  = isSig ? SIG_H  : TEXT_H;
       const up = isSig ? SIG_UP : TEXT_UP;
@@ -292,8 +338,11 @@ function buildFields(packet, data, signerName, map) {
         bounds: { x: px(f.x), y: px(f.ruleTop - up), width: px(f.w), height: px(h) },
         isRequired: !!f.required
       };
-      const v = f.fillName ? signerName : (data && data[f.key || f.id]);
-      if (!f.type && v !== undefined && v !== null && String(v).trim() !== "") { fld.value = String(v); fld.isReadOnly = true; }
+      const v = f.fillName ? ((data && data.indem_name) || signerName) : (data && data[f.key || f.id]);
+      if (!f.type && v !== undefined && v !== null && String(v).trim() !== "") {
+        fld.value = String(v); fld.isReadOnly = true;
+        const fs = fitFont(fld.value, f.w); if (fs) fld.fontSize = fs;
+      }
       out.push(fld);
     }
   }
@@ -315,7 +364,10 @@ function buildFields(packet, data, signerName, map) {
            else is left unticked rather than guessed. */
         if (v === true || v === "true" || v === "Yes" || v === "yes" || v === "/Yes") { fld.isChecked = true; fld.isReadOnly = true; }
       } else if (f.type === "TextBox") {
-        if (v !== undefined && v !== null && String(v).trim() !== "") { fld.value = String(v); fld.isReadOnly = true; }
+        if (v !== undefined && v !== null && String(v).trim() !== "") {
+          fld.value = String(v); fld.isReadOnly = true;
+          const fs = fitFont(fld.value, f.w * 0.75); if (fs) fld.fontSize = fs;   // map widths are px
+        }
       }
       out.push(fld);
     }
@@ -324,6 +376,21 @@ function buildFields(packet, data, signerName, map) {
   return out;
 }
 
+
+async function indemnitorExtras(env, data, signerName) {
+  signerName = data.indem_name || signerName;
+  const out = Object.assign({}, data, signDateParts());
+  out.sign_date = new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit", year: "numeric" });
+  if (env && env.DB && data.def_name) {
+    const c = await coSignersFor(env, { defName: data.def_name, dob: data.def_dob || "", caseNo: data.case_no || "", booking: data.booking || "" }, signerName);
+    out.indem_slot = c.slot;
+    out.indemnitors = c.names.join(", ");
+    if (!out.poa_number && c.power) out.poa_number = c.power;
+  } else {
+    out.indem_slot = 1; out.indemnitors = out.indemnitors || signerName;
+  }
+  return out;
+}
 
 /* Tag ids baked into the PDFs. Anything not on this list is ignored
    rather than sent to BoldSign, so a stray form key cannot 400 the
@@ -452,7 +519,8 @@ if (action === "signlink") {
     }
     /* Preview has to load the map too, or it reports the signature fields
        only and looks exactly like the bug it is meant to catch. */
-    const f = buildFields(packet, b.data || {}, "Preview Name", await loadFieldMap(request));
+    const pd = await indemnitorExtras(b.dryRun ? null : env, b.data || {}, b.signerName || "Preview Name");
+    const f = buildFields(packet, pd, b.signerName || "Preview Name", await loadFieldMap(request));
     return j({ ok: true, packet, file: PACKETS[packet].file, pages: PACKETS[packet].pages.length,
                fieldCount: f.length, fields: f });
   }
@@ -546,9 +614,16 @@ if (action === "signlink") {
     files.push("data:application/pdf;base64," + toBase64(new Uint8Array(await ar.arrayBuffer())));
   }
 
+  /* Indemnitor packets: the agreement header lists every co-signer on this
+     bond, this signer takes their own block (1-3), and the date parts are
+     stamped here so every page carries the same day. */
+  if (!PACKETS[packet].defPages && !PACKETS[packet].clientDoc) {
+    b.data = await indemnitorExtras(env, b.data || {}, name);
+  }
+
   const signer = { name, signerType: "Signer", locale: "EN",
                    formFields: PACKETS[packet].defPages ? buildDefFields(b.data || {}, name)
-                             : shiftPages(clientDocFields || buildFields(packet, b.data || {}, name, await loadFieldMap(request)), leadPages(packet, b)) };
+                             : shiftPages(clientDocFields || buildFields(packet, b.data || {}, name, await loadFieldMap(request)), leadPages(packet, b), b.data) };
   if (mode === "sms") {
     /* BoldSign sends the text itself — no Twilio account and no A2P 10DLC
        carrier registration, which would otherwise be a multi-week wait. */
@@ -696,8 +771,14 @@ function leadPages(packet, b){
   const rb = String(b.receiptPdf || "").replace(/^data:[^,]*,/, "");
   return rb.length > 40 ? 1 : 0;
 }
-function shiftPages(fields, lead){
+function shiftPages(fields, lead, data){
   if (lead) for (const f of fields) f.pageNumber += lead;
+  /* The receipt's "Paid by" line is the payor's signature (V9 item 2). When
+     the co-signer paid it is theirs to sign here; when someone else paid,
+     the line is left for that person to sign at the office. */
+  if (lead && !(data && data.payer_is_signer === false))
+    fields.push({ id: "rcpt_payor_sig", name: "rcpt_payor_sig", fieldType: "Signature", pageNumber: 1,
+      bounds: { x: px(68), y: px(704.8 - SIG_UP), width: px(214), height: px(SIG_H) }, isRequired: true });
   return fields;
 }
 
