@@ -239,7 +239,7 @@ async function protectSsn(env, person) {
     person[masked] = last4(d);
     if (d.length === 9) {
       const e = await encryptSsn(env, d);
-      if (e) person[enc] = e; else person[enc + "Missing"] = "SSN_ENC_KEY not set: full number not stored";
+      if (e) person[enc] = e;   /* no key = last 4 only; the full number still reaches the signed BoldSign application from the page */
     }
   }
 }
@@ -477,8 +477,6 @@ function fyiText(bond, parties, me, sent, todo, flags, pay) {
   L.push("");
   const addrFlags = parties.map(p => p.person && p.person.addrMismatch ? (p.party === "defendant" ? "Defendant " : "Co-signer ") + p.name + ": " + p.person.addrMismatch : "").filter(Boolean);
   if (addrFlags.length) { L.push("ADDRESS CHECK (staff review, submission was not blocked)"); addrFlags.forEach(f => L.push("*** " + f)); L.push(""); }
-  const ssnNote = parties.map(p => p.person && p.person.ssnEncMissing ? p.name + ": " + p.person.ssnEncMissing : "").filter(Boolean);
-  if (ssnNote.length) { ssnNote.forEach(f => L.push("*** SSN " + f)); L.push(""); }
   L.push("PHONE CROSS-CHECK");
   (flags.length ? flags : ["no matching or one-digit-off reference numbers"]).forEach(f => L.push((flags.length ? "*** " : "- ") + f));
   return L.join("\n");
