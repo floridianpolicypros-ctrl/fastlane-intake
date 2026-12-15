@@ -103,15 +103,10 @@
       <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px">Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/sms-terms">SMS terms</a> and <a href="/privacy">privacy policy</a>.</p>
       <label class="chk"><input type="checkbox" name="marketing"> Optional: also send me occasional news and offers from Bail Bond Release Center by text or email. This is not required for release alerts.</label>
       <p id="werr" class="err" role="alert"></p>
-      <p style="font-size:14.5px;font-weight:700;color:var(--brand);margin:0 0 8px;text-align:center">Free jail release notification by text and email.</p>
-      <button type="submit" class="cta" id="wbtn">Activate my free release notification</button>
+      <p id="whelp" style="font-size:14.5px;font-weight:700;color:var(--brand);margin:0 0 8px;text-align:center">Free Florida jail release notification by text and email for Palm Beach County, Martin County and St. Lucie County jails.</p>
+      <button type="submit" class="cta" id="wbtn">Agree to get notifications</button>
+      <p style="font-size:12.5px;text-align:center;margin:-8px 0 0"><a href="#" id="wlang" lang="es">Español</a></p>
     </form>
-    <div id="wdone" hidden>
-      <h3>You're signed up.</h3>
-      <p>We'll text and email you the moment they're released. While you wait, would you share an honest Google review? It helps other families find help fast.</p>
-      <p style="font-size:13.5px;color:var(--muted)" id="wgo">Opening the review page&hellip; <a href="https://www.giveratings.com/bail-bonds-release-center" id="wrev">Go now</a> &middot; <a href="#" id="wno">No thanks</a></p>
-      <p style="font-size:13.5px;color:var(--muted)">Reply STOP to any text to opt out. For anything urgent, call 561-833-4388.</p>
-    </div>
   </section>
   <section class="card" id="how">
     <h2>How Palm Beach, Martin and St. Lucie County jail release alerts work</h2>
@@ -140,21 +135,29 @@
   </div>
 
   <script>
+/* Button and helper line in English or Spanish (?lang=es, a Spanish browser, or the toggle). */
+var RA_L={en:{btn:'Agree to get notifications',sending:'Saving...',fail:'We could not save your sign-up. Please try again or call 561-833-4388.',
+help:'Free Florida jail release notification by text and email for Palm Beach County, Martin County and St. Lucie County jails.',sw:'Español',swl:'es'},
+es:{btn:'Acepto recibir notificaciones',sending:'Guardando...',fail:'No pudimos guardar su inscripción. Inténtelo de nuevo o llame al 561-833-4388.',
+help:'Notificación gratuita por texto y correo electrónico cuando la persona sale de la cárcel en Florida: condados de Palm Beach, Martin y St. Lucie.',sw:'English',swl:'en'}};
+var RA_lang=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en')return q}catch(_){}return /^es\b/i.test(navigator.language||'')?'es':'en'})();
+function T(){return RA_L[RA_lang]}
+function RA_apply(){var t=T(),b=document.getElementById('wbtn'),h=document.getElementById('whelp'),s=document.getElementById('wlang');
+if(b&&!b.disabled)b.textContent=t.btn;if(b)b.setAttribute('lang',RA_lang);if(h){h.textContent=t.help;h.setAttribute('lang',RA_lang)}if(s){s.textContent=t.sw;s.setAttribute('lang',t.swl)}}
+document.getElementById('wlang').addEventListener('click',function(x){x.preventDefault();RA_lang=RA_lang==='es'?'en':'es';RA_apply()});RA_apply();
 (function(){var f=document.getElementById('wf');if(!f)return;var e=document.getElementById('werr'),b=document.getElementById('wbtn');
 f.addEventListener('submit',function(ev){ev.preventDefault();e.textContent='';
 var d={};new FormData(f).forEach(function(v,k){d[k]=typeof v==='string'?v.trim():v});
 d.consent=f.consent.checked;d.marketing=f.marketing.checked;
-try{d.src=(new URLSearchParams(location.search).get('src')||'').slice(0,60)}catch(_){d.src=''}
+try{var q=new URLSearchParams(location.search);d.src=(q.get('src')||q.get('source')||'').slice(0,60)}catch(_){d.src=''}
 var miss=[];[['defendantName','client name'],['clientPhone','client phone'],['county','county'],['subscriberName','signer name'],['phone','signer mobile phone'],['email','signer email']].forEach(function(p){if(!d[p[0]])miss.push(p[1])});
 if(!d.dob&&!d.bookingNumber)miss.push('date of birth or booking number');
 if(miss.length){e.textContent='Please fill in: '+miss.join(', ')+'.';return}
 if(!d.consent){e.textContent='Please tick the release-alert consent box to sign up.';return}
-b.disabled=true;b.textContent='Sending...';
+b.disabled=true;b.textContent=T().sending;
 fetch('/api/release-alerts',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
-if(r&&r.ok){f.hidden=true;document.getElementById('wdone').hidden=false;document.getElementById('signup').scrollIntoView({behavior:'smooth'});
-var REV='https://www.giveratings.com/bail-bonds-release-center',t=setTimeout(function(){location.assign(REV)},2000);
-document.getElementById('wno').addEventListener('click',function(x){x.preventDefault();clearTimeout(t);document.getElementById('wgo').textContent='No problem. Your release notification is active.'})}
-else{throw new Error(r&&r.error||'error')}}).catch(function(x){b.disabled=false;b.textContent='Activate my free release notification';e.textContent='We could not send that. Please call 561-833-4388.'})})})();
+if(r&&r.ok){location.assign('https://www.giveratings.com/bail-bonds-release-center')}
+else{throw new Error(r&&r.error||'error')}}).catch(function(x){b.disabled=false;b.textContent=T().btn;e.textContent=T().fail})})})();
 </script>
   <p class="foot">Bail Bond Release Center of the Palm Beaches is a licensed Florida bail bond agency (Florida license P204302). This page is general information about the bail process and is not legal advice. Premium rates are set by Florida law. We are not attorneys and cannot give legal advice about a case.<br><br><strong>Bail Bond Release Center of the Palm Beaches</strong> &middot; 800 S. Congress Ave., West Palm Beach, FL 33406 &middot; <a href="tel:+15618334388">561-833-4388</a> &middot; Florida bail bond license P204302<br><a href="/service-areas">Service areas</a> &middot; <a href="/martin-county-bail-bonds">Martin County bail bonds</a> &middot; <a href="/st-lucie-county-bail-bonds">St. Lucie County bail bonds</a> &middot; <a href="/bail-bond-cost-palm-beach-county">Bail bond cost</a> &middot; <a href="/payment-options">Payment options</a> &middot; <a href="/warrants">Warrant check</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/sms-terms">SMS terms</a></p>
 </div>
