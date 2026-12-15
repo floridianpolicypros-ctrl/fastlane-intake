@@ -29,8 +29,9 @@ OUT = os.path.join(PK, "BBRC-Defendant-Pages.pdf")
 
 ACK = ("I am applying to Sun Surety Insurance Company, through Bail Bond Release Center of the Palm Beaches, Inc., "
        "for a bail bond. Everything I have entered is true, complete and correct, and I understand it is being relied on to "
-       "decide whether to write the bond. I understand that giving false or incomplete information is a felony of the third "
-       "degree under Florida law, and can result in the bond being revoked and my being returned to custody. I agree to appear "
+       "decide whether to write the bond. I understand that intentionally giving false or misleading material information, "
+       "or intentionally leaving out material information, is a crime under section 903.035, Florida Statutes (up to a "
+       "felony of the third degree), and can result in the bond being revoked and my being returned to custody. I agree to appear "
        "at every court date required, to tell Bail Bond Release Center immediately if I move or change my phone number, and "
        "not to leave the State of Florida without written consent. I understand the surety may apprehend and surrender me as "
        "the law allows. An asset, identity and background search may be run to verify what I have stated here.")
@@ -76,8 +77,8 @@ def page_one():
             c.drawString(54, y(t), ln); t += 12.2
         t += 8
     c.setFont("Helvetica-Bold", 8.6)
-    c.drawString(54, y(SIG_RULE - 40), "FLORIDA: Any person who knowingly gives false, incomplete or misleading information")
-    c.drawString(54, y(SIG_RULE - 29), "is guilty of a felony of the third degree.")
+    c.drawString(54, y(SIG_RULE - 40), "FLORIDA: Intentionally giving false or misleading material information, or leaving out material")
+    c.drawString(54, y(SIG_RULE - 29), "information, is a crime under s. 903.035, Fla. Stat. (up to a felony of the third degree).")
     c.setLineWidth(.6)
     c.line(54, y(SIG_RULE), 330, y(SIG_RULE)); c.line(DATE_X, y(SIG_RULE), 558, y(SIG_RULE))
     c.line(54, y(PRINT_RULE), 330, y(PRINT_RULE))

@@ -181,7 +181,7 @@
 <!-- 3 DESCRIPTION -->
 <section class="card step hidden" data-step="4">
   <h2><span class="num">4</span> Personal description</h2>
-  <p class="sub">Photograph your licence first — it fills your date of birth, licence number and state for you.</p>
+  <p class="sub">Photograph your license first — it fills your date of birth, license number and state for you.</p>
 
   <!-- Both tiles stay visible with their thumbnails so you can see what we
        actually received and retake either one. -->
@@ -197,7 +197,7 @@
   <label class="drop"><div class="t">Tap to photograph the BACK</div>
     <div class="status" data-status></div>
     <input type="file" accept="image/*" capture="environment" data-doc="id_back"><img class="thumb" data-thumb alt="Uploaded document preview"></label>
-  <p class="hint" style="margin-bottom:13px">No licence? Skip these and type your details below.</p>
+  <p class="hint" style="margin-bottom:13px">No license? Skip these and type your details below.</p>
 
   <div class="grid">
     <div><label>Date of birth</label><input name="dob" type="date"></div>
@@ -211,8 +211,8 @@
     <div><label>Issuing state (or country) *</label><input name="dlState" required maxlength="20" style="text-transform:uppercase"></div>
     <div><label>Height</label><input name="height" placeholder="5'10&quot;"></div>
     <div><label>Weight</label><input name="weight" placeholder="180"></div>
-    <div><label>Eye colour</label><input name="eyes"></div>
-    <div><label>Hair colour</label><input name="hair"></div>
+    <div><label>Eye color</label><input name="eyes"></div>
+    <div><label>Hair color</label><input name="hair"></div>
     <div class="full"><label>Scars, marks or tattoos</label><textarea name="marks"></textarea></div>
     <div><label>U.S. citizen?</label>
       <div class="chips" data-chip="citizen"><div class="chip" data-v="Yes">Yes</div><div class="chip" data-v="No">No</div></div>
@@ -430,14 +430,14 @@ async function ingestId(fl,k,box){
   box.classList.add('done');
   try{const d=await durl(fl); imgs[k]=d; th.src=d; th.style.display='inline-block';}catch(_){}
   st.textContent='Reading…';
-  idBanner('⏳ Reading your licence…');
+  idBanner('⏳ Reading your license…');
   try{
     const r=await fetch('/api/read',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({docType:k,mimeType:fl.type||'image/jpeg',dataBase64:await b64(fl)})});
     const d=await r.json(); const o=(d&&d.fields)||{};
     let n=0; for(const key of IDFIELDS){ if(setF(key,o[key])) n++; }
     st.textContent=n>0?('✓ filled '+n):'✓';
-    idBanner(n>0?('Filled '+n+' fields from your licence'):'Could not read it — please type your details below', n>0);
+    idBanner(n>0?('Filled '+n+' fields from your license'):'Could not read it — please type your details below', n>0);
   }catch(_){ st.textContent='✓'; idBanner('Could not read it — please type your details below'); }
 }
 $$('input[type=file][data-doc]').forEach(inp=>inp.addEventListener('change',e=>{
@@ -459,7 +459,7 @@ async function photoAtt(){
   const out=[];
   for(const k of Object.keys(imgs)){
     const b=await shrink(imgs[k],1400);
-    if(b) out.push({filename:(k==='id_front'?'licence-front.jpg':'licence-back.jpg'),contentBase64:b});
+    if(b) out.push({filename:(k==='id_front'?'license-front.jpg':'license-back.jpg'),contentBase64:b});
   }
   return out;
 }
@@ -482,7 +482,7 @@ const nChild = rowMaker($('#childRows'), $('#addChild'), 'Child',
   [['Name — first, middle, last','chName','full'],['Date of birth','chDob'],
    ['School or employer','chSchool'],['Other parent','chParent','full']], 6);
 const nAuto = rowMaker($('#autoRows'), $('#addAuto'), 'Vehicle',
-  [['Year','auYear'],['Make','auMake'],['Model','auModel'],['Colour','auColor'],
+  [['Year','auYear'],['Make','auMake'],['Model','auModel'],['Color','auColor'],
    ['Plate #','auPlate'],['State','auState'],['Financed by','auFin','full'],
    ['Amount owed $','auOwed'],['Insurance agent','auIns'],['Agent phone','auInsTel']], 3);
 const nRef = rowMaker($('#refRows'), $('#addRef'), 'Reference',
@@ -563,8 +563,9 @@ function fit(){}
 
 const ACK='I am applying to Sun Surety Insurance Company, through Bail Bond Release Center of the Palm Beaches, Inc., '+
 'for a bail bond. Everything I have entered is true, complete and correct, and I understand it is being relied on to '+
-'decide whether to write the bond. I understand that giving false or incomplete information is a felony of the third '+
-'degree under Florida law, and can result in the bond being revoked and my being returned to custody. I agree to appear '+
+'decide whether to write the bond. I understand that intentionally giving false or misleading material information, '+
+'or intentionally leaving out material information, is a crime under section 903.035, Florida Statutes (up to a '+
+'felony of the third degree), and can result in the bond being revoked and my being returned to custody. I agree to appear '+
 'at every court date required, to tell Bail Bond Release Center immediately if I move or change my phone number, and '+
 'not to leave the State of Florida without written consent. I understand the surety may apprehend and surrender me as '+
 'the law allows. An asset, identity and background search may be run to verify what I have stated here.';
