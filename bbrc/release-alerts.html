@@ -149,7 +149,7 @@ document.getElementById('wlang').addEventListener('click',function(x){x.preventD
 f.addEventListener('submit',function(ev){ev.preventDefault();e.textContent='';
 var d={};new FormData(f).forEach(function(v,k){d[k]=typeof v==='string'?v.trim():v});
 d.consent=f.consent.checked;d.marketing=f.marketing.checked;
-try{var q=new URLSearchParams(location.search);d.src=(q.get('src')||q.get('source')||'').slice(0,60)}catch(_){d.src=''}
+d.lang=RA_lang;try{var q=new URLSearchParams(location.search);d.src=(q.get('src')||q.get('source')||'').slice(0,60)}catch(_){d.src=''}
 var miss=[];[['defendantName','client name'],['clientPhone','client phone'],['county','county'],['subscriberName','signer name'],['phone','signer mobile phone'],['email','signer email']].forEach(function(p){if(!d[p[0]])miss.push(p[1])});
 if(!d.dob&&!d.bookingNumber)miss.push('date of birth or booking number');
 if(miss.length){e.textContent='Please fill in: '+miss.join(', ')+'.';return}

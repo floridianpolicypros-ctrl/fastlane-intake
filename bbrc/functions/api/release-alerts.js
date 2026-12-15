@@ -9,11 +9,19 @@
    Each sign-up is also saved to D1 (env.DB, table release_signups)
    as status "active" with created_at and the ?src= value of the
    page (for example office-qr). Saving never blocks the email.
+   After the agency email goes out, the signer gets ONE confirmation
+   text from the BBRC Allo line (ALLO_API_KEY secret, never in code):
+   they are signed up, plus an optional honest-review line. It is the
+   same for everyone and never conditional. No key, BBRC_SMS=off or a
+   bad number: the text is skipped and logged, and signup still works.
    ============================================================ */
 
 const COUNTIES = ["Palm Beach County", "Martin County", "St. Lucie County", "Broward County", "Miami-Dade County"];
 // Exact wording shown next to the required checkbox. Keep in sync with release-alerts.html.
 const CONSENT_TEXT = "I consent to automated text and email alerts about my release status, including jail updates, sent by Bail Bond Release Center.";
+
+const ALLO_FROM = "+15618780233";
+const REVIEW_URL = "https://www.giveratings.com/bail-bonds-release-center";
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -32,6 +40,7 @@ export async function onRequestPost(context) {
   if (missing.length) return j({ ok: false, error: "Missing: " + missing.join(", ") }, 400);
   if (b.consent !== true) return j({ ok: false, error: "Release-alert consent is required." }, 400);
   const marketing = b.marketing === true;
+  const lang = b.lang === "es" ? "es" : "en";
 
   const phone = tel(f.phone) || f.phone;
   const clientPhone = tel(f.clientPhone) || f.clientPhone;
@@ -64,6 +73,14 @@ export async function onRequestPost(context) {
   const sent = await email(env, subject, text, f.email);
   if (rowId) await mark(env, rowId, sent);
   if (!sent) return j({ ok: false, error: "Could not send. Please call 561-833-4388." }, 502);
+  const confirm = sms(env, f.phone, confirmText(f.defendantName, lang)).then(async r => {
+    if (!r.ok) console.log("release-alerts: confirmation text skipped:", r.why);
+    if (rowId) {
+      try { await env.DB.prepare("UPDATE release_signups SET sms_status=? WHERE id=?").bind(r.ok ? "sent" : "skipped: " + r.why, rowId).run(); }
+      catch (e) { console.log("release-alerts: sms_status failed", String(e)); }
+    }
+  });
+  if (context.waitUntil) context.waitUntil(confirm); else await confirm;
   return j({ ok: true });
 }
 
@@ -78,7 +95,8 @@ async function save(env, f, phone, clientPhone, marketing, now, request) {
       id TEXT PRIMARY KEY, status TEXT, created_at INTEGER, src TEXT,
       defendant_name TEXT, dob TEXT, booking_number TEXT, county TEXT,
       client_phone TEXT, client_email TEXT, signer_name TEXT, signer_phone TEXT, signer_email TEXT,
-      consent INTEGER, consent_text TEXT, marketing INTEGER, ip TEXT, user_agent TEXT, email_sent INTEGER DEFAULT 0)`).run();
+      consent INTEGER, consent_text TEXT, marketing INTEGER, ip TEXT, user_agent TEXT, email_sent INTEGER DEFAULT 0, sms_status TEXT)`).run();
+    try { await env.DB.prepare("ALTER TABLE release_signups ADD COLUMN sms_status TEXT").run(); } catch (_) { /* already there */ }
     const id = "RA-" + now.toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
     await env.DB.prepare(`INSERT INTO release_signups (id,status,created_at,src,defendant_name,dob,booking_number,county,
       client_phone,client_email,signer_name,signer_phone,signer_email,consent,consent_text,marketing,ip,user_agent)
@@ -88,6 +106,37 @@ async function save(env, f, phone, clientPhone, marketing, now, request) {
       clean(request.headers.get("User-Agent"), 200)).run();
     return id;
   } catch (e) { console.log("release-alerts: save failed", String(e)); return null; }
+}
+
+/* One confirmation, same words for everyone. The review line is a plain
+   request for an honest review: no stars, nothing offered, and the
+   alerts never depend on it. */
+function confirmText(defendant, lang) {
+  const who = String(defendant || "").split(/\s+/).slice(0, 3).join(" ");
+  if (lang === "es") return "Bail Bond Release Center: Ya está inscrito para la notificación gratuita de salida de " + who +
+    ". Le avisaremos por texto y correo electrónico en cuanto salga. Si desea, una reseña honesta en Google ayuda a otras familias: " +
+    REVIEW_URL + " Urgente: 561-833-4388. Responda STOP para cancelar, HELP para ayuda.";
+  return "Bail Bond Release Center: You're signed up for the free release notification for " + who +
+    ". We'll text and email you the moment they're released. If you'd like, an honest Google review helps other families find help: " +
+    REVIEW_URL + " Urgent: 561-833-4388. Reply STOP to opt out, HELP for help.";
+}
+
+async function sms(env, phone, message) {
+  if (String(env.BBRC_SMS || "on").toLowerCase() === "off") return { ok: false, why: "BBRC_SMS is off" };
+  if (!env.ALLO_API_KEY) return { ok: false, why: "ALLO_API_KEY not set" };
+  let d = String(phone || "").replace(/\D/g, "");
+  if (d.length === 11 && d[0] === "1") d = d.slice(1);
+  if (d.length !== 10) return { ok: false, why: "no valid mobile number" };
+  const key = String(env.ALLO_API_KEY).trim();
+  try {
+    const r = await fetch((env.ALLO_API_BASE || "https://api.withallo.com") + "/v1/api/sms", {
+      method: "POST",
+      headers: { Authorization: /^Api-Key\s/i.test(key) ? key : "Api-Key " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: env.ALLO_FROM || ALLO_FROM, to: "+1" + d, message: String(message).slice(0, 640) }),
+      signal: AbortSignal.timeout(8000)
+    });
+    return r.ok ? { ok: true } : { ok: false, why: "Allo HTTP " + r.status };
+  } catch (e) { return { ok: false, why: String(e.message || e) }; }
 }
 
 async function mark(env, id, sent) {
