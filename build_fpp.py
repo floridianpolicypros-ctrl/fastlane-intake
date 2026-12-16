@@ -14,7 +14,7 @@ PHONE = "561-777-0777"
 TEL = "tel:+15617770777"
 QUOTE_URL = "https://quote.floridianpolicypros.com/"
 LOGIN_URL = "https://customerservice.agentinsure.com/EzlynxCustomerService/floridianpolicypros/Account/LogIn"
-EMAIL = "floridianpolicypros@gmail.com"
+EMAIL = "carlos@floridianpolicypros.com"
 ADDRESS = "800 S Congress Ave, Suite B, West Palm Beach, FL 33406"
 LEGAL_NAME = "Floridian Policy Pros"
 NAP_PHONE = "(561) 777-0777"
@@ -446,7 +446,7 @@ page("/homeowners-insurance", "Homeowners Insurance West Palm Beach | Floridian 
 <h2>Condo, renters and landlord policies</h2>
 <p>We also quote condo unit-owner (HO-6), renters (HO-4) and landlord dwelling policies across Palm Beach County, including <a href="/insurance-agency/boynton-beach">Boynton Beach</a>, <a href="/insurance-agency/lake-worth-beach">Lake Worth Beach</a>, <a href="/insurance-agency/wellington">Wellington</a> and <a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a>.</p>
 <h2>Guides</h2>
-<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-west-palm-beach">Hurricane insurance in West Palm Beach</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">Home buyer insurance checklist</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a></p>
+<p><a href="/blog/home-insurance-west-palm-beach">How to lower your home insurance rate</a> · <a href="/blog/hurricane-deductible-florida">How hurricane deductibles work</a> · <a href="/blog/hurricane-insurance-west-palm-beach">Hurricane insurance in West Palm Beach</a> · <a href="/blog/hurricane-insurance-checklist-florida">Hurricane insurance checklist</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/buying-a-home-palm-beach-county-insurance-checklist">Home buyer insurance checklist</a> · <a href="/blog/4-point-inspection-florida">4-point inspections</a> · <a href="/blog/leaving-citizens-insurance-florida">Leaving Citizens</a> · <a href="/blog/wind-mitigation-inspection-florida">Wind mitigation inspections explained</a> · <a href="/blog/roof-age-home-insurance-florida">Roof age and Florida home insurance</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood requirement</a> · <a href="/blog/high-value-home-insurance-palm-beach">High-value home insurance</a></p>
 """, faqs=HO_FAQ, form="homeowners", form_default="Homeowners", kicker="Homeowners insurance", crumbs=[("/", "Home"), ("/homeowners-insurance", "Homeowners insurance")])
 
 # ---------------------------------------------------------------- Flood
@@ -529,7 +529,7 @@ page("/flood-insurance", "Flood Insurance West Palm Beach FL | NFIP and Private 
 </ul>
 <p>Floridian Policy Pros, {ADDRESS}. Call {PHONE} for NFIP and private flood quotes side by side.</p>
 <h2>Read more</h2>
-<p><a href="/blog/flood-insurance-west-palm-beach-guide">Flood Insurance in West Palm Beach: 2026 Guide</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood insurance requirement</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a></p>
+<p><a href="/blog/flood-insurance-west-palm-beach-guide">Flood Insurance in West Palm Beach: 2026 Guide</a> · <a href="/blog/citizens-flood-insurance-requirement">The Citizens flood insurance requirement</a> · <a href="/blog/palm-beach-county-hurricane-flood-insurance-guide">Palm Beach County hurricane and flood guide</a> · <a href="/blog/excess-flood-insurance-florida">Excess flood above the NFIP limit</a></p>
 """, faqs=FLOOD_FAQ, form="flood", form_default="Flood", kicker="Flood insurance", crumbs=[("/", "Home"), ("/flood-insurance", "Flood insurance")])
 
 # ---------------------------------------------------------------- Auto
@@ -1750,6 +1750,111 @@ page("/blog/florida-flood-zones", "Florida Flood Zones Explained: What Zone A, A
 """, faqs=FZ_FAQ, form="guide-flood-zones", form_default="Flood", kicker="Insurance guide", article="2026-12-05",
      crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/florida-flood-zones", "Florida flood zones")], sitemap_priority="0.8")
 
+EXF_FAQ = [
+    ("What is excess flood insurance?",
+     "Excess flood insurance is a separate policy that pays after your primary flood policy reaches its limit. An NFIP policy on a home tops out at $250,000 for the building and $100,000 for contents, so owners of homes that cost more to rebuild add an excess layer on top to cover the difference."),
+    ("Do I need an NFIP policy to buy excess flood?",
+     "Usually you need some primary flood policy in force, either NFIP or private, because the excess policy is written to sit on top of it. Some private flood carriers instead offer one primary policy with higher limits, which can replace the two-policy setup. We price both ways."),
+    ("Does excess flood cover additional living expenses?",
+     "Often, and that is one of its best features. NFIP policies do not pay for a hotel or rent while your home is repaired. Many excess and private flood policies add loss of use or additional living expense coverage, but limits and terms vary, so check the form before you buy."),
+    ("How much does excess flood insurance cost in Florida?",
+     "It depends on the home's location, elevation, flood zone, rebuilding cost and the limit you add. Excess layers are often priced lower per dollar of coverage than the primary policy because they only pay after the first layer is used up. Send us your current flood declarations page and we will quote it."),
+    ("Is there a waiting period for excess flood?",
+     "It varies by carrier. NFIP primary policies usually take 30 days to start; private and excess flood waiting periods can be shorter or longer. Do not wait for a storm in the forecast, because many carriers stop binding new flood coverage once a storm is named."),
+]
+page("/blog/excess-flood-insurance-florida", "Excess Flood Insurance in Florida: Coverage Above NFIP",
+     "NFIP flood stops at $250,000 for a home. How excess and high-limit private flood fill the gap, what they cover and what it takes to quote. Call 561-777-0777.",
+     "Excess Flood Insurance in Florida",
+     "When the NFIP limit is not enough: how to insure the full rebuilding cost of a Florida home against flood.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> An NFIP flood policy covers a home up to $250,000 for the building and $100,000 for contents. If your home would cost more than that to rebuild, the difference is uninsured unless you add excess flood insurance on top, or replace the NFIP policy with a private flood policy that offers higher limits. Floridian Policy Pros quotes NFIP, private and excess flood side by side for homes across Florida: call {PHONE}.</p>
+<h2>Who needs excess flood</h2>
+<ul class="checks">
+<li><strong>Homes that cost more than $250,000 to rebuild.</strong> In Palm Beach County, most single-family homes cost more than that to rebuild at today's construction prices, even when the market value seems modest.</li>
+<li><strong>Owners with more than $100,000 of belongings.</strong> Furniture, electronics, clothing and appliances add up fast.</li>
+<li><strong>Homes near the water.</strong> Coastal and Intracoastal homes, and homes in AE and VE zones, face the largest potential flood losses.</li>
+<li><strong>Anyone who could not pay to move out for months.</strong> NFIP does not pay additional living expenses; many excess and private policies do.</li>
+</ul>
+<h2>NFIP vs. private flood vs. excess flood</h2>
+<table class="facts">
+<thead><tr><th>Feature</th><th>NFIP</th><th>Private primary flood</th><th>Excess flood (on top of primary)</th></tr></thead>
+<tbody>
+<tr><td>Building limit</td><td>Up to $250,000</td><td>Often higher, set by the carrier</td><td>Adds a layer above the primary limit</td></tr>
+<tr><td>Contents limit</td><td>Up to $100,000</td><td>Often higher</td><td>Can add contents above the primary</td></tr>
+<tr><td>Additional living expenses</td><td>Not covered</td><td>Often available</td><td>Often available</td></tr>
+<tr><td>Waiting period</td><td>Usually 30 days</td><td>Varies by carrier</td><td>Varies by carrier</td></tr>
+<tr><td>Price changes</td><td>Annual increases capped for most policies</td><td>Set by carrier at renewal</td><td>Set by carrier at renewal</td></tr>
+</tbody>
+</table>
+<h2>How NFIP pays a claim, and why the gap matters</h2>
+<p>For a single-family primary residence insured to at least 80% of its replacement cost (or to the $250,000 maximum), the NFIP pays building losses at replacement cost, up to the limit. Contents are paid at actual cash value, which subtracts depreciation. If a flood causes $450,000 of damage to a home insured for $250,000, the owner pays the other $200,000 unless an excess layer or a higher-limit private policy is in place.</p>
+<h2>What to check before you buy</h2>
+<ol>
+<li><strong>The rebuilding cost.</strong> Use the dwelling limit on your homeowners policy as a starting point, not the sale price or tax value.</li>
+<li><strong>How the excess policy follows the primary.</strong> Some excess forms pay only after the primary pays in full; read how deductibles and exclusions carry over.</li>
+<li><strong>Loss of use.</strong> Look for additional living expense coverage and its limit.</li>
+<li><strong>Basements and below-grade areas.</strong> Flood policies limit what they pay below the lowest elevated floor.</li>
+<li><strong>The renewal outlook.</strong> Ask whether the carrier is committed to the Florida flood market.</li>
+</ol>
+<h2>What we need for a quote</h2>
+<ul class="checks">
+<li>Property address, year built and construction type</li>
+<li>Your current homeowners and flood declarations pages</li>
+<li>An elevation certificate, if you have one</li>
+<li>The building and contents limits you want in total</li>
+</ul>
+<p>Related: <a href="/flood-insurance">flood insurance in West Palm Beach</a>, <a href="/blog/florida-flood-zones">Florida flood zones explained</a>, <a href="/blog/high-value-home-insurance-palm-beach">high-value home insurance in Palm Beach County</a> and <a href="/blog/citizens-flood-insurance-requirement">the Citizens flood requirement</a>.</p>
+<p>Floridian Policy Pros, {ADDRESS}. Call {PHONE}.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: FEMA National Flood Insurance Program coverage limits and claims guidance. General information only; terms vary by carrier and policy.</p>
+""", faqs=EXF_FAQ, form="guide-excess-flood", form_default="Flood", kicker="Insurance guide", article="2026-12-15",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/excess-flood-insurance-florida", "Excess flood insurance")], sitemap_priority="0.8")
+
+HV_FAQ = [
+    ("What counts as a high-value home for insurance in Florida?",
+     "There is no single cutoff, but carriers that specialize in larger homes usually start around $750,000 to $1 million of rebuilding cost. Citizens generally will not insure homes above its replacement-cost cap, which is $700,000 in most of Florida and $1 million in Miami-Dade and Monroe counties, so owners of larger homes need a private carrier."),
+    ("What does a high-value homeowners policy add?",
+     "Common features include extended or guaranteed replacement cost, an option to take a cash settlement instead of rebuilding, higher liability limits, broader coverage for jewelry, art and collections, and claims handling built for custom homes. Features differ by carrier, so compare the forms, not just the price."),
+    ("How do I lower the premium on a large Florida home?",
+     "A current wind mitigation report, impact-rated windows and doors, a newer roof, a monitored alarm, a whole-home generator and water-leak detection can all reduce the price with many carriers. A higher hurricane deductible lowers premium too, but make sure you can afford it in dollars."),
+    ("Do I need an umbrella policy with a high-value home?",
+     "Most owners of high-value homes should have one. An umbrella adds liability coverage above your home, auto and boat policies, and it is usually inexpensive compared with the protection it adds. Many high-value carriers require minimum underlying limits."),
+]
+page("/blog/high-value-home-insurance-palm-beach", "High-Value Home Insurance in Palm Beach County",
+     "Insuring a $1M+ home in Palm Beach County: rebuild cost, hurricane deductibles, excess flood, valuables and umbrella. Compare carriers. Call 561-777-0777.",
+     "High-Value Home Insurance in Palm Beach County",
+     "What owners of larger homes in Palm Beach, Jupiter, Boca Raton and Wellington should look for, and how to compare carriers.",
+     f"""
+<p class="answer"><strong>The short answer:</strong> Homes that cost more than about $750,000 to $1 million to rebuild are usually best insured with a carrier that specializes in high-value homes. Look for extended or guaranteed replacement cost, a hurricane deductible you can afford in dollars, excess flood above the NFIP limit, scheduled coverage for jewelry and art, and an umbrella. Citizens generally caps eligibility at $700,000 of replacement cost in most counties. Floridian Policy Pros compares 30+ A-rated carriers: call {PHONE}.</p>
+<h2>Coverage checklist for larger homes</h2>
+<table class="facts">
+<thead><tr><th>Coverage</th><th>What to look for</th></tr></thead>
+<tbody>
+<tr><td>Dwelling</td><td>Limit based on a current rebuilding estimate for custom finishes, plus extended or guaranteed replacement cost.</td></tr>
+<tr><td>Hurricane deductible</td><td>2%, 5% or 10% of dwelling coverage. On a $2 million home, 2% is $40,000. <a href="/blog/hurricane-deductible-florida">How it works</a>.</td></tr>
+<tr><td>Flood</td><td>NFIP stops at $250,000; add <a href="/blog/excess-flood-insurance-florida">excess or high-limit private flood</a>.</td></tr>
+<tr><td>Valuables</td><td>Schedule jewelry, watches, art and collections for agreed value and broader perils.</td></tr>
+<tr><td>Liability</td><td>Higher home limits plus an umbrella over home, auto and boat.</td></tr>
+<tr><td>Loss of use</td><td>Enough to rent a comparable home for many months after a major storm.</td></tr>
+<tr><td>Ordinance or law</td><td>Pays to bring a rebuilt home up to current Florida Building Code.</td></tr>
+</tbody>
+</table>
+<h2>Why the rebuilding cost matters more than the market value</h2>
+<p>Land is a large share of what Palm Beach County homes sell for, and it does not need insuring. What matters is the cost to rebuild the house with the same quality of materials, which for custom and waterfront homes can be far above standard per-square-foot estimates. An underinsured home can lose replacement cost protection, so update the estimate after renovations.</p>
+<h2>Price levers carriers reward</h2>
+<ul class="checks">
+<li>A current <a href="/blog/wind-mitigation-inspection-florida">wind mitigation report</a> with roof straps and opening protection documented</li>
+<li>Impact-rated windows and doors or approved shutters</li>
+<li>A newer roof with permit records (<a href="/blog/roof-age-home-insurance-florida">roof age rules</a>)</li>
+<li>Monitored burglar and fire alarms, water-leak detection with automatic shutoff, and a whole-home generator</li>
+<li>Bundling home, auto, umbrella and boat with one carrier where it lowers the total</li>
+</ul>
+<h2>Where we insure larger homes</h2>
+<p>We work with owners in <a href="/insurance-agency/jupiter">Jupiter</a>, <a href="/insurance-agency/palm-beach-gardens">Palm Beach Gardens</a>, <a href="/insurance-agency/wellington">Wellington</a>, <a href="/insurance-agency/boca-raton">Boca Raton</a>, <a href="/insurance-agency/delray-beach">Delray Beach</a> and West Palm Beach, and statewide in <a href="/florida-insurance">Florida</a>. Floridian Policy Pros, {ADDRESS}. Call {PHONE}.</p>
+<p>Related: <a href="/homeowners-insurance">homeowners insurance</a>, <a href="/blog/hurricane-insurance-west-palm-beach">hurricane insurance in West Palm Beach</a> and <a href="/blog/excess-flood-insurance-florida">excess flood insurance</a>.</p>
+<p class="note">Written by Carlos Sevilla, licensed Florida insurance agent, Floridian Policy Pros. Sources: Florida Statutes sections 627.351(6) (Citizens eligibility) and 627.701 (hurricane deductibles). General information only; features and eligibility vary by carrier.</p>
+""", faqs=HV_FAQ, form="guide-high-value-home", form_default="Homeowners", kicker="Insurance guide", article="2026-12-15",
+     crumbs=[("/", "Home"), ("/blog", "Guides"), ("/blog/high-value-home-insurance-palm-beach", "High-value home insurance")], sitemap_priority="0.8")
+
 AR_FAQ = [
     ("What car insurance is required in Florida?",
      "Every registered vehicle with four or more wheels must carry at least $10,000 of personal injury protection (PIP) and $10,000 of property damage liability (PDL). Bodily injury liability is not required for most drivers, but it is strongly recommended."),
@@ -2092,6 +2197,8 @@ page("/blog", "Florida Insurance Guides | Floridian Policy Pros",
 <a class="card" href="/blog/home-insurance-renewal-increase-florida"><h3>Florida Home Insurance Renewal Went Up?</h3><p>Why it happened and 7 steps before you pay it.</p></a>
 <a class="card" href="/blog/condo-insurance-florida"><h3>Florida Condo Insurance (HO-6)</h3><p>Master policy vs. HO-6, loss assessment and flood.</p></a>
 <a class="card" href="/blog/florida-flood-zones"><h3>Florida Flood Zones Explained</h3><p>What X, A, AE and VE mean and when flood is required.</p></a>
+<a class="card" href="/blog/excess-flood-insurance-florida"><h3>Excess Flood Insurance in Florida</h3><p>Coverage above the NFIP $250,000 limit, and how to fill the gap.</p></a>
+<a class="card" href="/blog/high-value-home-insurance-palm-beach"><h3>High-Value Home Insurance</h3><p>Insuring a larger Palm Beach County home: rebuild cost, deductibles, flood and valuables.</p></a>
 <a class="card" href="/blog/florida-auto-insurance-requirements"><h3>Florida Auto Insurance Requirements</h3><p>PIP and PDL minimums, new residents, SR-22 and FR-44.</p></a>
 <a class="card" href="/blog/home-insurance-west-palm-beach"><h3>Home Insurance in West Palm Beach</h3><p>What drives the price and 6 ways to lower your rate.</p></a>
 <a class="card" href="/blog/cheap-car-insurance-west-palm-beach"><h3>Cheap Car Insurance in West Palm Beach</h3><p>Florida minimums and 7 ways to pay less.</p></a>
