@@ -504,6 +504,19 @@ $('#unemployed').addEventListener('change',e=>{ const em=f.elements['employer'];
   if(e.target.checked){ em.value='Unemployed'; em.readOnly=true; } else { if(em.value==='Unemployed') em.value=''; em.readOnly=false; } });
 
 /* Complete references: name, relationship and a phone. */
+/* V14 item 4: reference 1 must be filled in (a later row cannot stand in
+   for an empty first one), at least 2 must be complete, and any row that has
+   been started must be finished. Address stays optional. */
+function refOk(i){ return !!(val('refName'+i) && val('refRel'+i) && (val('refCell'+i)||val('refHome'+i))); }
+function refProblem(){
+  const msg=i=>'Reference '+i+' needs a name, how you know them and a phone number';
+  if(!refOk(1)){ const k=!val('refName1')?'refName1':(!val('refRel1')?'refRel1':'refCell1'); return {k,m:msg(1)}; }
+  for(let i=2;i<=nRef();i++){
+    const started=['refName','refRel','refAddr','refEmp','refHome','refCell'].some(f=>val(f+i));
+    if(started && !refOk(i)){ const k=!val('refName'+i)?'refName'+i:(!val('refRel'+i)?'refRel'+i:'refCell'+i); return {k,m:msg(i)}; }
+  }
+  if(goodRefs()<2) return {k:'refName2',m:'Please add at least 2 references, each with a name, how you know them and a phone number'};
+  return null; }
 function goodRefs(){ let c=0; for(let i=1;i<=nRef();i++){
   if(val('refName'+i) && val('refRel'+i) && (val('refCell'+i)||val('refHome'+i))) c++; } return c; }
 
@@ -595,7 +608,7 @@ function missing(n){
   if(n===2 && !/^\d{5}(-\d{4})?$/.test(val('addrZip'))) return {k:'addrZip',m:'Enter a 5-digit ZIP code'};
   if(n===2 && !emailVerified) return {k:'email',m:'Please confirm your email: tap "Send me a code" and enter it'};
   if(n===4 && !/^\d{4}$/.test(val('ssn'))) return {k:'ssn',m:'Enter the last 4 digits of your Social Security number'};
-  if(n===8 && goodRefs()<2) return {k:'refName'+(goodRefs()+1),m:'Please add at least 2 references, each with a name, how you know them and a phone number'};
+  if(n===8){ const r=refProblem(); if(r) return r; }
   return null; }
 $('#bBack').addEventListener('click',()=>{ if(step>1){step--;show(step);} });
 $('#bNext').addEventListener('click',()=>{
