@@ -2574,7 +2574,8 @@ async function submit(){
         /* V9 item 1: every answer, so the packet can be rebuilt from D1. The
            SSN is NOT sent here (V13): last 4 only; form.ssn is removed. */
         form:formAnswers(),ssnFull:ssnDigits().slice(-4),spouseSsnFull:String(val('spouseSsn4')||'').replace(/\D/g,''),
-        payer:payerParts(),licAddress:LIC_ADDR,addrMismatch:addrMismatch()},
+        payer:payerParts(),licAddress:LIC_ADDR,addrMismatch:addrMismatch(),
+        packet:esignPacket()},   // V14: tells the defendant packet whether to carry the plan / collateral pages
       bond:{defName:val('defName'),dob:val('defDob'),bond:val('bond'),court:courtName(),county:jailCounty(),
         charges:val('charges'),booking:val('booking'),jail:val('jail')}})}).catch(()=>{});
   }catch(_){}

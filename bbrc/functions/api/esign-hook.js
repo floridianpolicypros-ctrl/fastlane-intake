@@ -212,7 +212,8 @@ async function deliverSigned(env, documentId, signerEmail, receiptNo, origin) {
        the co-signer's receipt on the linked bond record, which is where the
        money is actually recorded. */
     const isDef = /^Defendant/i.test(title);
-    const what = isDef ? (/Pages/i.test(title) ? "defendant Sun Surety pages" : "defendant application") : "indemnitor paperwork";
+    const what = isDef ? (/Application Packet/i.test(title) ? "defendant application (Sun Surety packet)"
+                       : /Pages/i.test(title) ? "defendant Sun Surety pages" : "defendant application") : "indemnitor paperwork";
     if (isDef) {
       try {
         const lk = await env.DB.prepare(
@@ -261,7 +262,7 @@ async function deliverSigned(env, documentId, signerEmail, receiptNo, origin) {
               + "Document ... " + documentId + "\n"
               + "No need to log into BoldSign for this one.",
           attachments: [{ filename: (defName ? defName.replace(/[^A-Za-z0-9]+/g, "-") : "Signed")
-              + (isDef ? (/Pages|Packet/i.test(title) ? "-defendant-packet-signed" : "-defendant-signed")
+              + (isDef ? (/Application Packet/i.test(title) ? "-defendant-application-SIGNED" : /Pages/i.test(title) ? "-defendant-pages-signed" : "-defendant-signed")
                        : "-indemnitor-application-SIGNED") + (receiptNo ? "-" + receiptNo : "") + ".pdf", content: b64 }]
         })
       });

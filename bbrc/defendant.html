@@ -640,7 +640,7 @@ function pdf(){
     d.setFont('helvetica','normal');d.setTextColor(25);
     const ls=d.splitTextToSize(String(v),330); d.text(ls,M+168,y); y+=Math.max(1,ls.length)*11.4; };
   d.setFont('helvetica','bold');d.setFontSize(15);d.setTextColor(20,40,120);
-  d.text('BAIL BOND APPLICATION — DEFENDANT',M,y); y+=18;
+  d.text('INTERNAL DATA SHEET — DEFENDANT',M,y); y+=18;   // V14: never the application; the signed Sun Surety packet is
   d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(90);
   d.text('Bail Bond Release Center of the Palm Beaches, Inc. · Carlos Sevilla · FL Lic. #P204302',M,y); y+=20;
 
@@ -717,7 +717,7 @@ function pdf(){
   d.line(M, sigTop, M+sigW, sigTop);                 // signature rule
   d.line(M+sigW+30, sigTop, M+sigW+170, sigTop);     // date rule
   d.setFontSize(7.4); d.setTextColor(120);
-  d.text('Signature of applicant', M, sigTop+10);
+  d.text('Not signed here: the defendant signs the Sun Surety packet in BoldSign', M, sigTop+10);
   d.text('Date', M+sigW+30, sigTop+10);
   d.setFontSize(9); d.setTextColor(25);
   d.text('Printed name: '+val('signName'), M, sigTop+26);
@@ -742,10 +742,11 @@ async function submit(){
   const sc=smsConsent();
   let doc=null; try{ doc=pdf(); }catch(e){ toast('PDF error: '+e.message); }
   const name=(val('defName')||'defendant').replace(/[^a-z0-9]/gi,'_');
-  const fn='Defendant-Application-'+name+'.pdf';
-  const body='BAIL BOND APPLICATION — DEFENDANT (AGENCY COPY — NOT EXECUTED)\n'
-    +'This is the data sheet. The EXECUTED application arrives separately from BoldSign\n'
-    +'once the defendant signs it. Do not treat this attachment as a signed document.\n'
+  const fn='INTERNAL-DATA-SHEET-Defendant-'+name+'.pdf';
+  const body='DEFENDANT INTAKE (AGENCY COPY — NOT EXECUTED)\n'
+    +'The attached PDF is an INTERNAL DATA SHEET only. The defendant application is the\n'
+    +'Sun Surety packet (SSIC-DAA, FL Addendum-D, Bail Bond Agreement) sent for signature in\n'
+    +'BoldSign; the signed copy arrives as "'+val('defName')+' defendant application (Sun Surety packet) signed, to print".\n'
     +'Submitted: '+new Date().toLocaleString()+'\n\n'
     +'DEFENDANT: '+val('defName')+'\nDOB: '+val('dob')+'\nSSN (last 4): '+ssnLast4()+'\nID: '+(val('idType')||'ID')+' '+val('dlNumber')+' '+val('dlState')+'\n'
     +'Bond: '+val('bond')+'\nCourt: '+val('courtName')+'  County: '+val('county')+'\nCharges: '+val('charges')+'\nCase/booking: '+val('caseNo')+'\nNext court: '+val('nextCourt')+'\n\n'
@@ -783,7 +784,7 @@ async function submit(){
   /* Send the prefilled application out for signature. Deliberately AFTER the
      agency email: if BoldSign is down the agent still has the full
      application and can paper it by hand rather than losing the submission. */
-  const es = await sendForSignature(doc);
+  const es = await sendForSignature();
 
   /* One bond record for both forms, the defendant's Sun Surety pages, and the
      "what is still missing" email and text. All of it runs on the server
@@ -807,7 +808,7 @@ async function submit(){
     } else if(!es.ok && es.error){ $('#okRef').textContent='Signing reference: '+es.error; }
     if(bi && bi.ok){
       const p=document.createElement('p'); p.style.cssText='font-size:14px;margin-top:14px';
-      p.textContent='We are also sending you your bond agreement pages to sign, and an email and text listing anything still needed. Questions: (561) 833-4388.';
+      p.textContent='Your application and bond agreement are in one document to sign. We are also sending you an email and text listing anything still needed. Questions: (561) 833-4388.';
       ($('#ok').querySelector('.card')||$('#ok')).appendChild(p);
     }
   } else {
@@ -832,7 +833,7 @@ async function bondIntake(es){
         person:{name:val('defName'),email:val('email'),emailVerified:emailVerified,phone:val('phone'),
           phoneHome:val('phoneHome'),phoneWork:val('phoneWork'),smsCase:sc.case,
           address:composeAddress(),dob:val('dob'),idType:val('idType'),idNumber:val('dlNumber'),idState:val('dlState'),
-          ssnLast4:String(val('ssn')).replace(/\D/g,'').slice(-4),employer:val('employer'),employerTel:val('employerTel')||val('empSuperTel'),
+          ssnLast4:String(val('ssn')).replace(/\D/g,'').slice(-4),daaPacket:true,employer:val('employer'),employerTel:val('employerTel')||val('empSuperTel'),
           references:refList()},
         bond:{defName:val('defName'),dob:val('dob'),bond:val('bond'),court:val('courtName'),county:val('county'),
           charges:val('charges'),caseNo:val('caseNo'),nextCourt:val('nextCourt'),powerNo:val('powerNo'),
@@ -841,24 +842,89 @@ async function bondIntake(es){
   }catch(e){ return {ok:false,error:String(e&&e.message||e)}; }
 }
 
-/* ---- e-signature ----
-   The document sent for signature IS this application, already carrying every
-   answer. SIGSPOT tells the API where the signature rule was drawn, so the
-   field lands on the line rather than at a guessed coordinate. */
-async function sendForSignature(doc){
-  if(!doc || !SIGSPOT) return {ok:false, error:'application PDF was not built'};
+/* ---- e-signature (V14 item 1) ----
+   The defendant signs Sun Surety's own paperwork: SSIC-DAA pages 1-3, the
+   fraud warnings, the Florida Addendum - Defendant and the Bail Bond
+   Agreement, every answer printed on it by /api/esign (daa-map.js). The
+   jsPDF above is only the office's internal data sheet. */
+const YN=(v,yes)=>v===yes?'Yes':'';
+function daaData(){
+  const soc=String(val('social')||''), any=soc.length>0, has=k=>soc.indexOf(k)>-1;
+  const sn=k=>has(k)?'':(any?'Yes':'');
+  const ssn4=String(val('ssn')).replace(/\D/g,'').slice(-4);
+  const mdy=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||''));return m?(m[2]+'/'+m[3]+'/'+m[1]):String(v||'');};
+  const o={
+    def_name:val('defName'), poa_number:val('powerNo'), bond_amount:String(val('bond')||'').replace(/^\$/,''),
+    court_name:val('courtName'), county:String(val('county')||'').replace(/\s+County$/i,''),
+    case_no:val('caseNo'), charges:val('charges'), dob_iso:val('dob'),
+    nickname:val('nickname'), phone_home:val('phoneHome'), phone_work:val('phoneWork'), phone_cell:val('phone'),
+    email:val('email'), address:composeAddress(), how_long:val('addrHowLong'),
+    rent_current:YN(val('rentOwn'),'Rent'), own_current:YN(val('rentOwn'),'Own'), landlord:val('landlord'),
+    former_address:val('formerAddress'), former_how_long:val('formerHowLong'),
+    rent_former:YN(val('formerRentOwn'),'Rent'), own_former:YN(val('formerRentOwn'),'Own'),
+    social_fb_y:has('Facebook')?'Yes':'', social_fb_n:sn('Facebook'), social_li_y:has('LinkedIn')?'Yes':'', social_li_n:sn('LinkedIn'),
+    social_sc_y:has('Snapchat')?'Yes':'', social_sc_n:sn('Snapchat'), social_ig_y:has('Instagram')?'Yes':'', social_ig_n:sn('Instagram'),
+    social_tw_y:has('Twitter')?'Yes':'', social_tw_n:sn('Twitter'),
+    pending_other:val('pendingOther'),
+    parole_y:YN(val('parole'),'Yes'), parole_n:YN(val('parole'),'No'),
+    parole_officer:[val('paroleOfficer'),val('parolephone')].filter(Boolean).join('   '),
+    other_bond_y:YN(val('otherBond'),'Yes'), other_bond_n:YN(val('otherBond'),'No'), other_bond_who:val('otherBondWho'),
+    fta_y:YN(val('fta'),'Yes'), fta_n:YN(val('fta'),'No'),
+    dob:mdy(val('dob')), sex_m:YN(val('sex'),'M'), sex_f:YN(val('sex'),'F'), race:val('race'), where_born:val('bornWhere'),
+    ssn:ssn4?('XXX-XX-'+ssn4):'', dl_number:[val('idType')&&!/license/i.test(val('idType'))?val('idType')+':':'',val('dlNumber')].filter(Boolean).join(' '),
+    dl_state:val('dlState'), height:val('height'), weight:val('weight'), eyes:val('eyes'), hair:val('hair'), marks:val('marks'),
+    citizen_y:YN(val('citizen'),'Yes'), citizen_n:YN(val('citizen'),'No'), how_long_us:val('howLongUS'),
+    nationality:val('nationality'), alien_number:val('alienNo'), medical:val('medical'),
+    employer:val('employer'), employer_address:val('employerAddr'), job_how_long:val('empHowLong'), position:val('empPosition'),
+    supervisor:val('empSuper'), employer_tel:val('employerTel')||val('empSuperTel'),
+    prior_employer:val('empPrior'), prior_employer_address:val('empPriorAddr'), prior_how_long:val('empPriorHowLong'),
+    prior_position:val('empPriorPosition'), prior_supervisor:val('empPriorSuper'), prior_tel:val('empPriorTel'),
+    union_y:YN(val('union'),'Yes'), union_n:YN(val('union'),'No'), union_name:val('unionName'),
+    military_branch:val('milBranch'), military_active_y:YN(val('milActive'),'Yes'), military_active_n:YN(val('milActive'),'No'),
+    military_discharge:val('milDischarge'),
+    m_married:YN(val('marital'),'Married'), m_divorced:YN(val('marital'),'Divorced'), m_separated:YN(val('marital'),'Separated'),
+    m_widowed:YN(val('marital'),'Widowed'), m_single:YN(val('marital'),'Single'), m_cohab:YN(val('marital'),'Cohab'),
+    spouse_name:val('spouseName'), spouse_address:val('spouseAddr'), spouse_how_long:val('spouseHowLong'),
+    spouse_ssn:(function(){const d=String(val('spouseSSN')||'').replace(/\D/g,'');return d?('XXX-XX-'+d.slice(-4)):'';})(),
+    spouse_tel_home:val('spouseHome'), spouse_tel_work:val('spouseWork'), spouse_tel_cell:val('spouseCell'), spouse_email:val('spouseEmail'),
+    spouse_employer:val('spouseEmployer'), spouse_employer_address:val('spouseEmpAddr'), spouse_job_how_long:val('spouseEmpHowLong'),
+    spouse_position:val('spouseEmpPosition'), spouse_supervisor:val('spouseSuper'), spouse_supervisor_tel:val('spouseSuperTel'),
+    atty_name:val('attorneyName'), atty_firm:val('attorneyFirm'), atty_phone:val('attorneyPhone'), atty_email:val('attorneyEmail'),
+    atty_retainer:val('attorneyRetainer')
+  };
+  for(let i=1;i<=Math.min(4,nArrest());i++){ o['arr'+i+'_charge']=val('arrCharge'+i); o['arr'+i+'_date']=val('arrDate'+i); o['arr'+i+'_where']=val('arrWhere'+i); }
+  for(let i=1;i<=Math.min(4,nChild());i++){ o['child'+i+'_name']=val('chName'+i); o['child'+i+'_dob']=mdy(val('chDob'+i)); o['child'+i+'_school']=val('chSchool'+i); o['child'+i+'_parent']=val('chParent'+i); }
+  for(let i=1;i<=Math.min(2,nAuto());i++){ const k='auto'+i;
+    o[k+'_year']=val('auYear'+i); o[k+'_make']=val('auMake'+i); o[k+'_model']=val('auModel'+i); o[k+'_color']=val('auColor'+i);
+    o[k+'_plate']=val('auPlate'+i); o[k+'_state']=val('auState'+i); o[k+'_financed']=val('auFin'+i); o[k+'_owed']=val('auOwed'+i);
+    o[k+'_agent']=val('auIns'+i); o[k+'_agent_tel']=val('auInsTel'+i); }
+  for(let i=1;i<=Math.min(3,nRef());i++){ const k='ref'+i;
+    o[k+'_name']=val('refName'+i); o[k+'_relation']=val('refRel'+i); o[k+'_address']=val('refAddr'+i); o[k+'_employer']=val('refEmp'+i);
+    o[k+'_tel_home']=val('refHome'+i); o[k+'_tel_cell']=val('refCell'+i); }
+  /* Extra rows the paper has no room for go on the MISC lines, never lost. */
+  const extra=[];
+  if(nArrest()>4) for(let i=5;i<=nArrest();i++) if(val('arrCharge'+i)) extra.push('Prior arrest: '+[val('arrCharge'+i),val('arrDate'+i),val('arrWhere'+i)].filter(Boolean).join(', '));
+  if(nChild()>4) for(let i=5;i<=nChild();i++) if(val('chName'+i)) extra.push('Child: '+[val('chName'+i),mdy(val('chDob'+i)),val('chSchool'+i)].filter(Boolean).join(', '));
+  if(nAuto()>2) for(let i=3;i<=nAuto();i++) if(val('auMake'+i)) extra.push('Vehicle: '+[val('auYear'+i),val('auMake'+i),val('auModel'+i),val('auPlate'+i)].filter(Boolean).join(' '));
+  if(nRef()>3) for(let i=4;i<=nRef();i++) if(val('refName'+i)) extra.push('Reference: '+[val('refName'+i),val('refRel'+i),val('refCell'+i)||val('refHome'+i)].filter(Boolean).join(', '));
+  if(val('misc')) extra.unshift(val('misc'));
+  if(val('nextCourt')) extra.push('Next court: '+val('nextCourt'));
+  extra.slice(0,3).forEach((t,i)=>{ o['misc_'+(i+1)]=t.slice(0,110); });
+  return o;
+}
+async function sendForSignature(){
   try{
     const r=await fetch('/api/esign',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         action:'send',
-        packet:'defendant',
+        packet:'defendant_daa',
         defendant: val('defName'),
+        receiptNo: 'DEF-'+Date.now().toString(36).toUpperCase(),   /* never the co-signer's receipt */
         signer:{ name: val('signName')||val('defName'), email: val('email'), phone: val('phone') },
         /* Embedded only when we proved the address belongs to them; /api/esign
            refuses an embedded link otherwise, so fall back to emailing it. */
         mode: emailVerified ? 'embedded' : 'email',
-        appPdf: doc.output('datauristring'),
-        sig: SIGSPOT
+        data: daaData()
       })});
     const d=await r.json().catch(()=>({}));
     return (r.ok && d && d.ok!==false) ? d : {ok:false, error:(d&&d.error)||('HTTP '+r.status)};

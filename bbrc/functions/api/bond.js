@@ -237,7 +237,16 @@ export async function coSignersFor(env, bond, signerName) {
     const names = prior.slice();
     let at = names.findIndex(n => key(n) === key(signerName));
     if (at < 0) { names.push(signerName); at = names.length - 1; }
-    return { slot: Math.min(3, at + 1), names, bondId: hit.id, power: hit.power_no || "",
+    /* V14: plan / collateral pages on the defendant packet follow what the
+       co-signers' packets carried. */
+    let hasPlan = false, hasColl = false;
+    try {
+      const pd = ((await env.DB.prepare("SELECT data FROM bond_parties WHERE bond_id=? AND party='indemnitor'").bind(hit.id).all()).results || []);
+      for (const r of pd) { let d = {}; try { d = JSON.parse(r.data || "{}"); } catch (_) {}
+        const pk = String(d.packet || ""); if (/plan/.test(pk)) hasPlan = true; if (/collateral/.test(pk)) hasColl = true;
+        const ct = d.form && d.form.collType; if (ct && ct !== "None") hasColl = true; }
+    } catch (_) {}
+    return { slot: Math.min(3, at + 1), names, bondId: hit.id, power: hit.power_no || "", hasPlan, hasColl,
              charges: hit.charges || "", nextCourt: hit.next_court || "" };
   } catch (e) { return { slot: 1, names: [signerName], error: String(e.message || e) }; }
 }
@@ -307,8 +316,21 @@ async function afterIntake(env, origin, bondId, partyId, party) {
   const indem = parties.filter(p => p.party === "indemnitor");
   const sent = [];
 
-  /* B. The defendant's Sun Surety pages. */
-  if (party === "defendant") {
+  /* B. The defendant's Sun Surety pages. Since V14 the defendant signs the
+     whole Sun Surety packet (SSIC-DAA, FL Addendum-D, Bail Bond Agreement)
+     as their application, so the separate pages envelope is not sent again;
+     the application document stands in for it everywhere pages_* is read. */
+  let mine = {}; try { mine = JSON.parse(me.data || "{}"); } catch (_) {}
+  if (party === "defendant" && mine.daaPacket) {
+    if (me.app_doc_id) {
+      await env.DB.prepare("UPDATE bond_parties SET pages_doc_id=?, pages_sent_at=? WHERE id=?").bind(me.app_doc_id, Date.now(), me.id).run();
+      me.pages_doc_id = me.app_doc_id;
+      sent.push("Sun Surety defendant packet (SSIC-DAA application, FL Addendum-D, Bail Bond Agreement) sent for signature in BoldSign, document " + me.app_doc_id);
+    } else {
+      sent.push("Sun Surety defendant packet NOT sent (BoldSign did not accept it at submission)");
+      await note(env, bondId, "defendant packet not sent at submission");
+    }
+  } else if (party === "defendant") {
     const r = await sendDefendantPages(env, origin, bond, me, indem);
     if (r.ok) {
       await env.DB.prepare("UPDATE bond_parties SET pages_doc_id=?, pages_link=?, pages_sent_at=? WHERE id=?")

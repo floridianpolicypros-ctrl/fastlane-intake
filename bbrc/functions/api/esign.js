@@ -39,6 +39,7 @@
    ============================================================ */
 
 import { coSignersFor, signDateParts } from "./bond.js";
+import { DAA_FIELDS } from "./daa-map.js";
 
 const API = "https://api.boldsign.com";
 
@@ -80,7 +81,16 @@ const PACKETS = {
      Bond Agreement, whose page 1 has the "Defendant Sign / Print" block.
      Built by bbrc-tools/build_defendant_pages.py; positions in DEF_FIELDS.
      Sent by /api/bond after /defendant is submitted. */
-  defendant_pages: { file: "BBRC-Defendant-Pages.pdf", label: "Defendant Bond Agreement Pages", defPages: true }
+  defendant_pages: { file: "BBRC-Defendant-Pages.pdf", label: "Defendant Bond Agreement Pages", defPages: true },
+
+  /* V14 item 1: the defendant signs Sun Surety's own paperwork. Pages 1-9 of
+     the set (SSIC-DAA 1-3, Fraud Warnings, FL Addendum-D, Bail Bond Agreement
+     1-4) always; the promissory note only with a payment plan and the
+     collateral receipt + conditions only when collateral is placed. Fields
+     come from daa-map.js. Replaces the jsPDF "defendant" document as the
+     thing signed and the BBRC acknowledgment + agreement envelope. */
+  defendant_daa:   { file: "SSIC-DAA-Defendant-core.pdf", label: "Defendant Application Packet", daa: true,
+                     plan: "SSIC-DAA-Defendant-plan.pdf", collateral: "SSIC-DAA-Defendant-collateral.pdf" }
 
   /* Real-property collateral is deliberately absent. A recordable
      Florida mortgage needs two witnesses and a notary (Fla. Stat.
@@ -259,6 +269,55 @@ function buildDefFields(data, signerName) {
       out.push(fld);
     }
   }
+  return out;
+}
+
+/* V14: fields for the Sun Surety defendant packet. Yes-answers on check
+   boxes print as a read-only "X" (BoldSign ignores isChecked on prefilled
+   CheckBoxes); unanswered boxes are left as tickable boxes. */
+const YES = v => v === true || v === "true" || v === "Yes" || v === "yes" || v === "X";
+function buildDaaFields(data, signerName) {
+  const out = [];
+  for (const pg of Object.keys(DAA_FIELDS)) {
+    for (const f of DAA_FIELDS[pg]) {
+      const pageNumber = Number(pg);
+      if (f.box) {
+        const fld = { id: f.id, name: f.id, pageNumber, isRequired: false,
+          bounds: { x: px(f.x - 0.5), y: px(f.y - 1), width: px(f.s + 2), height: px(f.s + 2) } };
+        if (YES(data && data[f.id])) Object.assign(fld, { fieldType: "TextBox", value: "X", isReadOnly: true, fontSize: 8 });
+        else fld.fieldType = "CheckBox";
+        out.push(fld); continue;
+      }
+      const isSig = f.type === "Signature";
+      const fld = { id: f.id, name: f.id, fieldType: f.type || "TextBox", pageNumber,
+        bounds: { x: px(f.x), y: px(f.ruleTop - (isSig ? SIG_UP : TEXT_UP)), width: px(f.w), height: px(isSig ? SIG_H : TEXT_H) },
+        isRequired: !!f.required };
+      const v = f.fillName ? ((data && data.def_name) || signerName) : (data && data[f.key || f.id]);
+      if (!f.type && v !== undefined && v !== null && String(v).trim() !== "" && !/^tbd$/i.test(String(v).trim())) {
+        fld.value = String(v); fld.isReadOnly = true;
+        const fs = fitFont(fld.value, f.w); if (fs) fld.fontSize = fs;
+      }
+      out.push(fld);
+    }
+  }
+  return out;
+}
+
+/* Agreement header and dates for the defendant packet: every co-signer on
+   this bond, the power number and the bond from the office's record. */
+async function daaExtras(env, data, signerName) {
+  const out = Object.assign({}, data, signDateParts());
+  out.sign_date = new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", month: "2-digit", day: "2-digit", year: "numeric" });
+  if (env && env.DB && data.def_name) {
+    const c = await coSignersFor(env, { defName: data.def_name, dob: data.dob_iso || "", caseNo: data.case_no || "", booking: data.booking || "" }, "");
+    const names = (c.names || []).filter(Boolean);
+    if (names.length) out.indemnitors = names.join(", ");
+    if (!out.poa_number && c.power) out.poa_number = c.power;
+    if (!out.charges && c.charges) out.charges = c.charges;
+    if (c.hasPlan) out.has_plan = true;
+    if (c.hasColl) out.has_collateral = true;
+  }
+  if (!out.add_bond_no && out.poa_number) out.add_bond_no = out.poa_number;
   return out;
 }
 
@@ -533,6 +592,12 @@ if (action === "signlink") {
       const f = buildClientDocFields(b.sig || { page: 1, top: 600 }, "Preview Name") || [];
       return j({ ok: true, packet, clientDoc: true, pages: null, fieldCount: f.length, fields: f });
     }
+    if (PACKETS[packet].daa) {
+      const pd = await daaExtras(b.dryRun ? null : env, b.data || {}, b.signerName || "Preview Name");
+      const f = buildDaaFields(pd, b.signerName || "Preview Name");
+      return j({ ok: true, packet, file: PACKETS[packet].file, pages: 9 + (b.data && b.data.has_plan ? 1 : 0) + (b.data && b.data.has_collateral ? 2 : 0),
+                 fieldCount: f.length, fields: f });
+    }
     if (PACKETS[packet].defPages) {
       const f = buildDefFields(b.data || {}, "Preview Name");
       return j({ ok: true, packet, file: PACKETS[packet].file, pages: 5, fieldCount: f.length, fields: f });
@@ -585,11 +650,24 @@ if (action === "signlink") {
 
     /* Receipt first so the executed PDF opens on the statement of charges,
        the way the paper packet does. */
-    if (b.receiptPdf && !PACKETS[packet].defPages) {
+    if (b.receiptPdf && !PACKETS[packet].defPages && !PACKETS[packet].daa) {
       const rb = String(b.receiptPdf).replace(/^data:[^,]*,/, "");
       if (rb.length > 40) files.push("data:application/pdf;base64," + rb);
     }
     files.push("data:application/pdf;base64," + packetB64);
+
+    /* Defendant packet: promissory note only with a payment plan, collateral
+       receipt + conditions only when collateral is placed. Appended after
+       pages 1-9, so no field moves. */
+    if (PACKETS[packet].daa) {
+      for (const k of ["plan", "collateral"]) {
+        if (!(b.data && b.data["has_" + k])) continue;
+        const xu = new URL("/assets/packets/" + PACKETS[packet][k], request.url);
+        const xr = await fetch(xu.toString());
+        if (!xr.ok) return j({ ok: false, error: "Packet page missing at " + xu.pathname + " (" + xr.status + ")" }, 500);
+        files.push("data:application/pdf;base64," + toBase64(new Uint8Array(await xr.arrayBuffer())));
+      }
+    }
 
     /* The client's photographs, as pages of the document being signed.
 
@@ -606,7 +684,7 @@ if (action === "signlink") {
 
        A failure to build them must never cost the bond, so a missing or
        malformed images file is simply absent rather than fatal. */
-    if (b.imagesPdf && !PACKETS[packet].defPages) {
+    if (b.imagesPdf && !PACKETS[packet].defPages && !PACKETS[packet].daa) {
       const ip = String(b.imagesPdf).replace(/^data:[^,]*,/, "");
       if (ip.length > 40) files.push("data:application/pdf;base64," + ip);
     }
@@ -637,12 +715,15 @@ if (action === "signlink") {
   /* Indemnitor packets: the agreement header lists every co-signer on this
      bond, this signer takes their own block (1-3), and the date parts are
      stamped here so every page carries the same day. */
-  if (!PACKETS[packet].defPages && !PACKETS[packet].clientDoc) {
+  if (PACKETS[packet].daa) {
+    b.data = await daaExtras(env, b.data || {}, name);
+  } else if (!PACKETS[packet].defPages && !PACKETS[packet].clientDoc) {
     b.data = await indemnitorExtras(env, b.data || {}, name);
   }
 
   const signer = { name, signerType: "Signer", locale: "EN",
-                   formFields: PACKETS[packet].defPages ? buildDefFields(b.data || {}, name)
+                   formFields: PACKETS[packet].daa ? buildDaaFields(b.data || {}, name)
+                             : PACKETS[packet].defPages ? buildDefFields(b.data || {}, name)
                              : shiftPages(clientDocFields || buildFields(packet, b.data || {}, name, await loadFieldMap(request)), leadPages(packet, b), b.data) };
   if (mode === "sms") {
     /* BoldSign sends the text itself — no Twilio account and no A2P 10DLC
