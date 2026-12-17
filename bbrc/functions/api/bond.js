@@ -204,43 +204,18 @@ async function load(env, bondId) {
   return { bond, parties };
 }
 
-/* ---------------- full SSN (V9 item 6, Carlos, Dec 15 2026) ----------------
-   The indemnitor's full SSN is printed on the signed Sun Surety application
-   only. In D1 it is kept ENCRYPTED (AES-GCM, key derived from the Cloudflare
-   secret SSN_ENC_KEY, never in code). Everything else that is stored, mailed
-   or logged carries the last 4 only. With no key the full number is dropped,
-   not stored in the clear. Decrypt offline with decryptSsn() and the key. */
-async function ssnKey(env) {
-  if (!env.SSN_ENC_KEY) return null;
-  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(env.SSN_ENC_KEY)));
-  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
-}
-const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
-const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
-export async function encryptSsn(env, ssn) {
-  const key = await ssnKey(env); if (!key) return "";
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(ssn));
-  return "v1:" + b64(iv) + ":" + b64(ct);
-}
-export async function decryptSsn(env, blob) {
-  const key = await ssnKey(env); const m = /^v1:([^:]+):(.+)$/.exec(String(blob || ""));
-  if (!key || !m) return "";
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(m[1]) }, key, unb64(m[2]));
-  return new TextDecoder().decode(pt);
-}
+/* ---------------- SSN (V9 item 6 as changed by V13, Carlos Dec 16 2026) ----
+   The full SSN prints ONLY on the signed Sun Surety application, sent
+   straight from the page to BoldSign. Nothing is encrypted and there is no
+   SSN_ENC_KEY: D1, every email, SMS, sheet, log and FYI keep the last 4 only.
+   The full number is dropped here, never stored. */
 const last4 = d => d.length >= 4 ? "XXX-XX-" + d.slice(-4) : "";
 async function protectSsn(env, person) {
-  for (const [full, enc, masked] of [["ssnFull", "ssnEnc", "ssn"], ["spouseSsnFull", "spouseSsnEnc", "spouseSsn"]]) {
+  for (const [full, masked] of [["ssnFull", "ssn"], ["spouseSsnFull", "spouseSsn"]]) {
     const d = digits(person[full] || (person.form && person.form[full === "ssnFull" ? "ssn" : "spouseSsn4"]) || "");
     delete person[full];
     if (person.form) { delete person.form.ssn; delete person.form.spouseSsn4; }
-    if (!d) continue;
-    person[masked] = last4(d);
-    if (d.length === 9) {
-      const e = await encryptSsn(env, d);
-      if (e) person[enc] = e;   /* no key = last 4 only; the full number still reaches the signed BoldSign application from the page */
-    }
+    if (d) person[masked] = last4(d);
   }
 }
 
@@ -262,7 +237,8 @@ export async function coSignersFor(env, bond, signerName) {
     const names = prior.slice();
     let at = names.findIndex(n => key(n) === key(signerName));
     if (at < 0) { names.push(signerName); at = names.length - 1; }
-    return { slot: Math.min(3, at + 1), names, bondId: hit.id, power: hit.power_no || "" };
+    return { slot: Math.min(3, at + 1), names, bondId: hit.id, power: hit.power_no || "",
+             charges: hit.charges || "", nextCourt: hit.next_court || "" };
   } catch (e) { return { slot: 1, names: [signerName], error: String(e.message || e) }; }
 }
 

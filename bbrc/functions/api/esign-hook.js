@@ -242,7 +242,12 @@ async function deliverSigned(env, documentId, signerEmail, receiptNo, origin) {
         body: JSON.stringify({
           from: env.FROM_ADDRESS || "Bail Bond Release Center <onboarding@resend.dev>",
           to: [agency],
-          subject: (defName || signerEmail || receiptNo || "Bail bond") + " " + what + " signed, to print"
+          /* V14 item 3: the indemnitor's signed Sun Surety packet goes out under
+             the "Indemnitor Application" subject so it threads with, and is
+             found next to, the intake email. The data sheet is never the only
+             attachment of that subject again. */
+          subject: (isDef ? (defName || signerEmail || receiptNo || "Bail bond") + " " + what + " signed, to print"
+                          : "Indemnitor Application \u2014 " + (defName || signerEmail || receiptNo || "Bail bond") + " \u2014 SIGNED Sun Surety packet, to print")
                    + (pay.paid ? " \u2014 PAID " + pay.amount : " \u2014 PAYMENT NOT CONFIRMED"),
           text: "The signed " + what + " " + (isDef ? "are" : "is") + " attached, ready to print.\n\n"
               + "Defendant .. " + (defName || "(not on the document title)") + "\n"
@@ -256,7 +261,8 @@ async function deliverSigned(env, documentId, signerEmail, receiptNo, origin) {
               + "Document ... " + documentId + "\n"
               + "No need to log into BoldSign for this one.",
           attachments: [{ filename: (defName ? defName.replace(/[^A-Za-z0-9]+/g, "-") : "Signed")
-              + (isDef ? "-defendant-signed" : "-indemnitor-packet") + (receiptNo ? "-" + receiptNo : "") + ".pdf", content: b64 }]
+              + (isDef ? (/Pages|Packet/i.test(title) ? "-defendant-packet-signed" : "-defendant-signed")
+                       : "-indemnitor-application-SIGNED") + (receiptNo ? "-" + receiptNo : "") + ".pdf", content: b64 }]
         })
       });
     } catch (_) { /* the client copy must still go out */ }

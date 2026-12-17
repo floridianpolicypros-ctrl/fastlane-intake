@@ -362,7 +362,16 @@ function buildFields(packet, data, signerName, map) {
       if (f.type === "CheckBox") {
         /* A tick is only ever set by an answer that means yes. Anything
            else is left unticked rather than guessed. */
-        if (v === true || v === "true" || v === "Yes" || v === "yes" || v === "/Yes") { fld.isChecked = true; fld.isReadOnly = true; }
+        /* V14 item 2: BoldSign ignores isChecked on a prefilled CheckBox.
+           Every executed packet (e.g. Claggett 795a3241) stored each box
+           as "off" even when the answer was yes. A yes answer is now drawn
+           as a read-only "X" text field sitting on the box, which always
+           prints. Unanswered boxes stay as tickable CheckBoxes. */
+        if (v === true || v === "true" || v === "Yes" || v === "yes" || v === "/Yes" || v === "X") {
+          fld.fieldType = "TextBox"; fld.value = "X"; fld.isReadOnly = true;
+          fld.fontSize = Math.max(7, Math.min(12, Math.round(Math.min(f.w, f.h) * 0.75)));
+          fld.bounds = { x: f.x, y: f.y, width: Math.max(f.w, 10), height: Math.max(f.h, 12) };
+        }
       } else if (f.type === "TextBox") {
         if (v !== undefined && v !== null && String(v).trim() !== "") {
           fld.value = String(v); fld.isReadOnly = true;
@@ -386,6 +395,10 @@ async function indemnitorExtras(env, data, signerName) {
     out.indem_slot = c.slot;
     out.indemnitors = c.names.join(", ");
     if (!out.poa_number && c.power) out.poa_number = c.power;
+    /* V14 item 2: receipt lines the client could not know come from the
+       office's bond record when it has them; otherwise they stay blank. */
+    if (c.charges) out.bond_charges = c.charges;
+    if (c.nextCourt) out.bond_next_court = c.nextCourt;
   } else {
     out.indem_slot = 1; out.indemnitors = out.indemnitors || signerName;
   }
@@ -462,20 +475,26 @@ export async function onRequestPost(context) {
     /* The defendant's name lives on the document title, the same place the
        Completed handler reads it from, so a resent packet is filed under the
        name the office would search for. */
-    let defName = "";
+    let defName = "", docTitle = "", docStatus = "";
     try {
       const pr = await fetch(API + "/v1/document/properties?documentId=" + encodeURIComponent(b.documentId),
         { headers: { "X-API-KEY": env.BOLDSIGN_KEY } });
       if (pr.ok) {
         const pd = await pr.json();
-        const parts = String((pd && pd.messageTitle) || (pd && pd.documentTitle) || "").split("\u2014");
+        docTitle = String((pd && pd.messageTitle) || (pd && pd.documentTitle) || "");
+        docStatus = String((pd && pd.status) || "");
+        const parts = docTitle.split("\u2014");
         if (parts.length > 1) defName = parts[parts.length - 1].trim();
       }
     } catch (_) {}
+    /* V14 item 3: only an executed packet is resent as "signed". */
+    if (docStatus && !/complete/i.test(docStatus))
+      return j({ ok: false, status: docStatus, error: "That document is not signed yet (" + docStatus + "); nothing was sent" }, 409);
+    const isDef = /^Defendant/i.test(docTitle);
 
     const label = defName || String(b.label || "").trim() || b.documentId;
     const rcpt = String(b.receiptNo || "").trim();
-    const file = label.replace(/[^A-Za-z0-9]+/g, "-") + "-indemnitor-packet" + (rcpt ? "-" + rcpt : "") + ".pdf";
+    const file = label.replace(/[^A-Za-z0-9]+/g, "-") + (isDef ? "-defendant-packet-signed" : "-indemnitor-application-SIGNED") + (rcpt ? "-" + rcpt : "") + ".pdf";
 
     const sent = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -483,7 +502,8 @@ export async function onRequestPost(context) {
       body: JSON.stringify({
         from: env.FROM_ADDRESS || "Bail Bond Release Center <onboarding@resend.dev>",
         to: [String(env.AGENCY_BCC || "bailbondreleasecenter@gmail.com").trim()],
-        subject: label + " indemnitor paperwork to print" + (rcpt ? " \u2014 " + rcpt : "") + " \u2014 RESENT FROM ARCHIVE",
+        subject: (isDef ? label + " defendant packet signed, to print" : "Indemnitor Application \u2014 " + label + " \u2014 SIGNED Sun Surety packet, to print")
+                 + (rcpt ? " \u2014 " + rcpt : "") + " \u2014 RESENT FROM ARCHIVE",
         text: "This packet was signed but never reached the office when it was executed.\n\n"
           + "Defendant .. " + label + "\n"
           + "Receipt .... " + (rcpt || "(none)") + "\n"
@@ -776,6 +796,23 @@ function shiftPages(fields, lead, data){
   /* The receipt's "Paid by" line is the payor's signature (V9 item 2). When
      the co-signer paid it is theirs to sign here; when someone else paid,
      the line is left for that person to sign at the office. */
+  /* V14 item 2: receipt item 11 (charges) and item 10 (next court) from the
+     office's bond record, only when the client left them blank. Never "TBD".
+     Positions are the receipt template's own lines (1697x2207 px scan on a
+     612x792 page). Release date (item 8) has no source and stays blank. */
+  if (lead && data) {
+    const KX = 612 / 1697, KY = 792 / 2207;
+    const line = (id, x0, x1, y, v) => {
+      if (!v || /^tbd$/i.test(String(v).trim())) return;
+      const w = (x1 - x0) * KX;
+      const f = { id, name: id, fieldType: "TextBox", pageNumber: 1, isRequired: false, isReadOnly: true,
+        value: String(v), bounds: { x: px(x0 * KX), y: px(y * KY - TEXT_UP), width: px(w), height: px(TEXT_H) } };
+      const fs = fitFont(f.value, w); if (fs) f.fontSize = fs;
+      fields.push(f);
+    };
+    if (!String(data.charges || "").trim()) line("rcpt_charges", 285, 1585, 1322, data.bond_charges);
+    line("rcpt_next_court", 750, 1585, 1262, data.bond_next_court);
+  }
   if (lead && !(data && data.payer_is_signer === false))
     fields.push({ id: "rcpt_payor_sig", name: "rcpt_payor_sig", fieldType: "Signature", pageNumber: 1,
       bounds: { x: px(68), y: px(704.8 - SIG_UP), width: px(214), height: px(SIG_H) }, isRequired: true });

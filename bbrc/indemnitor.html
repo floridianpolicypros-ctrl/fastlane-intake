@@ -288,7 +288,7 @@
       <div class="chips" data-chip="sex"><div class="chip" data-v="M">M</div><div class="chip" data-v="F">F</div></div>
       <input type="hidden" name="sex"></div>
     <div class="field"><label data-i="ssn">Social Security number (all 9 digits) *</label><input name="ssn" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="123-45-6789" required>
-      <div class="hint" data-i="ssnH">Required by Sun Surety to verify who is signing. It prints only on your signed application and is stored encrypted.</div></div>
+      <div class="hint" data-i="ssnH">Required by Sun Surety to verify who is signing. It prints only on your signed application. We keep only the last 4 digits.</div></div>
     <div class="field"><label data-i="dl">Driver license number *</label><input name="dlNumber" required></div>
     <div class="field"><label data-i="dls">License state *</label><input name="dlState" value="FL" required></div>
     <div class="full note hidden" id="stateNote"></div>
@@ -618,7 +618,7 @@ const ES={
  mob:"Teléfono móvil *", home:"Teléfono de casa", workp:"Teléfono del trabajo", em:"Correo electrónico *",
  addr:"Dirección actual *", addrSt:"Calle y número *", addrUnit:"Apto / unidad", addrCity:"Ciudad *", addrState:"Estado *", addrZip:"Código postal *", howlong:"¿Cuánto tiempo lleva viviendo en esta dirección? *", hl1:"Menos de 6 meses", hl2:"De 6 meses a 1 año", hl3:"De 1 a 2 años", hl4:"De 2 a 5 años", hl5:"De 5 a 10 años", hl6:"Más de 10 años", rentown:"¿Renta o es dueño? *", rent:"Renta", own:"Dueño",
  ll:"Arrendador / acreedor hipotecario", fmr:"Dirección anterior (obligatoria si lleva menos de 2 años en esta dirección)", dob:"Su fecha de nacimiento *", born:"¿Dónde nació? (ciudad, estado) *",
- sex:"Sexo *", ssn:"Número de Seguro Social (los 9 dígitos) *", ssnH:"Sun Surety lo exige para verificar quién firma. Solo se imprime en su solicitud firmada y se guarda cifrado.", dl:"Número de licencia de conducir *", dls:"Estado de la licencia *", race:"Raza", nat:"Nacionalidad",
+ sex:"Sexo *", ssn:"Número de Seguro Social (los 9 dígitos) *", ssnH:"Sun Surety lo exige para verificar quién firma. Solo se imprime en su solicitud firmada. Guardamos solo los últimos 4 dígitos.", dl:"Número de licencia de conducir *", dls:"Estado de la licencia *", race:"Raza", nat:"Nacionalidad",
  cit:"¿Ciudadano de EE.UU.?", yes:"Sí", no:"No", hlus:"¿Cuánto tiempo en EE.UU.?", alien:"# de extranjero", soc:"Redes sociales que usa",
  s4t:"Trabajo, vehículo y familia", s4s:"Omita lo que no aplique.",
  occ:"Ocupación *", empl:"Empleador", empa:"Dirección del empleador", empt:"Teléfono del empleador", hlj:"¿Cuánto tiempo ahí?",
@@ -764,7 +764,7 @@ function spouseLast4(){ const d=String(val('spouseSsn4')||'').replace(/\D/g,'');
 function ssnLast4(){ const d=String(val('ssn')||'').replace(/\D/g,'');
   return d.length>=4 ? 'XXX-XX-'+d.slice(-4) : (d?'(incomplete)':''); }
 /* FULL SSN (V9, Carlos Dec 15 2026). It goes ONLY to the signed Sun Surety
-   application (BoldSign) and to /api/bond, which encrypts it. Every email,
+   application (BoldSign); V13: never stored or encrypted anywhere. Every email,
    PDF copy, store copy and review screen uses ssnLast4(). */
 function ssnDigits(){ return String(val('ssn')||'').replace(/\D/g,''); }
 function ssnFull(){ const d=ssnDigits(); return d.length===9 ? d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5) : ''; }
@@ -1126,6 +1126,15 @@ function courtName(){
   const c = JAIL_COUNTY[val('jail')];
   const circuit = c && COUNTY_CIRCUIT[c];
   return circuit ? (circuit + ' Judicial Circuit in and for ' + c + ' County, Florida') : '';
+}
+/* V14: the application line reads "in the ____ Court of ____ ("County")".
+   The long court name above overflowed its box and printed a stray
+   "County, Florida" on the county line, so the application gets only the
+   circuit ("Fifteenth Judicial Circuit") and the county on its own line. */
+function courtShort(){
+  const c = JAIL_COUNTY[val('jail')];
+  const circuit = c && COUNTY_CIRCUIT[c];
+  return circuit ? (circuit + ' Judicial Circuit') : '';
 }
 function relText(){const r=val('relationship');return r==='Other'?(val('relOther')||'Other'):r;}
 
@@ -1577,6 +1586,13 @@ function apply(o,docType){
       if(p.city){ setF('addrStreet',p.street); setF('addrCity',p.city); setF('addrState',p.state); setF('addrZip',p.zip);
         if(typeof composeAddress==='function')composeAddress(); } }
   }
+  /* V14 item 2: keep what the licence said, so a value that was read but
+     never typed (or was cleared) still prints on the signed application. */
+  if((docType==='id_front'||docType==='id_back')&&o){
+    window.__lic=window.__lic||{};
+    ['dob','dlNumber','dlState','sex'].forEach(k=>{ if(o[k]&&!window.__lic[k]) window.__lic[k]=String(o[k]).trim(); });
+    if(o.address&&!window.__lic.address) window.__lic.address=String(o.address).replace(/\n/g,', ').trim();
+  }
   const allow=FIELDMAP[docType];              // undefined => unknown doc, allow all
   if(allow){ for(const k in o){ if(allow.indexOf(k)<0) delete o[k]; } }
   let n=0;
@@ -1833,7 +1849,7 @@ function pdf(prem){const{jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format
      view can place tap targets on the real spots instead of guessing. */
   window.__sigFields=[];
   d.setFontSize(15);d.setTextColor(36,58,107);d.text('Bail Bond Release Center of the Palm Beaches',M,y);
-  y+=17;d.setFontSize(11);d.setTextColor(70);d.text('BAIL BOND APPLICATION — INDEMNITOR (CO-SIGNER) — DATA COPY, NOT SIGNED',M,y);
+  y+=17;d.setFontSize(11);d.setTextColor(70);d.text('INTERNAL DATA SHEET — INDEMNITOR (CO-SIGNER) — NOT THE SIGNED APPLICATION',M,y);
   y+=8;d.setDrawColor(200);d.line(M,y,572,y);y+=16;
   const rows=window.__appRows=[];
   const S=t=>{rows.push('\n'+t);if(y>720){d.addPage();y=46;}d.setFontSize(10.5);d.setTextColor(36,58,107);d.setFont(undefined,'bold');d.text(t,M,y);d.setFont(undefined,'normal');y+=13;};
@@ -2191,12 +2207,19 @@ function esignPacket(){
   return coll ? (plan ? 'collateral_plan' : 'collateral')
               : (plan ? 'plan' : 'standard');
 }
+/* V14: typed answer first, then what the licence photo said. */
+function lic(k){ return (window.__lic&&window.__lic[k])||''; }
+function licSex(){ const v=String(val('sex')||lic('sex')).trim().toUpperCase(); return v[0]==='M'?'M':(v[0]==='F'?'F':''); }
+function licDob(){ const v=val('dob')||lic('dob'); const m=/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/.exec(String(v).trim());
+  return m?(m[3]+'-'+('0'+m[1]).slice(-2)+'-'+('0'+m[2]).slice(-2)):v; }
+function noVehicle(){ const c=document.getElementById('noVehicle'); return !!(c&&c.checked)&&!val('autoYMM'); }
 function esignData(){
   const full = [val('firstName'),val('middleName'),val('lastName')].filter(Boolean).join(' ');
   const bond = bondNum();
   return {
     def_name:       val('defName'),
     poa_number:     window.__poa || '',
+    charges:        val('charges'),          // V14: lets the server fill receipt item 11 from the bond record only when this is blank
     payer_is_signer: !otherPayer(),
     bond_amount:    bond ? bond.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}) : '',
     /* Court and county are no longer asked, they are DERIVED from the jail.
@@ -2209,7 +2232,7 @@ function esignData(){
        Federal and ICE facilities derive nothing: there is no state circuit
        behind them, and a guessed court on an immigration hold would be
        worse than the blank it replaced. */
-    court_name:     courtName(),
+    court_name:     courtShort(),
     county:         jailCounty(),
     relationship:   relText(),
     indem_name:     full,
@@ -2218,7 +2241,7 @@ function esignData(){
     phone_work:     val('phoneWork'),
     phone_mobile:   val('phone'),
     email:          val('email'),
-    address:        val('address'),
+    address:        val('address') || lic('address'),
     how_long:       val('addrHowLong'),
     landlord:       val('landlord'),
     former_address: val('formerAddress'),
@@ -2234,17 +2257,17 @@ function esignData(){
        PDF has to be reshaped to suit the other. ───── */
 
     /* personal description */
-    dob:            val('dob'),
+    dob:            licDob(),
     ssn:            ssnFull() || ssnLast4(),   /* full number on the signed application only (V9 item 6) */
-    dl_number:      val('dlNumber'),
-    dl_state:       val('dlState'),
+    dl_number:      val('dlNumber') || lic('dlNumber'),
+    dl_state:       val('dlState') || lic('dlState'),
     alien_number:   val('alienNo'),
     where_born:     val('whereBorn'),
     race:           val('race'),
-    nationality:    val('nationality'),
+    nationality:    val('nationality') || val('countryCitizen'),
     how_long_us:    val('howLongUS'),
-    sex_m:          (val('sex')==='M' || val('sex')==='Male')   ? 'Yes' : '',
-    sex_f:          (val('sex')==='F' || val('sex')==='Female') ? 'Yes' : '',
+    sex_m:          licSex()==='M' ? 'Yes' : '',
+    sex_f:          licSex()==='F' ? 'Yes' : '',
     rent_current:   val('rentOwn')==='Rent' ? 'Yes' : '',
     own_current:    val('rentOwn')==='Own'  ? 'Yes' : '',
 
@@ -2273,7 +2296,8 @@ function esignData(){
     auto_year:     (/^\s*(\d{4})\b/.exec(val('autoYMM')||val('collVehicle'))||[])[1] || '',
     /* "2020 Toyota Camry" is one box on the form but three on the packet:
        first word after the year is the make, the rest is the model. */
-    auto_make:     String(val('autoYMM')||val('collVehicle')||'').replace(/^\s*\d{4}\b\s*/,'').trim().split(/\s+/)[0] || '',
+    auto_make:     noVehicle() && !val('collVehicle') ? 'NONE - does not own a vehicle'
+                 : (String(val('autoYMM')||val('collVehicle')||'').replace(/^\s*\d{4}\b\s*/,'').trim().split(/\s+/)[0] || ''),
     auto_model:    [String(val('autoYMM')||val('collVehicle')||'').replace(/^\s*\d{4}\b\s*/,'').trim().split(/\s+/).slice(1).join(' '),
                     val('collVIN') ? ('VIN ' + val('collVIN')) : ''].filter(Boolean).join(' · '),
     auto_plate:    val('autoPlate') || val('collPlate'),
@@ -2320,7 +2344,10 @@ function esignData(){
     title_name:           val('titleName') || val('collTitleName'),
     cash_on_hand:         val('cashHand'),
     /* The packet's four note lines take the free-text notes, wrapped by words. */
-    ...(function(){ const w=String(val('notes')||'').replace(/\s+/g,' ').trim().split(' '); const L=['','','',''];
+    /* V14: answers that have no box of their own still print, in the notes. */
+    ...(function(){ const extra=[val('immStatus')&&('Immigration status: '+val('immStatus')),
+        val('hasAttorney')&&('Defendant has attorney: '+val('hasAttorney')+(val('attorneyName')?(' ('+val('attorneyName')+')'):''))].filter(Boolean).join('. ');
+      const w=[extra,String(val('notes')||'')].filter(Boolean).join('. ').replace(/\s+/g,' ').trim().split(' '); const L=['','','',''];
       let i=0; for(const x of w){ if(i>3)break; if((L[i]+' '+x).trim().length>80){i++; if(i>3)break;} L[i]=(L[i]+' '+x).trim(); }
       return {notes_1:L[0],notes_2:L[1],notes_3:L[2],notes_4:L[3]}; })(),
     cash_in_bank:         val('cashBank'),
@@ -2449,15 +2476,19 @@ async function submit(){
   await makeDocHash();      // fingerprint for the Certificate of Completion
   const prem=calc();
   const name=(val('defName')||'defendant').replace(/[^a-z0-9]/gi,'_');
-  const fn='Indemnitor-Application-'+name+'.pdf';
+  /* V14 item 3: this jsPDF is an INTERNAL DATA SHEET, never the application.
+     The signed Sun Surety packet follows from BoldSign under the same
+     "Indemnitor Application" subject. */
+  const fn='INTERNAL-DATA-SHEET-Indemnitor-'+name+'.pdf';
   let doc=null,rcp=null;
   try{doc=pdf(prem);}catch(e){toast('PDF error: '+e.message);}
   try{rcp=await receiptPDF();}catch(e){}
   const rcpName='Receipt-'+recNo()+'.pdf';
   window.__rcpDoc=rcp; window.__rcpName=rcpName;
-  let body='BAIL BOND APPLICATION — INDEMNITOR (AGENCY COPY — NOT EXECUTED)\n'
-    +'This is the data sheet. The EXECUTED packet arrives separately from BoldSign\n'
-    +'once the co-signer signs it. Do not treat this attachment as a signed document.\n'
+  let body='INDEMNITOR INTAKE (AGENCY COPY — NOT EXECUTED)\n'
+    +'The attached PDF is an INTERNAL DATA SHEET only. The signed Sun Surety\n'
+    +'application packet arrives from BoldSign as "Indemnitor Application — '+val('defName')+' — SIGNED"\n'
+    +'once the co-signer signs it. Do not treat the data sheet as a signed document.\n'
     +'Submitted: '+new Date().toLocaleString()+'\n\n'
     +'DEFENDANT: '+val('defName')+'\nJail: '+val('jail')+'\nHOLD: '+(val('hold')||'not answered')+'\nBond total: $'+bondNum().toLocaleString()
     +'\nBreakdown: '+feeBreak()+'\nESTIMATED TOTAL DUE: $'+prem.toLocaleString()+'\nBond evidence: '+(bondVerified?('VERIFIED — '+verifiedInfo):'NONE — client-stated only')+(bondVerified?'':'\n*** VERIFY bond on PBSO blotter before charging the card ***')+'\n\n'
@@ -2541,8 +2572,8 @@ async function submit(){
         phoneWork:val('phoneWork'),smsCase:!!sc.case,address:val('address'),employer:val('employer'),employerTel:val('employerTel'),
         relationship:relText(),references:refs,dob:val('dob'),
         /* V9 item 1: every answer, so the packet can be rebuilt from D1. The
-           SSN rides separately and /api/bond encrypts it; form.ssn is removed. */
-        form:formAnswers(),ssnFull:ssnFull(),spouseSsnFull:String(val('spouseSsn4')||'').replace(/\D/g,''),
+           SSN is NOT sent here (V13): last 4 only; form.ssn is removed. */
+        form:formAnswers(),ssnFull:ssnDigits().slice(-4),spouseSsnFull:String(val('spouseSsn4')||'').replace(/\D/g,''),
         payer:payerParts(),licAddress:LIC_ADDR,addrMismatch:addrMismatch()},
       bond:{defName:val('defName'),dob:val('defDob'),bond:val('bond'),court:courtName(),county:jailCounty(),
         charges:val('charges'),booking:val('booking'),jail:val('jail')}})}).catch(()=>{});
