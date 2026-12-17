@@ -57,6 +57,7 @@ export async function onRequestPost(context) {
     const party = b.party === "defendant" ? "defendant" : (b.party === "indemnitor" ? "indemnitor" : "");
     if (!party) return j({ ok: false, error: "party must be defendant or indemnitor" }, 400);
     const person = clean(b.person || {});
+    await protectSsn(env, person);
     const bond = clean(b.bond || {});
     if (!bond.defName) return j({ ok: false, error: "defendant name is required" }, 400);
     try {
@@ -192,7 +193,7 @@ async function addParty(env, bondId, party, person, b) {
     "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
   ).bind(bondId, party, person.name || "", String(person.email || "").toLowerCase(), person.emailVerified ? 1 : 0,
     digits(person.phone), person.smsCase ? 1 : 0, String(b.storeId || ""), String(b.receiptNo || ""),
-    String(b.applicationDocId || ""), JSON.stringify(person).slice(0, 20000), Date.now()).run();
+    String(b.applicationDocId || ""), JSON.stringify(person).slice(0, 60000), Date.now()).run();
   return r.meta && r.meta.last_row_id;
 }
 
@@ -201,6 +202,68 @@ async function load(env, bondId) {
   const parties = ((await env.DB.prepare("SELECT * FROM bond_parties WHERE bond_id=? ORDER BY id").bind(bondId).all()).results || [])
     .map(p => Object.assign(p, { person: safeJson(p.data) }));
   return { bond, parties };
+}
+
+/* ---------------- full SSN (V9 item 6, Carlos, Dec 15 2026) ----------------
+   The indemnitor's full SSN is printed on the signed Sun Surety application
+   only. In D1 it is kept ENCRYPTED (AES-GCM, key derived from the Cloudflare
+   secret SSN_ENC_KEY, never in code). Everything else that is stored, mailed
+   or logged carries the last 4 only. With no key the full number is dropped,
+   not stored in the clear. Decrypt offline with decryptSsn() and the key. */
+async function ssnKey(env) {
+  if (!env.SSN_ENC_KEY) return null;
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(env.SSN_ENC_KEY)));
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+export async function encryptSsn(env, ssn) {
+  const key = await ssnKey(env); if (!key) return "";
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(ssn));
+  return "v1:" + b64(iv) + ":" + b64(ct);
+}
+export async function decryptSsn(env, blob) {
+  const key = await ssnKey(env); const m = /^v1:([^:]+):(.+)$/.exec(String(blob || ""));
+  if (!key || !m) return "";
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(m[1]) }, key, unb64(m[2]));
+  return new TextDecoder().decode(pt);
+}
+const last4 = d => d.length >= 4 ? "XXX-XX-" + d.slice(-4) : "";
+async function protectSsn(env, person) {
+  for (const [full, enc, masked] of [["ssnFull", "ssnEnc", "ssn"], ["spouseSsnFull", "spouseSsnEnc", "spouseSsn"]]) {
+    const d = digits(person[full] || (person.form && person.form[full === "ssnFull" ? "ssn" : "spouseSsn4"]) || "");
+    delete person[full];
+    if (person.form) { delete person.form.ssn; delete person.form.spouseSsn4; }
+    if (!d) continue;
+    person[masked] = last4(d);
+    if (d.length === 9) {
+      const e = await encryptSsn(env, d);
+      if (e) person[enc] = e;   /* no key = last 4 only; the full number still reaches the signed BoldSign application from the page */
+    }
+  }
+}
+
+/* ---------------- co-signers on the agreement (V9 item 5) ----------------
+   Used by /api/esign before an indemnitor packet goes out: which place this
+   co-signer takes on the Bail Bond Agreement (1-3) and every co-signer name
+   for the "Indemnitor(s)" header. Server side only, never a public lookup. */
+export async function coSignersFor(env, bond, signerName) {
+  try {
+    await ensure(env);
+    const me = { name: bond.defName, dob: bond.dob || "", caseNo: bond.caseNo || bond.booking || "" };
+    const rows = (await env.DB.prepare("SELECT * FROM bond_links WHERE created_at > ? ORDER BY created_at DESC LIMIT 200")
+      .bind(Date.now() - MATCH_WINDOW_MS).all()).results || [];
+    const hit = rows.find(r => sameDefendant(me, { name: r.def_name, dob: r.def_dob, caseNo: r.case_no || r.booking }));
+    if (!hit) return { slot: 1, names: [signerName] };
+    const prior = ((await env.DB.prepare("SELECT name FROM bond_parties WHERE bond_id=? AND party='indemnitor' ORDER BY id").bind(hit.id).all()).results || [])
+      .map(r => r.name).filter(Boolean);
+    const key = n => tokens(n).join(" ");
+    const names = prior.slice();
+    let at = names.findIndex(n => key(n) === key(signerName));
+    if (at < 0) { names.push(signerName); at = names.length - 1; }
+    return { slot: Math.min(3, at + 1), names, bondId: hit.id, power: hit.power_no || "" };
+  } catch (e) { return { slot: 1, names: [signerName], error: String(e.message || e) }; }
 }
 
 /* ---------------- H. reference cross-check ---------------- */
@@ -249,6 +312,14 @@ async function payment(env, receiptNo) {
     if (f && f.paid_at) return { paid: true, amount: f.amount_paid };
   } catch (_) {}
   return { paid: false, why: "nothing recorded against " + receiptNo };
+}
+
+/* "this ___ day of ______, 20__", filled when the pages are sent. */
+export function signDateParts(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", day: "numeric", month: "long", year: "2-digit" })
+    .formatToParts(d).map(x => [x.type, x.value]));
+  const n = Number(p.day), sfx = (n % 100 >= 11 && n % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+  return { sign_day: n + sfx, sign_month: p.month, sign_yy: p.year };
 }
 
 /* ---------------- after an intake ---------------- */
@@ -307,7 +378,8 @@ async function sendDefendantPages(env, origin, bond, me, indem) {
     dp_def_name: bond.def_name, dp_dob: bond.def_dob || pr.dob || "",
     dp_case: bond.case_no || bond.booking || "", dp_court: [bond.court, bond.county ? bond.county + " County" : ""].filter(Boolean).join(", "),
     dp_charges: bond.charges || "", dp_next_court: bond.next_court || "", dp_bond: money(bond.bond),
-    dp_power: bond.power_no || "", dp_indem: signed || "(no co-signer on file yet)", dp_receipt: bond.receipt_no || "",
+    dp_power: bond.power_no || "", dp_indem: signed || "", dp_receipt: bond.receipt_no || "",
+    ...signDateParts(),
     agr_date: today, agr_defendant: bond.def_name, agr_indemnitor: signed, agr_power: bond.power_no || "", agr_bond: money(bond.bond).replace(/^\$/, "")
   };
   const body = {
@@ -403,6 +475,8 @@ function fyiText(bond, parties, me, sent, todo, flags, pay) {
   L.push("STILL MISSING (as told to the applicant)");
   (todo.length ? todo : ["nothing"]).forEach(t => L.push("- " + t));
   L.push("");
+  const addrFlags = parties.map(p => p.person && p.person.addrMismatch ? (p.party === "defendant" ? "Defendant " : "Co-signer ") + p.name + ": " + p.person.addrMismatch : "").filter(Boolean);
+  if (addrFlags.length) { L.push("ADDRESS CHECK (staff review, submission was not blocked)"); addrFlags.forEach(f => L.push("*** " + f)); L.push(""); }
   L.push("PHONE CROSS-CHECK");
   (flags.length ? flags : ["no matching or one-digit-off reference numbers"]).forEach(f => L.push((flags.length ? "*** " : "- ") + f));
   return L.join("\n");
@@ -512,6 +586,7 @@ function clean(o) {
   const out = {};
   for (const [k, v] of Object.entries(o || {})) {
     if (k === "references" && Array.isArray(v)) out[k] = v.slice(0, 6).map(r => clean(r));
+    else if (k === "form" && v && typeof v === "object") out[k] = clean(v);
     else if (k === "risk" && v && typeof v === "object") out[k] = clean(v);
     else if (typeof v === "boolean") out[k] = v;
     else out[k] = String(v == null ? "" : v).trim().slice(0, 300);

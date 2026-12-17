@@ -266,23 +266,31 @@
     <div class="field"><label data-i="addrState">State *</label><input name="addrState" required maxlength="2" value="FL" autocomplete="address-level1" style="text-transform:uppercase"></div>
     <div class="field"><label data-i="addrZip">ZIP *</label><input name="addrZip" required inputmode="numeric" maxlength="10" autocomplete="postal-code"></div>
     <input type="hidden" name="address">
-    <div class="field"><label data-i="howlong">How long there?</label><input name="addrHowLong" placeholder="e.g. 3 years"></div>
-    <div class="field"><label data-i="rentown">Rent or own?</label>
+    <div class="field"><label data-i="howlong">How long have you lived at this address? *</label><select name="addrHowLong" required>
+      <option value=""></option>
+      <option value="Less than 6 months" data-i="hl1">Less than 6 months</option>
+      <option value="6 months to 1 year" data-i="hl2">6 months to 1 year</option>
+      <option value="1 to 2 years" data-i="hl3">1 to 2 years</option>
+      <option value="2 to 5 years" data-i="hl4">2 to 5 years</option>
+      <option value="5 to 10 years" data-i="hl5">5 to 10 years</option>
+      <option value="More than 10 years" data-i="hl6">More than 10 years</option></select></div>
+    <div class="field"><label data-i="rentown">Do you rent or own it? *</label>
       <div class="chips" data-chip="rentOwn"><div class="chip" data-v="Rent" data-i="rent">Rent</div><div class="chip" data-v="Own" data-i="own">Own</div></div>
       <input type="hidden" name="rentOwn"></div>
     <div class="full"><label data-i="ll">Landlord / mortgage holder</label><input name="landlord"></div>
-    <div class="full"><label data-i="fmr">Former home address</label><input name="formerAddress" autocomplete="off"></div>
+    <div class="full"><label data-i="fmr">Former home address (required if you have lived at this address less than 2 years)</label><input name="formerAddress" autocomplete="off"></div>
     <div class="field"><label><span data-i="fmrHl">How long at former address?</span> <span class="opt" data-i="optL">(optional)</span></label><input name="formerHowLong"></div>
     <div class="field"><label><span data-i="fmrRo">Rented or owned?</span> <span class="opt" data-i="optL">(optional)</span></label><select name="formerRentOwn"><option value=""></option><option>Rent</option><option>Own</option></select></div>
     <div class="full"><label><span data-i="fmrLl">Former landlord / mortgage holder</span> <span class="opt" data-i="optL">(optional)</span></label><input name="formerLandlord"></div>
-    <div class="field"><label data-i="dob">Your date of birth</label><input name="dob" type="date"></div>
-    <div class="field"><label data-i="born">Where were you born? <span class="opt">(city, state)</span></label><input name="whereBorn"></div>
-    <div class="field"><label data-i="sex">Sex</label>
+    <div class="field"><label data-i="dob">Your date of birth *</label><input name="dob" type="date" required></div>
+    <div class="field"><label data-i="born">Where were you born? (city, state) *</label><input name="whereBorn" required></div>
+    <div class="field"><label data-i="sex">Sex *</label>
       <div class="chips" data-chip="sex"><div class="chip" data-v="M">M</div><div class="chip" data-v="F">F</div></div>
       <input type="hidden" name="sex"></div>
-    <div class="field"><label data-i="ssn">Social Security # (last 4 only)</label><input name="ssn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234"></div>
-    <div class="field"><label data-i="dl">Driver license #</label><input name="dlNumber"></div>
-    <div class="field"><label data-i="dls">License state</label><input name="dlState" value="FL"></div>
+    <div class="field"><label data-i="ssn">Social Security number (all 9 digits) *</label><input name="ssn" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="123-45-6789" required>
+      <div class="hint" data-i="ssnH">Required by Sun Surety to verify who is signing. It prints only on your signed application and is stored encrypted.</div></div>
+    <div class="field"><label data-i="dl">Driver license number *</label><input name="dlNumber" required></div>
+    <div class="field"><label data-i="dls">License state *</label><input name="dlState" value="FL" required></div>
     <div class="full note hidden" id="stateNote"></div>
     <div class="field"><label data-i="race">Race</label><input name="race"></div>
     <div class="field"><label data-i="nat">Nationality</label><input name="nationality"></div>
@@ -328,7 +336,7 @@
     <div style="background:#fff6f6;border:1px solid #f0c9c9;border-radius:11px;padding:12px;margin-top:10px;font-size:12.5px;color:#8a2b2b" data-i="socWarn"><b>Please read.</b> Your social media is checked. If the profile does not match what you told us, or the information given is false, the bond can be revoked and the defendant returned to custody.</div>
   </div>
   <div class="grid">
-    <div class="field"><label data-i="occ">Occupation</label><input name="occupation"></div>
+    <div class="field"><label data-i="occ">Occupation *</label><input name="occupation" required></div>
     <div class="field"><label data-i="empl">Employer *</label><input name="employer" autocomplete="organization" required></div>
     <div class="full"><label data-i="empa">Employer address</label><input name="employerAddress"></div>
     <div class="field"><label data-i="empt">Employer phone *</label><input name="employerTel" type="tel" inputmode="tel" required></div>
@@ -350,7 +358,7 @@
       <div class="hint" data-i="vehH" style="margin-top:4px">Your own car — this is information about you, not collateral. Nothing here is pledged against the bond.</div></div>
     <div class="full"><label style="font-weight:600;display:block"><input type="checkbox" id="noVehicle" name="noVehicle" style="width:auto;margin-right:9px;transform:translateY(1px)"><span data-i="noVeh">I do not own a vehicle</span></label>
       <div class="hint" data-i="noVehH" style="margin-top:4px">Tick this and leave the boxes empty. Do not invent one.</div></div>
-    <div class="field"><label data-i="vehYMM">Year, make, model</label><input name="autoYMM" placeholder="2019 Toyota Camry"></div>
+    <div class="field"><label data-i="vehYMM">Year, make, model *</label><input name="autoYMM" placeholder="2019 Toyota Camry"><div class="hint" data-i="vehOrNo">Or tick "I do not own a vehicle".</div></div>
     <div class="field"><label data-i="vehPlate">Plate number</label><input name="autoPlate" placeholder="ABC1234"></div>
     <div class="field"><label data-i="vehState">Plate state</label><input name="autoState" maxlength="2" placeholder="FL"></div>
     <div class="field"><label><span data-i="vehCol">Color</span> <span class="opt" data-i="optL">(optional)</span></label><input name="autoColor"></div>
@@ -385,13 +393,13 @@
 <!-- STEP 5 : REFERENCES -->
 <section class="card stp hidden" data-s="6">
   <h2 class="step" data-i="s5t">Three references</h2>
-  <p class="sub" data-i="s5s">People who know you &mdash; not the person in jail. The packet has room for three, so three is what we ask for. Name, how you know them and a phone number are what we actually need; an address helps but will not hold you up.</p>
+  <p class="sub" data-i="s5s">People who know you &mdash; not the person in jail. The packet has room for three, so three is what we ask for. For each one we need their name, how you know them, a phone number and their address.</p>
   <div class="grid">
     <div class="full"><label style="color:var(--brand)" data-i="ref1">Reference 1</label></div>
     <div class="field"><label data-i="rname">Name *</label><input name="ref1Name" required></div>
     <div class="field"><label data-i="rrel">Relation *</label><select name="ref1Relation" class="relsel" required></select></div>
     <div class="field"><label data-i="rphone">Phone *</label><input name="ref1Phone" type="tel" inputmode="tel" required></div>
-    <div class="field"><label data-i="raddr">Address <span class="opt" data-i="optL">(optional)</span></label><input name="ref1Address"></div>
+    <div class="field"><label data-i="raddr">Address *</label><input name="ref1Address" required></div>
     <div class="field"><label><span data-i="rEmp">Their employer</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref1Employer"></div>
     <div class="field"><label><span data-i="rHp">Home phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref1Home" type="tel" inputmode="tel"></div>
     <div class="field"><label><span data-i="rWp">Work phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref1Work" type="tel" inputmode="tel"></div>
@@ -399,7 +407,7 @@
     <div class="field"><label data-i="rname">Name *</label><input name="ref2Name" required></div>
     <div class="field"><label data-i="rrel">Relation *</label><select name="ref2Relation" class="relsel" required></select></div>
     <div class="field"><label data-i="rphone">Phone *</label><input name="ref2Phone" type="tel" inputmode="tel" required></div>
-    <div class="field"><label data-i="raddr">Address <span class="opt" data-i="optL">(optional)</span></label><input name="ref2Address"></div>
+    <div class="field"><label data-i="raddr">Address *</label><input name="ref2Address" required></div>
     <div class="field"><label><span data-i="rEmp">Their employer</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref2Employer"></div>
     <div class="field"><label><span data-i="rHp">Home phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref2Home" type="tel" inputmode="tel"></div>
     <div class="field"><label><span data-i="rWp">Work phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref2Work" type="tel" inputmode="tel"></div>
@@ -407,7 +415,7 @@
     <div class="field"><label data-i="rname">Name *</label><input name="ref3Name" required></div>
     <div class="field"><label data-i="rrel">Relation *</label><select name="ref3Relation" class="relsel" required></select></div>
     <div class="field"><label data-i="rphone">Phone *</label><input name="ref3Phone" type="tel" inputmode="tel" required></div>
-    <div class="field"><label data-i="raddr">Address <span class="opt" data-i="optL">(optional)</span></label><input name="ref3Address"></div>
+    <div class="field"><label data-i="raddr">Address *</label><input name="ref3Address" required></div>
     <div class="field"><label><span data-i="rEmp">Their employer</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref3Employer"></div>
     <div class="field"><label><span data-i="rHp">Home phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref3Home" type="tel" inputmode="tel"></div>
     <div class="field"><label><span data-i="rWp">Work phone</span> <span class="opt" data-i="optL">(optional)</span></label><input name="ref3Work" type="tel" inputmode="tel"></div>
@@ -471,6 +479,9 @@
     <div class="field paycc hidden"><label data-i="cc4">Card — last 4 digits</label><input name="ccLast4" maxlength="4" inputmode="numeric" placeholder="1234"></div>
     <div class="field payoth hidden"><label data-i="payOthD">Describe the payment</label><input name="payOther"></div>
     <div class="field paydone hidden"><label data-i="paidByL">Who paid, and how? <span class="opt" data-i="ifk">(if known)</span></label><input name="paidBy" placeholder="e.g. sister Maria — cash at the office"></div>
+    <div class="full"><label style="font-weight:600;display:block"><input type="checkbox" id="otherPayer" name="otherPayer" style="width:auto;margin-right:9px;transform:translateY(1px)"><span data-i="othPay">Someone else is paying (or already paid) the premium</span></label></div>
+    <div class="field otherpayer hidden"><label data-i="payerNm">Who is paying? Their full name</label><input name="payerName" autocomplete="off"></div>
+    <div class="full otherpayer hidden"><label data-i="payerAd">Their address (street, city, state, ZIP)</label><input name="payerAddress" autocomplete="off" placeholder="123 Main St, West Palm Beach, FL 33401"></div>
     <div class="field"><label data-i="payNow">Amount you're paying today</label><input name="amountPaid" type="number" min="0" step="0.01" inputmode="decimal" readonly></div>
     <div class="full note" id="planOffice" data-i="planOff" style="font-size:13px;line-height:1.5;opacity:.85;margin-top:-4px">Payment plans are arranged by the office, not on this form. If you cannot pay the full premium today, call us at (561) 833-4388 before you finish and we will set the plan up for you.</div>
     <div class="field"><label data-i="balDue">Balance due</label><input name="balanceDue" readonly placeholder="$0"></div>
@@ -605,20 +616,20 @@ const ES={
  s3t:"Su información", s3s:"Usted es el co-firmante (indemnizador) — la persona responsable de la fianza.",
  rel:"Su relación con la persona en la cárcel *", relO:"Describa la relación", fn:"Nombre *", ln:"Apellido *", mid:"Segundo nombre", nick:"Apodo / alias",
  mob:"Teléfono móvil *", home:"Teléfono de casa", workp:"Teléfono del trabajo", em:"Correo electrónico *",
- addr:"Dirección actual *", addrSt:"Calle y número *", addrUnit:"Apto / unidad", addrCity:"Ciudad *", addrState:"Estado *", addrZip:"Código postal *", howlong:"¿Cuánto tiempo ahí?", rentown:"¿Renta o es dueño?", rent:"Renta", own:"Dueño",
- ll:"Arrendador / acreedor hipotecario", fmr:"Dirección anterior", dob:"Su fecha de nacimiento", born:"¿Dónde nació?",
- sex:"Sexo", ssn:"# de Seguro Social (solo últimos 4)", dl:"# de licencia", dls:"Estado de licencia", race:"Raza", nat:"Nacionalidad",
+ addr:"Dirección actual *", addrSt:"Calle y número *", addrUnit:"Apto / unidad", addrCity:"Ciudad *", addrState:"Estado *", addrZip:"Código postal *", howlong:"¿Cuánto tiempo lleva viviendo en esta dirección? *", hl1:"Menos de 6 meses", hl2:"De 6 meses a 1 año", hl3:"De 1 a 2 años", hl4:"De 2 a 5 años", hl5:"De 5 a 10 años", hl6:"Más de 10 años", rentown:"¿Renta o es dueño? *", rent:"Renta", own:"Dueño",
+ ll:"Arrendador / acreedor hipotecario", fmr:"Dirección anterior (obligatoria si lleva menos de 2 años en esta dirección)", dob:"Su fecha de nacimiento *", born:"¿Dónde nació? (ciudad, estado) *",
+ sex:"Sexo *", ssn:"Número de Seguro Social (los 9 dígitos) *", ssnH:"Sun Surety lo exige para verificar quién firma. Solo se imprime en su solicitud firmada y se guarda cifrado.", dl:"Número de licencia de conducir *", dls:"Estado de la licencia *", race:"Raza", nat:"Nacionalidad",
  cit:"¿Ciudadano de EE.UU.?", yes:"Sí", no:"No", hlus:"¿Cuánto tiempo en EE.UU.?", alien:"# de extranjero", soc:"Redes sociales que usa",
  s4t:"Trabajo, vehículo y familia", s4s:"Omita lo que no aplique.",
- occ:"Ocupación", empl:"Empleador", empa:"Dirección del empleador", empt:"Teléfono del empleador", hlj:"¿Cuánto tiempo ahí?",
+ occ:"Ocupación *", empl:"Empleador", empa:"Dirección del empleador", empt:"Teléfono del empleador", hlj:"¿Cuánto tiempo ahí?",
  sup:"Nombre del supervisor", uni:"Sindicato", mil:"Rama militar", vyr:"Año / marca / modelo del vehículo",
  vcol:"Color y placa", vfin:"¿Dónde financiado?", vowe:"Monto que debe", mar:"Estado civil",
  mMarried:"Casado", mSingle:"Soltero", mDiv:"Divorciado", mSep:"Separado", mWid:"Viudo", mCoh:"Viviendo juntos",
  fmrHl:"¿Cuánto tiempo en la dirección anterior?", fmrRo:"¿Rentaba o era dueño?", fmrLl:"Arrendador / hipoteca anterior", uniL:"Local #", milA:"¿Servicio activo?", milD:"Fecha de baja", vehCol:"Color", vehFin:"¿Dónde está financiado? (prestamista)", spAd:"Su dirección", spEm:"Su correo electrónico", spHp:"Su teléfono de casa", spWp:"Su teléfono de trabajo", spOc:"Su ocupación", spJl:"¿Cuánto tiempo en ese trabajo?", spEt:"Teléfono de su empleador", spSs:"Su # de Seguro Social (solo últimos 4)", rEmp:"Su empleador", rHp:"Teléfono de casa", rWp:"Teléfono de trabajo",
  bkDoc:"Captura de la reserva o hoja de fianza", bkDocH:"Si tiene una captura de la página de la cárcel o la hoja de fianza, agréguela aquí. Nunca es obligatorio.",
  spn:"Nombre del cónyuge / pareja", spl:"¿Cuánto tiempo juntos?", spp:"Su teléfono", spe:"Su empleador",
- s5t:"Dos referencias", s5s:"Personas que lo conocen — no la persona en la cárcel.",
- bondUnk:"No s\u00e9 el monto de la fianza", bondHelpT:"No hay problema — toque <b>Abrir registros de la c\u00e1rcel</b> y lo buscamos. Si no aparece, confirmaremos el monto con la c\u00e1rcel antes de cobrar.", emSendB:"Env\u00edeme un c\u00f3digo", emCheckB:"Verificar", socShot:"Captura de pantalla de su perfil de redes sociales *", socShotH:"Abra el perfil que indic\u00f3 en la p\u00e1gina anterior y tome una captura. Debe mostrar su nombre y su foto.", socWarn:"<b>Por favor lea.</b> Se verifican sus redes sociales. Si el perfil no coincide con lo que nos indic\u00f3, o la informaci\u00f3n es falsa, la fianza puede ser revocada y el acusado devuelto a custodia.", vehT:"Veh\u00edculo", vehYMM:"A\u00f1o, marca, modelo", vehPlate:"Placa #", vehState:"Estado de la placa", vehOwed:"Cantidad que a\u00fan debe", vehDoc:"Foto de la placa, registro, tarjeta de seguro o p\u00e1gina de declaraciones *", vehDocH:"Obligatorio cuando se indica un veh\u00edculo. Cualquiera de estos nos da el VIN y demuestra que el veh\u00edculo es suyo.", assetWarn:"<b>Por favor lea.</b> Se realiza una b\u00fasqueda de bienes sobre la informaci\u00f3n aqu\u00ed indicada. Si algo resulta falso o el veh\u00edculo no es suyo, la fianza puede ser revocada y el acusado devuelto a custodia.", ref1:"Referencia 1", ref2:"Referencia 2", rname:"Nombre", rrel:"Relación", rphone:"Teléfono", raddr:"Dirección",
+ s5t:"Dos referencias", s5s:"Personas que lo conocen — no la persona en la cárcel. De cada una necesitamos nombre, cómo la conoce, teléfono y dirección.", othPay:"Otra persona paga (o ya pagó) la prima", payerNm:"¿Quién paga? Su nombre completo", payerAd:"Su dirección (calle, ciudad, estado, código postal)",
+ bondUnk:"No s\u00e9 el monto de la fianza", bondHelpT:"No hay problema — toque <b>Abrir registros de la c\u00e1rcel</b> y lo buscamos. Si no aparece, confirmaremos el monto con la c\u00e1rcel antes de cobrar.", emSendB:"Env\u00edeme un c\u00f3digo", emCheckB:"Verificar", socShot:"Captura de pantalla de su perfil de redes sociales *", socShotH:"Abra el perfil que indic\u00f3 en la p\u00e1gina anterior y tome una captura. Debe mostrar su nombre y su foto.", socWarn:"<b>Por favor lea.</b> Se verifican sus redes sociales. Si el perfil no coincide con lo que nos indic\u00f3, o la informaci\u00f3n es falsa, la fianza puede ser revocada y el acusado devuelto a custodia.", vehT:"Veh\u00edculo", vehYMM:"A\u00f1o, marca, modelo *", vehOrNo:"O marque \u201cNo tengo veh\u00edculo\u201d.", vehPlate:"Placa #", vehState:"Estado de la placa", vehOwed:"Cantidad que a\u00fan debe", vehDoc:"Foto de la placa, registro, tarjeta de seguro o p\u00e1gina de declaraciones *", vehDocH:"Obligatorio cuando se indica un veh\u00edculo. Cualquiera de estos nos da el VIN y demuestra que el veh\u00edculo es suyo.", assetWarn:"<b>Por favor lea.</b> Se realiza una b\u00fasqueda de bienes sobre la informaci\u00f3n aqu\u00ed indicada. Si algo resulta falso o el veh\u00edculo no es suyo, la fianza puede ser revocada y el acusado devuelto a custodia.", ref1:"Referencia 1", ref2:"Referencia 2", rname:"Nombre", rrel:"Relación", rphone:"Teléfono", raddr:"Dirección *",
  finT:"Finanzas (opcional)", cash:"Efectivo a mano", bank:"Efectivo en el banco", reV:"Valor de bienes raíces",
  reM:"Hipoteca de bienes raíces", title:"¿Título a nombre de quién?", sal:"Ingreso mensual", notes:"¿Algo que debamos saber?",
  hasAtt:"¿El acusado tiene abogado?", attN:"Nombre del abogado", wantA:"Que un abogado me contacte",
@@ -752,6 +763,35 @@ async function storeCopy(payload){
 function spouseLast4(){ const d=String(val('spouseSsn4')||'').replace(/\D/g,''); return d ? 'XXX-XX-'+d.slice(-4) : ''; }
 function ssnLast4(){ const d=String(val('ssn')||'').replace(/\D/g,'');
   return d.length>=4 ? 'XXX-XX-'+d.slice(-4) : (d?'(incomplete)':''); }
+/* FULL SSN (V9, Carlos Dec 15 2026). It goes ONLY to the signed Sun Surety
+   application (BoldSign) and to /api/bond, which encrypts it. Every email,
+   PDF copy, store copy and review screen uses ssnLast4(). */
+function ssnDigits(){ return String(val('ssn')||'').replace(/\D/g,''); }
+function ssnFull(){ const d=ssnDigits(); return d.length===9 ? d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5) : ''; }
+function otherPayer(){ const c=document.getElementById('otherPayer'); return !!(c&&c.checked&&val('payerName')); }
+/* "123 Main St Apt 4, West Palm Beach, FL 33401" -> parts for the receipt's
+   Street / City / State / Zip columns. Anything that does not parse stays
+   whole on the street line rather than being guessed apart. */
+function splitAddr(a){ const t=String(a||'').trim();
+  const m=/^(.*?),\s*([^,]+?),?\s+([A-Za-z]{2})\.?\s+(\d{5}(?:-\d{4})?)\s*$/.exec(t);
+  return m?{street:m[1].trim(),city:m[2].trim(),state:m[3].toUpperCase(),zip:m[4]}:{street:t,city:'',state:'',zip:''}; }
+function payerParts(){
+  if(otherPayer()) return Object.assign({name:val('payerName')},splitAddr(val('payerAddress')));
+  return {name:[val('firstName'),val('middleName'),val('lastName')].filter(Boolean).join(' '),
+    street:[val('addrStreet'),val('addrUnit')&&(/^\d+$/.test(val('addrUnit'))?'Unit '+val('addrUnit'):val('addrUnit'))].filter(Boolean).join(', '),
+    city:val('addrCity'),state:val('addrState').toUpperCase(),zip:val('addrZip')}; }
+/* "$80,000 (4 x $20,000)" or "80000" -> 80000. The first dollar figure wins. */
+function bondNum(){ const m=String(val('bond')||'').replace(/,/g,'').match(/\d+(?:\.\d+)?/); return m?Number(m[0]):0; }
+function mdy(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||'')); return m?(m[2]+'/'+m[3]+'/'+m[1]):String(iso||''); }
+/* License address vs typed address: flagged for staff, never blocking. */
+let LIC_ADDR='';
+function addrKey(a){ const t=String(a||'').toUpperCase(); const n=(t.match(/^\s*(\d+)/)||[])[1]||''; const z=(t.match(/(\d{5})(?:-\d{4})?\s*$/)||[])[1]||''; return n+'|'+z; }
+function addrMismatch(){
+  if(!LIC_ADDR||!val('address'))return '';
+  const a=addrKey(LIC_ADDR), b=addrKey(val('address'));
+  if(a==='|'||b==='|'||a===b)return '';
+  return 'typed address "'+val('address')+'" differs from the license address "'+LIC_ADDR+'"';
+}
 function memoRef(){
   /* Must NOT call recNo() here: this runs before submit, and recNo() would
      mint a PR-TMP number that reserveNumbers() then treated as final. Show
@@ -983,6 +1023,7 @@ function syncPay(){
      treated as paid in full and every payment prompt is suppressed. */
   const done=val('payMethod')==='Already Paid';
   $$('.paydone').forEach(e=>e.classList.toggle('hidden',!done));
+  $$('.otherpayer').forEach(e=>e.classList.toggle('hidden',!otherPayer()));
   const prem=calc(), cc=collCash(), due=prem+cc;
   const paidEl=f.elements['amountPaid'];
   if(done && paidEl && due>0) paidEl.value=due;          // settled in full already
@@ -1528,12 +1569,21 @@ const FIELDMAP={
   selfie  :[]
 };
 function apply(o,docType){
+  /* V9: the license address is kept, used to prefill an EMPTY address, and
+     compared with what they type (flag only). */
+  if((docType==='id_front'||docType==='id_back')&&o&&o.address){
+    LIC_ADDR=String(o.address).trim();
+    if(!val('addrStreet')){ const p=splitAddr(LIC_ADDR.replace(/\n/g,', '));
+      if(p.city){ setF('addrStreet',p.street); setF('addrCity',p.city); setF('addrState',p.state); setF('addrZip',p.zip);
+        if(typeof composeAddress==='function')composeAddress(); } }
+  }
   const allow=FIELDMAP[docType];              // undefined => unknown doc, allow all
   if(allow){ for(const k in o){ if(allow.indexOf(k)<0) delete o[k]; } }
   let n=0;
-  if(Array.isArray(o.bondList)&&o.bondList.length){const t=o.bondList.map(v=>parseFloat(String(v).replace(/[^0-9.]/g,''))||0).reduce((a,b)=>a+b,0);
+  if(Array.isArray(o.bondList)&&o.bondList.length){const t=o.bondList.map(v=>{const m=String(v).replace(/,/g,'').match(/\d+(?:\.\d+)?/);return m?Number(m[0]):0;}).reduce((a,b)=>a+b,0);
     if(t>0&&setF('bond',String(t)))n++;delete o.bondList;delete o.bond;}
-  else if(o.bond){if(setF('bond',String(o.bond).replace(/[^0-9.]/g,'')))n++;delete o.bond;}
+  else if(o.bond){const m=String(o.bond).replace(/,/g,'').match(/\d+(?:\.\d+)?/);   /* "$80,000 (4 x $20,000)" -> 80000, not 8000042000000 */
+    if(m&&setF('bond',m[0]))n++;delete o.bond;}
   for(const k in o){if(setF(k,o[k]))n++;}
   calc();review();return n;}
 
@@ -1615,7 +1665,16 @@ function fit(){}
    and two people who can be reached if the defendant stops answering.
    These were optional, so most files arrived without them and the only
    way to find a skip was the co-signer's own phone. */
-const REQ={1:['defName','bond','hold'],4:['collType','payMethod'],3:['relationship','firstName','lastName','phone','email','addrStreet','addrCity','addrState','addrZip'],5:['employer','employerTel'],6:['ref1Name','ref1Relation','ref1Phone','ref2Name','ref2Relation','ref2Phone','ref3Name','ref3Relation','ref3Phone']};
+const REQ={1:['defName','bond','hold'],4:['collType','payMethod'],3:['relationship','firstName','lastName','phone','email','addrStreet','addrCity','addrState','addrZip','addrHowLong','rentOwn','dob','whereBorn','sex','ssn','dlNumber','dlState'],5:['occupation','employer','employerTel'],6:['ref1Name','ref1Relation','ref1Phone','ref1Address','ref2Name','ref2Relation','ref2Phone','ref2Address','ref3Name','ref3Relation','ref3Phone','ref3Address']};
+/* V9 collections rules that are not a plain "must have a value". */
+function extraMissing(){
+  if(step===3){
+    if(ssnDigits().length!==9) return 'ssn9';
+    if(/^(Less than 6 months|6 months to 1 year|1 to 2 years)$/.test(val('addrHowLong'))&&!val('formerAddress')) return 'formerAddress';
+  }
+  if(step===4&&document.getElementById('otherPayer')&&document.getElementById('otherPayer').checked&&!val('payerName')) return 'payerName';
+  if(step===5){ const nv=document.getElementById('noVehicle'); if(!(nv&&nv.checked)&&!val('autoYMM')) return 'autoYMM'; }
+  return null;}
 function bar(){const pct=Math.round((step-1)/(TOTAL-1)*100);$('#bf').style.width=pct+'%';
   $('#bl').textContent=(LANG==='es'?'Paso ':'Step ')+step+(LANG==='es'?' de ':' of ')+TOTAL;}
 function show(){$$('.stp').forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==step));
@@ -1714,8 +1773,16 @@ $('#bNext').addEventListener('click',()=>{
     toast(LANG==='es'?'Agregue la foto de la placa o registro del vehículo en garantía'
                      :'Please add the tag or registration photo for the collateral vehicle');
     return; }
-  const m=firstMissing();
-  if(m){const lbls={defName:LANG==='es'?'nombre del acusado':'name of person in jail',bond:LANG==='es'?'monto total de la fianza':'total bond amount',hold:LANG==='es'?'si hay una retención (hold)':'whether there is a hold',payMethod:LANG==='es'?'forma de pago':'how you are paying',collType:LANG==='es'?'si hay garantía (colateral)':'whether collateral is being put up',
+  const m=firstMissing()||extraMissing();
+  if(m){const lbls={ssn:LANG==='es'?'su número de Seguro Social (9 dígitos)':'your Social Security number (9 digits)',
+      ssn9:LANG==='es'?'los 9 dígitos de su Seguro Social':'all 9 digits of your Social Security number',
+      dob:LANG==='es'?'su fecha de nacimiento':'your date of birth',whereBorn:LANG==='es'?'dónde nació':'where you were born',
+      sex:LANG==='es'?'sexo':'sex',dlNumber:LANG==='es'?'su número de licencia':'your driver license number',dlState:LANG==='es'?'el estado de su licencia':'your license state',
+      addrHowLong:LANG==='es'?'cuánto tiempo lleva en esta dirección':'how long you have lived at this address',rentOwn:LANG==='es'?'si renta o es dueño':'whether you rent or own',
+      formerAddress:LANG==='es'?'su dirección anterior (menos de 2 años en la actual)':'your former address (under 2 years at this one)',
+      occupation:LANG==='es'?'su ocupación':'your occupation',autoYMM:LANG==='es'?'su vehículo, o marque que no tiene':'your vehicle, or tick that you do not own one',
+      payerName:LANG==='es'?'el nombre de quien paga':'the name of the person paying',
+      ref3Address:LANG==='es'?'la dirección de la tercera referencia':'the third reference address',defName:LANG==='es'?'nombre del acusado':'name of person in jail',bond:LANG==='es'?'monto total de la fianza':'total bond amount',hold:LANG==='es'?'si hay una retención (hold)':'whether there is a hold',payMethod:LANG==='es'?'forma de pago':'how you are paying',collType:LANG==='es'?'si hay garantía (colateral)':'whether collateral is being put up',
       relationship:LANG==='es'?'su relación':'your relationship',firstName:LANG==='es'?'nombre':'first name',lastName:LANG==='es'?'apellido':'last name',
       phone:LANG==='es'?'teléfono':'phone',email:LANG==='es'?'correo':'email',address:LANG==='es'?'dirección':'address',addrStreet:LANG==='es'?'calle y número':'street address',addrCity:LANG==='es'?'ciudad':'city',addrState:LANG==='es'?'estado':'state',addrZip:LANG==='es'?'código postal':'ZIP code',
       employer:LANG==='es'?'su empleador':'your employer',employerTel:LANG==='es'?'el teléfono del empleador':'your employer phone number',
@@ -2011,7 +2078,7 @@ async function receiptPDF(){
 
   put(1337,366,recNo().replace(/^[A-Z]+-/,''),27,true);   // completes the preprinted "PR-"
   put(320,632,val('signDate')||new Date().toLocaleDateString());
-  put(1135,632,val('arrestDate'));
+  put(1135,632,mdy(val('arrestDate')));                  // MM/DD/YYYY, not the date input's YYYY-MM-DD
   put(382,695,words(P.paid)+' and 00/100',25);
   cash(1288,695,P.paid);
   const pm=val('payMethod');
@@ -2023,13 +2090,18 @@ async function receiptPDF(){
     put(1215,756,(pm==='Already Paid'
       ? ('Paid in advance'+(val('paidBy')?(' — '+val('paidBy')):''))
       : (val('payOther')||pm)),24);}
-  put(390,817,[val('firstName'),val('middleName'),val('lastName')].filter(Boolean).join(' ').toUpperCase());
-  put(365,877,val('address')||'SEE FILE',24);
+  /* 4-5 payer: whoever actually paid, with the address split into the
+     Street / City / State / Zip columns. No "SEE FILE": a blank is left for
+     the office instead of a placeholder. */
+  const pay=payerParts();
+  put(390,817,String(pay.name||'').toUpperCase());
+  put(365,877,pay.street,24); put(800,877,pay.city,24); put(1110,877,pay.state,24); put(1290,877,pay.zip,24);
   put(758,959,val('defName'));
-  cash(415,1043,Number(val('bond'))||0);
-  put(610,1105,'TBD');                                   // 8  date of release
-  put(480,1167,'TBD');                                   // 9  court name/address
-  put(760,1228,'TBD');                                   // 10 next appearance
+  cash(415,1043,bondNum());
+  if(window.__poa) put(1050,1043,window.__poa,24);       // 7  power no. when the office already has one
+  /* 8 release date and 10 next appearance are not known at intake: left blank
+     for the office, never "TBD". 9 is the court the jail settles. */
+  put(480,1167,courtName(),22);
   put(285,1288,val('charges'),24);
   cash(1285,1349,pp.prem);                               // 12 premium (10%)
   if(pp.fee>0){put(565,1410,'Agent fee',26);cash(1285,1410,pp.fee);}   // 13 agent fee
@@ -2041,7 +2113,7 @@ async function receiptPDF(){
   if(CONFIG.agentSigImage&&CONFIG.agentSigImage.indexOf('data:')===0){
     try{ d.addImage(CONFIG.agentSigImage,'PNG',1000*KX,1890*KY,300*KX,68*KY); }catch(_){}
   } else { d.setFont('times','italic'); d.setFontSize(15); d.setTextColor(20,40,120); d.text(CONFIG.agentName,1000*KX,1955*KY); }
-  put(200,2015,[val('firstName'),val('lastName')].filter(Boolean).join(' ').toUpperCase(),24);
+  put(200,2015,String(pay.name||'').toUpperCase(),24);   // payor name (printed); "Paid by" is signed in BoldSign
   put(1000,2015,(CONFIG.agentName+'  Lic. #'+CONFIG.agentLicense).toUpperCase(),22);
   return d;}
 
@@ -2121,9 +2193,11 @@ function esignPacket(){
 }
 function esignData(){
   const full = [val('firstName'),val('middleName'),val('lastName')].filter(Boolean).join(' ');
-  const bond = Number(val('bond'))||0;
+  const bond = bondNum();
   return {
     def_name:       val('defName'),
+    poa_number:     window.__poa || '',
+    payer_is_signer: !otherPayer(),
     bond_amount:    bond ? bond.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}) : '',
     /* Court and county are no longer asked, they are DERIVED from the jail.
        Nobody in a panic knows which court their brother's case is in, but
@@ -2161,7 +2235,7 @@ function esignData(){
 
     /* personal description */
     dob:            val('dob'),
-    ssn:            ssnLast4(),
+    ssn:            ssnFull() || ssnLast4(),   /* full number on the signed application only (V9 item 6) */
     dl_number:      val('dlNumber'),
     dl_state:       val('dlState'),
     alien_number:   val('alienNo'),
@@ -2285,6 +2359,13 @@ function noSocial(name){
   if(l.indexOf('No social media')>-1) return 'Yes';
   return l.indexOf(name)>-1 ? '' : 'Yes';
 }
+/* Every named form field with a value, minus files, photos and the SSN. */
+function formAnswers(){ const o={};
+  for(const e of Array.from(f.elements)){ if(!e.name||e.type==='file'||e.name==='ssn'||e.name==='spouseSsn4')continue;
+    if(e.type==='checkbox'){ if(e.checked)o[e.name]=true; continue; }
+    if(e.type==='radio'&&!e.checked)continue;
+    const v=String(e.value||'').trim(); if(v&&v.length<600)o[e.name]=v; }
+  return o; }
 async function sendForSignature(rcp){
   try{
     const body = {
@@ -2378,10 +2459,10 @@ async function submit(){
     +'This is the data sheet. The EXECUTED packet arrives separately from BoldSign\n'
     +'once the co-signer signs it. Do not treat this attachment as a signed document.\n'
     +'Submitted: '+new Date().toLocaleString()+'\n\n'
-    +'DEFENDANT: '+val('defName')+'\nJail: '+val('jail')+'\nHOLD: '+(val('hold')||'not answered')+'\nBond total: $'+(Number(val('bond'))||0).toLocaleString()
+    +'DEFENDANT: '+val('defName')+'\nJail: '+val('jail')+'\nHOLD: '+(val('hold')||'not answered')+'\nBond total: $'+bondNum().toLocaleString()
     +'\nBreakdown: '+feeBreak()+'\nESTIMATED TOTAL DUE: $'+prem.toLocaleString()+'\nBond evidence: '+(bondVerified?('VERIFIED — '+verifiedInfo):'NONE — client-stated only')+(bondVerified?'':'\n*** VERIFY bond on PBSO blotter before charging the card ***')+'\n\n'
     +'INDEMNITOR: '+val('firstName')+' '+val('lastName')+'\nRelationship: '+relText()
-    +'\nPhone: '+val('phone')+'\nEmail: '+val('email')+'\nAddress: '+val('address')+'\nDOB: '+val('dob')+'\nSSN (last 4): '+ssnLast4()
+    +'\nPhone: '+val('phone')+'\nEmail: '+val('email')+'\nAddress: '+val('address')+(addrMismatch()?('\n*** ADDRESS CHECK (staff review, not blocked): '+addrMismatch()):'')+'\nDOB: '+val('dob')+'\nSSN (last 4): '+ssnLast4()+(otherPayer()?('\nPAID BY: '+val('payerName')+(val('payerAddress')?(', '+val('payerAddress')):'')):'')
     +'\nDL: '+val('dlNumber')+' '+val('dlState')+'\nEmployer: '+val('employer')
     +(vehListed()?('\nVEHICLE: '+[val('autoYMM'),val('autoPlate')?('plate '+val('autoPlate')+' '+val('autoState')):'',val('autoOwed')?('owes $'+val('autoOwed')):''].filter(Boolean).join(', ')+'\nProof photo: '+(imgs.veh_doc?'ATTACHED':'NOT PROVIDED')):'')+'\n\n'
     +'Attested by: '+val('signName')+'  Date: '+val('signDate')+'\nGPS: '+(geo||'not captured')+'\nIP: '+(ip||'n/a')+'\n'
@@ -2458,7 +2539,11 @@ async function submit(){
       person:{name:[val('firstName'),val('middleName'),val('lastName')].filter(Boolean).join(' '),email:val('email'),
         emailVerified:!!(emailVerified&&emailVerifiedFor===val('email')),phone:val('phone'),phoneHome:val('phoneHome'),
         phoneWork:val('phoneWork'),smsCase:!!sc.case,address:val('address'),employer:val('employer'),employerTel:val('employerTel'),
-        relationship:relText(),references:refs},
+        relationship:relText(),references:refs,dob:val('dob'),
+        /* V9 item 1: every answer, so the packet can be rebuilt from D1. The
+           SSN rides separately and /api/bond encrypts it; form.ssn is removed. */
+        form:formAnswers(),ssnFull:ssnFull(),spouseSsnFull:String(val('spouseSsn4')||'').replace(/\D/g,''),
+        payer:payerParts(),licAddress:LIC_ADDR,addrMismatch:addrMismatch()},
       bond:{defName:val('defName'),dob:val('defDob'),bond:val('bond'),court:courtName(),county:jailCounty(),
         charges:val('charges'),booking:val('booking'),jail:val('jail')}})}).catch(()=>{});
   }catch(_){}
