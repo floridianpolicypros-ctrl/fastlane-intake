@@ -1,0 +1,9 @@
+{
+  "name": "bbrc-self-post",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "preview": "node preview-server.js"
+  }
+}

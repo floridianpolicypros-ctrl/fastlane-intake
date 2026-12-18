@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Warrant check | Bail Bond Release Center</title>
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#eef3f9;color:#1c2733}
+  .wrap{max-width:560px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:16px}
+  h1{color:#243a6b;font-size:20px}
+  label{display:block;font-weight:650;margin:10px 0 4px;font-size:13px}
+  input{width:100%;padding:12px;font-size:16px;border:1px solid #dbe4ef;border-radius:10px}
+  button{margin-top:12px;margin-right:8px;padding:12px 14px;border-radius:10px;font-weight:700;border:none;background:#243a6b;color:#fff}
+  button.alt{background:#fff;color:#243a6b;border:1px solid #dbe4ef}
+  .err{color:#8c2f16}
+  a{color:#243a6b}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+  <h1>Clerk lookup</h1>
+  <p id="who">Loading.</p>
+  <p>eCaseView blocks automation. Open the search yourself, then type what you find. This page does not open the Clerk site for you.</p>
+  <p><a id="search" href="https://appsgp.mypalmbeachclerk.com/eCaseView/Search" target="_blank" rel="noreferrer">Open the Palm Beach Clerk search</a></p>
+  <label>Case number</label><input id="caseNumber">
+  <label>Charge</label><input id="charge">
+  <label>Bond amount in dollars</label><input id="bondAmount" inputmode="decimal" placeholder="2000">
+  <label>Warrant issue date</label><input id="warrantIssueDate" type="date">
+  <button type="button" id="save">Save on the defendant's screen</button>
+  <button type="button" class="alt" id="none">No match</button>
+  <p id="msg"></p>
+</div></div>
+<script>
+const task = new URLSearchParams(location.search).get("task");
+const msg = document.querySelector("#msg");
+async function post(body) {
+  const res = await fetch("/api/self-post/agent/" + encodeURIComponent(task), {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "Could not save");
+  msg.textContent = "Saved. The defendant's screen updates on its own.";
+}
+if (!task) msg.textContent = "This link is missing the check id.";
+else fetch("/api/self-post/agent/" + encodeURIComponent(task)).then((r) => r.json()).then((data) => {
+  if (!data.ok) { msg.textContent = data.error || "That check is closed."; return; }
+  const d = data.defendant;
+  document.querySelector("#who").textContent = d.fullName + ", DOB " + d.dob + ", mobile " + d.mobile;
+}).catch(() => { msg.textContent = "Could not load the check."; });
+document.querySelector("#save").addEventListener("click", () => post({
+  caseNumber: document.querySelector("#caseNumber").value,
+  charge: document.querySelector("#charge").value,
+  bondAmount: document.querySelector("#bondAmount").value,
+  warrantIssueDate: document.querySelector("#warrantIssueDate").value
+}).catch((e) => { msg.textContent = e.message; msg.className = "err"; }));
+document.querySelector("#none").addEventListener("click", () => post({ noMatch: true }).catch((e) => { msg.textContent = e.message; }));
+</script>
+</body>
+</html>

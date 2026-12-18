@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node build.js",
+    "test:self-post": "npm test --prefix bbrc/self-post",
     "deploy": "npm run build && npx wrangler deploy"
   }
 }
